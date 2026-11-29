@@ -60,6 +60,14 @@ if guide.exists():
     if r.returncode:
         problems.append(f"{guide.name} differs from what build-guide.py generates")
 
+if (root / "portable" / "dwsd-format").exists():
+    import subprocess
+    r = subprocess.run([sys.executable, str(root / "contracts" / "build-portable-skill.py"), "--check"],
+                       capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode:
+        problems.append("portable/dwsd-format differs: run python contracts/build-portable-skill.py")
+
 for p in problems:
     print(p)
 print(f"{contracts[-1].name}: {'ok' if not problems else f'{len(problems)} problem(s)'}")

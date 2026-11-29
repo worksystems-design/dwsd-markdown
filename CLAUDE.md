@@ -26,6 +26,10 @@ organization as a folder of Markdown files. It is a **public** repo, written for
   Since 1.4 it names each type's fields; a change to a type page's Frontmatter table changes
   the newest contract in the same commit (a new minor if the contract is already published).
   `python contracts/check-fields.py` reports drift between the two.
+- `portable/dwsd-format/` — the same format knowledge as one host-neutral skill (SKILL.md +
+  `references/`), for hosts without this repo or the plugin (e.g. skills over MCP). **Generated** by
+  `python contracts/build-portable-skill.py` from the guide, contract, conventions, types and templates;
+  never edit it by hand. `check-fields.py` reports drift.
 - `.claude-plugin/`, `skills/` — the **`dwsd-md`** Claude Code plugin: thin
   reading, authoring + validation skills (`dwsd-format`, `org-read`, `org-validate`,
   `org-new`, `explore-example-org`, `extract-mandates`, `extract-interactions`) that point back at the files above via the **spec root**
