@@ -1,7 +1,8 @@
 # `visualization`
 
-> A visualization of a work system. The kind tools know is **`board`** — a Kanban-style
-> board defined with the Board DSL and rendered live. Any other kind (a chart, a map, a
+> A visualization of a work system. The kind tools know is **`board`** — a picture of how
+> work flows (a Kanban board, a Scrum board, any flow board), defined with the Board DSL
+> and rendered live. Any other kind (a chart, a map, a
 > picture) is allowed and carried as an ordinary entity.
 
 **Serialized `type`:** `visualization`
