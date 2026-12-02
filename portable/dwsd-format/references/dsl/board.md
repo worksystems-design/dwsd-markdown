@@ -100,26 +100,26 @@ Still recognized so that older files keep their meaning; write the replacement.
 
 | Path | Retired since | Write instead | What a reader does |
 |---|---|---|---|
-| `board › board` | 2026-07-15 | title | error |
-| `board › focus-fit` | 2026-06-21 |  | ignored |
-| `board › focus_fit` | 2026-06-21 |  | ignored |
-| `board › labels` | 2026-06-21 | tags | ignored |
-| `board › policy` | 2026-06-22 | agreements | ignored |
-| `board › refs` | 2026-06-22 | agreements | ignored |
-| `board › columns[] › check` | 2026-11-26 | agreements | read |
-| `board › columns[] › labels` | 2026-06-21 | tags | ignored |
-| `board › columns[] › policy` | 2026-06-22 | agreements | ignored |
-| `board › columns[] › refs` | 2026-06-22 | agreements | ignored |
-| `board › columns[] › statuses` | 2026-11-16 |  | ignored |
-| `board › columns[] › split › of[] › policy` | 2026-06-22 | agreements | ignored |
-| `board › columns[] › split › of[] › refs` | 2026-06-22 | agreements | ignored |
-| `board › columns[] › split › of[] › status` | 2026-06-21 | status-category | ignored |
-| `board › lanes[] › labels` | 2026-06-21 | tags | ignored |
-| `board › lanes[] › policy` | 2026-06-22 | agreements | ignored |
-| `board › lanes[] › refs` | 2026-06-22 | agreements | ignored |
-| `board › groups[] › labels` | 2026-06-21 | tags | ignored |
-| `board › groups[] › policy` | 2026-06-22 | agreements | ignored |
-| `board › groups[] › refs` | 2026-06-22 | agreements | ignored |
+| `board › board` | before format 1.0.0 | title | error |
+| `board › focus-fit` | before format 1.0.0 |  | ignored |
+| `board › focus_fit` | before format 1.0.0 |  | ignored |
+| `board › labels` | before format 1.0.0 | tags | ignored |
+| `board › policy` | before format 1.0.0 | agreements | ignored |
+| `board › refs` | before format 1.0.0 | agreements | ignored |
+| `board › columns[] › check` | format 1.12.0 | agreements | read |
+| `board › columns[] › labels` | before format 1.0.0 | tags | ignored |
+| `board › columns[] › policy` | before format 1.0.0 | agreements | ignored |
+| `board › columns[] › refs` | before format 1.0.0 | agreements | ignored |
+| `board › columns[] › statuses` | never in a released format |  | ignored |
+| `board › columns[] › split › of[] › policy` | before format 1.0.0 | agreements | ignored |
+| `board › columns[] › split › of[] › refs` | before format 1.0.0 | agreements | ignored |
+| `board › columns[] › split › of[] › status` | before format 1.0.0 | status-category | ignored |
+| `board › lanes[] › labels` | before format 1.0.0 | tags | ignored |
+| `board › lanes[] › policy` | before format 1.0.0 | agreements | ignored |
+| `board › lanes[] › refs` | before format 1.0.0 | agreements | ignored |
+| `board › groups[] › labels` | before format 1.0.0 | tags | ignored |
+| `board › groups[] › policy` | before format 1.0.0 | agreements | ignored |
+| `board › groups[] › refs` | before format 1.0.0 | agreements | ignored |
 
 ### Diagnostic codes
 

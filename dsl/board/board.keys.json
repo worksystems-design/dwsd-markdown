@@ -109,6 +109,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-07-15",
+        "sinceFormat": null,
         "replacedBy": "title",
         "effect": "error"
       },
@@ -166,6 +167,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": null,
         "effect": "ignored"
       },
@@ -181,6 +183,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": null,
         "effect": "ignored"
       },
@@ -231,6 +234,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": "tags",
         "effect": "ignored"
       },
@@ -278,6 +282,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -293,6 +298,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -448,6 +454,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-11-26",
+        "sinceFormat": "1.12.0",
         "replacedBy": "agreements",
         "effect": "read"
       },
@@ -499,6 +506,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": "tags",
         "effect": "ignored"
       },
@@ -547,6 +555,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -562,6 +571,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -621,6 +631,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-11-16",
+        "sinceFormat": null,
         "replacedBy": null,
         "effect": "ignored"
       },
@@ -776,6 +787,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -791,6 +803,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -806,6 +819,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": "status-category",
         "effect": "ignored"
       },
@@ -934,6 +948,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": "tags",
         "effect": "ignored"
       },
@@ -966,6 +981,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -981,6 +997,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -1149,6 +1166,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-21",
+        "sinceFormat": null,
         "replacedBy": "tags",
         "effect": "ignored"
       },
@@ -1196,6 +1214,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },
@@ -1211,6 +1230,7 @@
       "aliases": [],
       "retired": {
         "since": "2026-06-22",
+        "sinceFormat": null,
         "replacedBy": "agreements",
         "effect": "ignored"
       },

@@ -40,7 +40,9 @@ def block(k, name):
                 "| Path | Retired since | Write instead | What a reader does |", "|---|---|---|---|"]
         for r in retired:
             t = r["retired"]
-            out.append(f"| `{cell(r['path'])}` | {cell(t.get('since'))} | {cell(t.get('replacedBy'))} "
+            since = f"format {t['sinceFormat']}" if t.get("sinceFormat") else "before format 1.0.0" \
+                if (t.get("since") or "") < "2026-10-25" else "never in a released format"
+            out.append(f"| `{cell(r['path'])}` | {since} | {cell(t.get('replacedBy'))} "
                        f"| {cell(t.get('effect'))} |")
     out += ["", "### Diagnostic codes", "",
             "The codes are part of the format; their wording is not.", "",

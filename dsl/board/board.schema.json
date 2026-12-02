@@ -272,7 +272,7 @@
         "check": {
           "type": "string",
           "deprecated": true,
-          "description": "Retired 2026-11-26, replaced by `agreements`. Still read as an agreement `DoD: <text>` after the column's own (board.retired-check)."
+          "description": "Retired 2026-11-26 (format 1.12.0), replaced by `agreements`. Still read as an agreement `DoD: <text>` after the column's own (board.retired-check)."
         },
         "statuses": {
           "deprecated": true,
