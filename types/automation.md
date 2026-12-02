@@ -50,6 +50,11 @@ bound-to: "[[Support Board]]#Support Board/col:Ready::before"
 
 ## Notes
 
+- **When it acts is in the slot.** On an automation, `bound-to`'s slot says the moment:
+  `::before` a column — as an item enters it; `::after` — as an item leaves it; `::in` —
+  while an item is there (a time-based rule). Which items it acts on follows from the lane
+  in the locator, where the board has one per item type, or from the text. What sets it
+  off anywhere else (an item is created, every Monday) is written in the body.
 - **Size is free.** One rule on one column and a whole ERP are both one file; a list in
   `bound-to` names every place it acts. Split it when two parts need their own description.
 - **Not a holder of mandates.** It decides nothing it could be accountable for; whoever
