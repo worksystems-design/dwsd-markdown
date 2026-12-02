@@ -1,0 +1,120 @@
+{
+  "kind": "board",
+  "checkedWith": "parse + validate, no org lookup, no position refs; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "board-settings",
+      "file": "valid/board-settings.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "columns",
+      "file": "valid/columns.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "wip-limit",
+      "file": "valid/wip-limit.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "split",
+      "file": "valid/split.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "lanes",
+      "file": "valid/lanes.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "groups",
+      "file": "valid/groups.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "agreements",
+      "file": "valid/agreements.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "notes",
+      "file": "valid/notes.dwsd-board",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "retired-board-key",
+      "file": "invalid/retired-board-key.dwsd-board",
+      "codes": [
+        "board.retired-key"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-board",
+      "codes": [
+        "board.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-flightlevel",
+      "file": "invalid/invalid-flightlevel.dwsd-board",
+      "codes": [
+        "board.invalid-flightlevel"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-wip",
+      "file": "invalid/invalid-wip.dwsd-board",
+      "codes": [
+        "board.invalid-wip"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-wip-range",
+      "file": "invalid/invalid-wip-range.dwsd-board",
+      "codes": [
+        "board.invalid-wip-range"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "note-orphan",
+      "file": "invalid/note-orphan.dwsd-board",
+      "codes": [
+        "board.note-orphan"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "lane-wip-on-expedite",
+      "file": "invalid/lane-wip-on-expedite.dwsd-board",
+      "codes": [
+        "board.lane-wip-on-non-named"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "empty-board",
+      "file": "invalid/empty-board.dwsd-board",
+      "codes": [
+        "board.empty-board"
+      ],
+      "schema": "pass"
+    }
+  ]
+}

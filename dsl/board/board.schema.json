@@ -1,0 +1,701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DWSD board DSL (`dwsd.board` fence, `*.dwsd-board` file)",
+  "$comment": "Generated from the reference parser; do not edit. Validate the YAML-parsed value (yaml core schema: unquoted 1, true, null are not strings). The schema describes the intended form of every key: what a correct file is. The parser is more tolerant (it drops or coerces some wrong values without a diagnostic); those cases are listed in the parser-lags file, the schema is not loosened for them. The validator semantic checks (wip min <= max, locators, wikilinks) are out of its reach. additionalProperties is true everywhere because unknown keys are ignored by design at every scope; deprecated properties are retired keys.",
+  "type": "object",
+  "description": "The whole document is one YAML mapping. A scalar, list or null root gives an empty board and no diagnostic.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Non-blank after trim; otherwise ignored silently."
+    },
+    "flightlevel": {
+      "type": "string",
+      "enum": [
+        "FL1",
+        "FL2",
+        "FL3"
+      ],
+      "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace.",
+      "description": "Case-sensitive; surrounding whitespace is forgiven. `null` counts as absent; anything else is dropped."
+    },
+    "timebox": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Any non-blank string, no pattern check (a duration like `2w` is the intended form). An absolute date in the past raises the validator warning."
+    },
+    "aging": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Any non-blank string; no pattern check."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+      "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+    },
+    "agreements": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      ],
+      "description": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text."
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+      "description": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      },
+      "description": "A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "default": []
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/columnEntry"
+      },
+      "description": "A non-list is ignored.",
+      "default": []
+    },
+    "lanes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/laneEntry"
+      },
+      "description": "A non-list is ignored.",
+      "default": []
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/groupEntry"
+      },
+      "description": "A group whose subtree holds lanes stays a group node; a columns-only group flattens into `columns` (each column carries the group path) plus a metadata entry in the AST `groups`."
+    },
+    "board": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-07-15, replaced by `title`. An error (board.retired-key)."
+    },
+    "refs": {
+      "deprecated": true,
+      "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+    },
+    "policy": {
+      "deprecated": true,
+      "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+    },
+    "labels": {
+      "deprecated": true,
+      "description": "Retired 2026-06-21, replaced by `tags`. Ignored."
+    },
+    "focus-fit": {
+      "deprecated": true,
+      "description": "Retired 2026-06-21. Ignored."
+    },
+    "focus_fit": {
+      "deprecated": true,
+      "description": "Retired 2026-06-21. Ignored."
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "note": {
+      "type": "object",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Position locator in the same board: optional `.` root, segments `lane:` / `group:` / `col:` / `split:`, optional `::before` / `::in` / `::after`. `.` alone is the whole board. Resolves case-insensitively to exactly one place."
+        },
+        "text": {
+          "type": "string",
+          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "default": ""
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Only the literal `true` counts.",
+          "default": false
+        },
+        "author": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; otherwise ignored."
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": true
+    },
+    "column": {
+      "type": "object",
+      "description": "A bare string is a name-only column. A mapping with a `columns` or `groups` key and no `split` key is a group, not a column.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed."
+        },
+        "wip": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            }
+          ],
+          "$comment": "min <= max and not [0, 0] are the validator semantic checks, not expressible here.",
+          "description": "A number N is the maximum only; `[min, max]` is a range. The validator wants integers >= 0, min <= max, not `[0, 0]` (it checks top-level columns and their split sections only)."
+        },
+        "aging": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Any non-blank string; no pattern check."
+        },
+        "max-returns": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Any YAML number is read (no range check, so 2.5 and -1 pass); anything else is ignored."
+        },
+        "max_returns": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Any YAML number is read (no range check, so 2.5 and -1 pass); anything else is ignored.",
+          "$comment": "Alias of `max-returns`; `max-returns` wins when both are present."
+        },
+        "status-category": {
+          "type": "string",
+          "enum": [
+            "to-do",
+            "in-progress",
+            "done",
+            "waiting",
+            "assess"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint)."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+        },
+        "agreements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text."
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries."
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "Group path, outer to inner, added under the group the column sits in. A path deeper than 3 raises the validator info."
+        },
+        "split": {
+          "$ref": "#/$defs/split",
+          "description": "`null` counts as absent; a non-mapping is dropped. With no valid section the whole split is dropped."
+        },
+        "check": {
+          "type": "string",
+          "deprecated": true,
+          "description": "Retired 2026-11-26, replaced by `agreements`. Still read as an agreement `DoD: <text>` after the column's own (board.retired-check)."
+        },
+        "statuses": {
+          "deprecated": true,
+          "description": "Retired 2026-11-16. Ignored."
+        },
+        "refs": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "policy": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "labels": {
+          "deprecated": true,
+          "description": "Retired 2026-06-21, replaced by `tags`. Ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "columnEntry": {
+      "if": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "columns"
+            ]
+          },
+          {
+            "required": [
+              "groups"
+            ]
+          }
+        ],
+        "not": {
+          "required": [
+            "split"
+          ]
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/group"
+      },
+      "else": {
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          {
+            "$ref": "#/$defs/column"
+          }
+        ]
+      },
+      "$comment": "A mapping with `columns` or `groups` and no `split` is a group; otherwise a bare string is a name-only column, and a mapping is a column."
+    },
+    "split": {
+      "type": "object",
+      "properties": {
+        "of": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sectionEntry"
+          },
+          "description": "The sections. A non-list, or no valid section, drops the split without a diagnostic."
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace.",
+          "description": "Case-sensitive; a non-string is ignored, another string falls back to vertical. Vertical is left out of the AST.",
+          "default": "vertical"
+        }
+      },
+      "required": [
+        "of"
+      ],
+      "additionalProperties": true
+    },
+    "section": {
+      "type": "object",
+      "description": "A bare string is a name-only section.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed."
+        },
+        "status-category": {
+          "type": "string",
+          "enum": [
+            "to-do",
+            "in-progress",
+            "done",
+            "waiting",
+            "assess"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint)."
+        },
+        "wip": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            }
+          ],
+          "$comment": "min <= max and not [0, 0] are the validator semantic checks, not expressible here.",
+          "description": "As column `wip` (a number is the maximum only)."
+        },
+        "aging": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Any non-blank string; no pattern check."
+        },
+        "agreements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text."
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries."
+        },
+        "refs": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "policy": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "status": {
+          "deprecated": true,
+          "description": "Retired 2026-06-21, replaced by `status-category`. Ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "sectionEntry": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "$ref": "#/$defs/section"
+        }
+      ],
+      "$comment": "A bare string is a name-only entry."
+    },
+    "lane": {
+      "type": "object",
+      "description": "A bare string is a name-only lane of type `named`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "named",
+            "assignee",
+            "expedite"
+          ],
+          "description": "Case-sensitive and not trimmed. A non-string is ignored; another string falls back to `named`.",
+          "default": "named"
+        },
+        "wip": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              ],
+              "items": false,
+              "minItems": 2
+            }
+          ],
+          "$comment": "min <= max and not [0, 0] are the validator semantic checks, not expressible here.",
+          "description": "A number N binds both minimum and maximum; `[min, max]` is a range. The validator checks top-level lanes of type `named`, and flags a wip on another type."
+        },
+        "status-category": {
+          "type": "string",
+          "enum": [
+            "to-do",
+            "in-progress",
+            "done",
+            "waiting",
+            "assess"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint)."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+        },
+        "agreements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text."
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries."
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/columnEntry"
+          },
+          "description": "Lane-local columns; with `groups` they form the lane's children, columns first."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/groupEntry"
+          },
+          "description": "Lane-local groups (depth counts from 1 inside the lane)."
+        },
+        "refs": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "policy": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "labels": {
+          "deprecated": true,
+          "description": "Retired 2026-06-21, replaced by `tags`. Ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "laneEntry": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "$ref": "#/$defs/lane"
+        }
+      ],
+      "$comment": "A bare string is a name-only entry."
+    },
+    "group": {
+      "type": "object",
+      "description": "Groups nest up to depth 3; a deeper group is skipped with `board.nested-too-deep`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed."
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/columnEntry"
+          },
+          "description": "The group's columns; each carries the group path."
+        },
+        "lanes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/laneEntry"
+          },
+          "description": "Read only when the group stays a node (its subtree holds lanes); a columns-only group ignores it."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/groupEntry"
+          },
+          "description": "Sub-groups."
+        },
+        "agreements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text."
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+        },
+        "status-category": {
+          "type": "string",
+          "enum": [
+            "to-do",
+            "in-progress",
+            "done",
+            "waiting",
+            "assess"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint)."
+        },
+        "refs": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "policy": {
+          "deprecated": true,
+          "description": "Retired 2026-06-22, replaced by `agreements`. Ignored."
+        },
+        "labels": {
+          "deprecated": true,
+          "description": "Retired 2026-06-21, replaced by `tags`. Ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "groupEntry": {
+      "$ref": "#/$defs/group",
+      "$comment": "Groups nest up to depth 3; a deeper group is skipped."
+    }
+  }
+}

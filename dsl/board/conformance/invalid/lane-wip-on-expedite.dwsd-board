@@ -1,0 +1,21 @@
+title: Wallbox
+flightlevel: FL2
+timebox: 10w
+columns:
+  - name: PI Backlog
+    status-category: to-do
+  - name: Ready
+    status-category: to-do
+  - name: In Progress
+    wip: 4
+    status-category: in-progress
+  - name: On the Rig
+    status-category: assess
+  - name: Done
+    status-category: done
+lanes:
+  - Wallbox Home
+  - Wallbox Fleet
+  - name: Hotfix
+    type: expedite
+    wip: 1

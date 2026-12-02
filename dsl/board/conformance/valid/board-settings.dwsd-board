@@ -1,0 +1,8 @@
+title: Strategy Board
+flightlevel: FL3
+
+tags: [strategy, quarterly]
+columns:
+  - Backlog
+  - Doing
+  - Done

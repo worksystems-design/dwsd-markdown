@@ -1,0 +1,15 @@
+title: Swimlanes
+flightlevel: FL2
+
+lanes:
+  - name: Team Alpha
+    type: named
+    columns:
+      - Backlog
+      - Doing
+      - Done
+  - name: Team Beta
+    columns:
+      - Backlog
+      - Doing
+      - Done

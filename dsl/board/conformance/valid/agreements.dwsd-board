@@ -1,0 +1,15 @@
+title: Working Agreements
+flightlevel: FL2
+
+columns:
+  - ToDo
+  - name: Doing
+    agreements:
+      - "[[example-wip-agreement]]"
+      - "Pull a new card only when this column is below its WIP cap."
+  - Done
+
+agreements:
+  - "[[example-definition-of-ready]]"
+  - "[[example-definition-of-done]]"
+  - "Daily standup at 09:30. Keep the board honest; respect the WIP caps."

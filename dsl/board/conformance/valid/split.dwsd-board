@@ -1,0 +1,12 @@
+title: Split Columns
+flightlevel: FL2
+
+columns:
+  - Backlog
+  - name: In Flight
+    split:
+      direction: horizontal
+      of:
+        - { name: Develop, status-category: in-progress }
+        - { name: Verify, status-category: assess }
+  - Done

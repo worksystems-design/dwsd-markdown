@@ -68,6 +68,14 @@ if (root / "portable" / "dwsd-format").exists():
     if r.returncode:
         problems.append("portable/dwsd-format differs: run python contracts/build-portable-skill.py")
 
+if (root / "dsl").exists():
+    import subprocess
+    r = subprocess.run([sys.executable, str(root / "contracts" / "build-dsl-pages.py"), "--check"],
+                       capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode:
+        problems.append("dsl pages differ from their key lists: run python contracts/build-dsl-pages.py")
+
 for p in problems:
     print(p)
 print(f"{contracts[-1].name}: {'ok' if not problems else f'{len(problems)} problem(s)'}")

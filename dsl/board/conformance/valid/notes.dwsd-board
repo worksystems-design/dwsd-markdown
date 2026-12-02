@@ -1,0 +1,17 @@
+title: Whole-Board Note (·)
+tags: [onboarding, q3-goal]
+
+notes:
+  - on: "."
+    text: "**Sprint goal** — ship onboarding. Applies to the whole board."
+  - on: "col:Doing"
+    text: Blocked on infra — escalate today
+  - on: "col:Review"
+    text: Waiting on the *steering decision* this Thursday
+    resolved: true
+
+columns:
+  - Backlog
+  - Doing
+  - Review
+  - Done

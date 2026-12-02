@@ -1,0 +1,514 @@
+{
+  "kind": "board",
+  "description": "Values the schema rejects (not the intended form) that the reference parser accepts without any diagnostic. Each is a candidate for a parser warning; the schema stays strict. `ignored`: the board reads as if the value were absent; `coerced`: the parser keeps the value in some form.",
+  "lags": [
+    {
+      "path": "board › aging",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › agreements",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › agreements",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › aging",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › agreements",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › agreements",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › group",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › group",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › interactions",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › max-returns",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › max-returns",
+      "part": "value",
+      "example": "3",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › max_returns",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › max_returns",
+      "part": "value",
+      "example": "3",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › direction",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › aging",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › agreements",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › agreements",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › interactions",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › status-category",
+      "part": "value",
+      "example": "Done",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › status-category",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › split › of[] › wip",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › status-category",
+      "part": "value",
+      "example": "Done",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › status-category",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › columns[] › wip",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › flightlevel",
+      "part": "value",
+      "example": " FL2 ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › flightlevel",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › agreements",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › agreements",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › columns[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › groups[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › interactions",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › lanes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › status-category",
+      "part": "value",
+      "example": "Done",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › status-category",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › groups[] › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › interactions",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › agreements",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › agreements",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › columns[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › groups[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › interactions",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › status-category",
+      "part": "value",
+      "example": "Done",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › status-category",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › type",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › lanes[] › wip",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[]",
+      "part": "entry",
+      "example": "Z",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[] › author",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[] › on",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[] › resolved",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › notes[] › text",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › timebox",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "board › title",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    }
+  ]
+}
