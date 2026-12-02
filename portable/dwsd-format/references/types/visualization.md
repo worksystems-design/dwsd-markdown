@@ -28,6 +28,11 @@ every modifier is a spelled-out key, there is **no inline sugar** (no `#status` 
 `[wip]` brackets, no bare-modifier line). A viewer that recognizes the `dwsd.board` fence id
 renders it live; in plain Markdown the same block still reads as a YAML document.
 
+> The **structure** of the block — every key, its form, the retired keys and the diagnostic
+> codes — is defined in [`dsl/board.md`](../dsl/board.md), with a JSON Schema and
+> conformance examples. This page explains what the keys mean; where the two differ,
+> `dsl/board.md` wins.
+
 **Board header fields** (all optional):
 
 | Field | Shape | Meaning |
