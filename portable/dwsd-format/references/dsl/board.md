@@ -1,7 +1,8 @@
 # Board DSL (`dwsd.board`)
 
-A board is a work system's Kanban picture: columns from left to right, optional lanes and
-groups, and the agreements and interactions that hold at each place. It is plain YAML, in a
+A board shows how work flows through a work system — a Kanban board, a Scrum board or any
+other picture of the flow: columns from left to right, optional lanes and groups, and the
+agreements and interactions that hold at each place. It is plain YAML, in a
 fenced block of a [`visualization`](../types/visualization.md) file
 (`visualization-type: board`) or in a file of its own.
 
