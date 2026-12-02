@@ -1,0 +1,12 @@
+mode: mixed
+entries:
+  - name: Equipment Check Rhythm
+    type: driver
+    derived-from: "[[Equipment Checks Are Skipped]]"
+  - name: Weekly Check Review
+    type: proposal
+    derived-from: Equipment Check Rhythm
+  - name: "[[Voice Memo Handover]]"
+    delta: remove
+  - name: handover depends on memory
+    type: insight

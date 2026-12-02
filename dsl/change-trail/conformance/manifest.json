@@ -1,0 +1,168 @@
+{
+  "kind": "change-trail",
+  "checkedWith": "parse + the retired-focus notice, no organization graph; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "whole-trail",
+      "file": "valid/whole-trail.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "around-radius",
+      "file": "valid/around-radius.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "around-self-mixed",
+      "file": "valid/around-self-mixed.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "declared-inline-entries",
+      "file": "valid/declared-inline-entries.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "declared-references",
+      "file": "valid/declared-references.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "reference-delta",
+      "file": "valid/reference-delta.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "mixed-inline-entries",
+      "file": "valid/mixed-inline-entries.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "mixed-remove",
+      "file": "valid/mixed-remove.dwsd-change-trail",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-change-trail",
+      "codes": [
+        "parse.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-key",
+      "file": "invalid/unknown-key.dwsd-change-trail",
+      "codes": [
+        "change-trail.unknown-key"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-around",
+      "file": "invalid/invalid-around.dwsd-change-trail",
+      "codes": [
+        "change-trail.invalid-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "around-and-focus",
+      "file": "invalid/around-and-focus.dwsd-change-trail",
+      "codes": [
+        "change-trail.around-and-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-focus",
+      "file": "invalid/retired-focus.dwsd-change-trail",
+      "codes": [
+        "change-trail.retired-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "unknown-show",
+      "file": "invalid/unknown-show.dwsd-change-trail",
+      "codes": [
+        "change-trail.unknown-show"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unsupported-radius",
+      "file": "invalid/unsupported-radius.dwsd-change-trail",
+      "codes": [
+        "change-trail.unsupported-radius"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "entries-in-infer-mode",
+      "file": "invalid/entries-in-infer-mode.dwsd-change-trail",
+      "codes": [
+        "change-trail.entries-ignored"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-stage-key",
+      "file": "invalid/retired-stage-key.dwsd-change-trail",
+      "codes": [
+        "change-trail.retired-stage-key"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-type",
+      "file": "invalid/unknown-type.dwsd-change-trail",
+      "codes": [
+        "change-trail.unknown-type"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "duplicate-entry",
+      "file": "invalid/duplicate-entry.dwsd-change-trail",
+      "codes": [
+        "change-trail.duplicate-entry"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "bare-link-unresolved",
+      "file": "invalid/bare-link-unresolved.dwsd-change-trail",
+      "codes": [
+        "change-trail.bare-link-unresolved"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "reference-key",
+      "file": "invalid/reference-key.dwsd-change-trail",
+      "codes": [
+        "change-trail.reference-key"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-delta",
+      "file": "invalid/unknown-delta.dwsd-change-trail",
+      "codes": [
+        "change-trail.unknown-delta"
+      ],
+      "schema": "fail"
+    }
+  ]
+}

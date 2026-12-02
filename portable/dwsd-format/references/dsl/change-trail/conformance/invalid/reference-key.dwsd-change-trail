@@ -1,0 +1,8 @@
+mode: declared
+entries:
+  - "[[Orders Missed at Shift Change]]"
+  - name: "[[Handover Depends on Memory]]"
+    type: insight
+  - name: Reliable Handover Routine
+    type: driver
+    derived-from: "[[Handover Depends on Memory]]"

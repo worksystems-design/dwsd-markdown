@@ -1,0 +1,14 @@
+mode: infer
+entries:
+  - name: Orders Missed at Shift Change
+    type: signal
+  - name: Handover Depends on Memory
+    type: insight
+    derived-from: Orders Missed at Shift Change
+  - name: Reliable Handover
+    type: driver
+    derived-from: Handover Depends on Memory
+  - name: Written Shift Log
+    type: proposal
+    derived-from: Reliable Handover
+    delta: add

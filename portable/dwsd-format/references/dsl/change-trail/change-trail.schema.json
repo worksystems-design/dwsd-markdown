@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DWSD change-trail DSL (`dwsd.change-trail` fence, `*.dwsd-change-trail` file)",
+  "$comment": "Generated from the reference parser; do not edit. Validate the YAML-parsed value (yaml core schema: unquoted 1, true, null are not strings). The schema describes the intended form of every key: what a correct file is. The parser is more tolerant (it drops or coerces some wrong values without a diagnostic); those cases are listed in the parser-lags file, the schema is not loosened for them. The cross-reference checks (a name listed twice, a bare link that names no inline entry) and the checks against the organization (centers, references, file links that resolve) are out of its reach. additionalProperties is false because the parser reports unknown keys at every scope; deprecated properties are retired keys. An empty document (YAML null) is a correct file.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "description": "The fence body is one YAML mapping, with no wrapper key. An empty body (or comments only) is the whole trail and gives no diagnostic; a scalar or list root gives `change-trail.not-a-mapping`.",
+  "properties": {
+    "around": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+        },
+        {
+          "const": "self"
+        }
+      ],
+      "description": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the entity whose file holds the fence). The reader also takes a bare name, `self` in any case and YAML's nested-array reading of an unquoted `[[Name]]`. `null` counts as absent; another value (blank, number, list, mapping) gives no center."
+    },
+    "show": {
+      "type": "string",
+      "enum": [
+        "all",
+        "open",
+        "recent"
+      ],
+      "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+      "description": "Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `all`.",
+      "default": "all"
+    },
+    "radius": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "const": "inf"
+        }
+      ],
+      "description": "Steps from the center; meaning only with a center. A fraction is floored silently, a negative number is clamped to 0, `inf` is read in any case. `null` counts as absent; a number written as a string, a list or a mapping is ignored."
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+      "description": "`infer` draws the organization's trail, `declared` only the fence's entries, `mixed` lays the entries over the organization's trail. Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `infer`. `infer` is left out of the AST.",
+      "default": "infer"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inlineEntry"
+      },
+      "description": "The fence's own entries: inline entries and references to files. Read only with `mode: declared` or `mixed`. `null` counts as absent; a non-list is reported and ignored. Inline entries land in `entries`, references in `references`."
+    },
+    "focus": {
+      "type": "string",
+      "deprecated": true,
+      "description": "Retired 2026-10-20, replaced by `around`. Still read as `around` (same values) when `around` is absent (change-trail.retired-focus)."
+    }
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "`entries` draw only with `mode: declared` or `mode: mixed`.",
+      "if": {
+        "type": "object",
+        "required": [
+          "entries"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "mode"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "declared",
+              "mixed"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "`around` and its retired spelling `focus` are not both set.",
+      "not": {
+        "type": "object",
+        "required": [
+          "around",
+          "focus"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "inline": {
+      "type": "object",
+      "description": "An inline entry: a change entity defined in the fence, with the frontmatter keys of its `type` in the file's own spelling. An item that is not a mapping and not a `\"[[Name]]\"` string, or has no usable `name`, is dropped with `change-trail.invalid-entry`. A name may appear once in the fence, inline or as a reference.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "not": {
+            "pattern": "^\\s*\\[\\["
+          },
+          "description": "Non-blank after trim. A bare name is an inline entry; a name written `\"[[Name]]\"` makes the item a reference."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "signal",
+            "insight",
+            "driver",
+            "proposal",
+            "organizational-decision-record",
+            "agreement"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "The same values as a file's `type:`; the short `odr` is gone. Case and surrounding whitespace are forgiven. A missing, non-string or unknown value drops the item."
+        },
+        "derived-from": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "One link or a list. A bare name is an inline entry of this fence (`derivedFrom`); a quoted `\"[[Name]]\"` is a file (`derivedFromFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported."
+        },
+        "observes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "One link or a list. A bare name is an inline entry of this fence (`observes`); a quoted `\"[[Name]]\"` is a file (`observesFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported."
+        },
+        "for-domain": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+              }
+            }
+          ],
+          "$comment": "A wikilink may be followed by a #locator.",
+          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently."
+        },
+        "agreement-of": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+              }
+            }
+          ],
+          "$comment": "A wikilink may be followed by a #locator.",
+          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently."
+        },
+        "status": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Any non-blank scalar; a number or boolean is read as its text, a blank or non-scalar value is ignored. Not checked against a set."
+        },
+        "created_at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Underscore spelling, as in a file. The reader keeps any non-blank scalar as text and checks no format."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "remove"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta."
+        },
+        "stage": {
+          "not": {},
+          "deprecated": true,
+          "description": "Retired 2026-10-23, replaced by `type`. A warning (change-trail.retired-stage-key)."
+        }
+      },
+      "required": [
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "inlineEntry": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+        },
+        {
+          "$ref": "#/$defs/reference"
+        },
+        {
+          "$ref": "#/$defs/inline"
+        }
+      ],
+      "$comment": "An entries item: a quoted \"[[Name]]\" or a mapping whose name is one (a reference to a file), or a mapping with a bare name (an inline entry)."
+    },
+    "reference": {
+      "type": "object",
+      "description": "A reference to a file, which defines the entity: a quoted `\"[[Name]]\"` item, or a mapping whose `name` is one. It carries only `delta`; any other key is reported and ignored.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$",
+          "description": "A quoted `\"[[Name]]\"` (YAML's nested-array reading of an unquoted one is also read)."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "remove"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+mode: declared
+entries:
+  - "[[Sourdough Sold Out Before 9am]]"
+  - "[[Market Street Morning Sourdough Shortfall]]"
+  - name: Weekend Sourdough Buffer
+    type: driver
+    derived-from: "[[Market Street Morning Sourdough Shortfall]]"
+  - name: Bake Sourdough Twice on Saturdays
+    type: proposal
+    derived-from: Weekend Sourdough Buffer

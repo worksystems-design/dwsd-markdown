@@ -1,0 +1,220 @@
+{
+  "kind": "change-trail",
+  "description": "Values the schema rejects (not the intended form) that the reference parser accepts without any diagnostic. Each is a candidate for a parser warning; the schema stays strict. `ignored`: the trail reads as if the value were absent; `coerced`: the parser keeps the value in some form.",
+  "lags": [
+    {
+      "path": "change-trail › around",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › around",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[]",
+      "part": "entry",
+      "example": " [[Z]] ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[]",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] (reference) › delta",
+      "part": "value",
+      "example": " Remove ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] (reference) › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] (reference) › name",
+      "part": "value",
+      "example": [
+        [
+          "Z"
+        ]
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › agreement-of",
+      "part": "value",
+      "example": [
+        [
+          "Z"
+        ]
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › agreement-of",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › created_at",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › created_at",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › delta",
+      "part": "value",
+      "example": " Remove ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › derived-from",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › derived-from",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › for-domain",
+      "part": "value",
+      "example": [
+        [
+          "Z"
+        ]
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › for-domain",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › observes",
+      "part": "value",
+      "example": [
+        "a",
+        5
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › observes",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › status",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › status",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › entries[] › type",
+      "part": "value",
+      "example": " Insight ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › mode",
+      "part": "value",
+      "example": " Mixed ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › mode",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › radius",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › radius",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › show",
+      "part": "value",
+      "example": " Open ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "change-trail › show",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    }
+  ]
+}

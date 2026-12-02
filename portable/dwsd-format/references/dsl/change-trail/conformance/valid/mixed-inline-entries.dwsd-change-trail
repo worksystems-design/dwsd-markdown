@@ -1,0 +1,15 @@
+around: "[[Battery Swaps Slow Down Evening Routes]]"
+mode: mixed
+entries:
+  - name: Swap Times Differ per Hub
+    type: insight
+    derived-from: "[[Battery Swaps Slow Down Evening Routes]]"
+    delta: add
+  - name: Standard Swap Procedure
+    type: driver
+    derived-from: Swap Times Differ per Hub
+    delta: add
+  - name: Swap Training for Pilots
+    type: driver
+    derived-from: Swap Times Differ per Hub
+    delta: add

@@ -9,8 +9,9 @@ versioned with it ([conventions](../conventions.md) › Format versions).
 | DSL | Fence tag | Own file | Page |
 |---|---|---|---|
 | Board | `dwsd.board` | `.dwsd-board` | [board.md](board.md) |
+| Change trail | `dwsd.change-trail` | `.dwsd-change-trail` | [change-trail.md](change-trail.md) |
 
-The flight route, topology, org chart, units and change trail DSLs follow; until then
+The flight route, topology, org chart and units DSLs follow; until then
 [conventions](../conventions.md) › Embedded DSL fences and the type pages describe them.
 
 For each DSL:

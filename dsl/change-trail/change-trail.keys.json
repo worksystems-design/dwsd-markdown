@@ -1,0 +1,565 @@
+{
+  "kind": "change-trail",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.change-trail",
+    "aliases": [
+      "dwsd-change-trail",
+      "wsd.change-trail",
+      "wsd-change-trail"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-change-trail"
+  },
+  "unknownKeys": "diagnostic",
+  "emptyDocument": "valid",
+  "scopes": {
+    "root": {
+      "path": "change-trail",
+      "entry": "mapping",
+      "unknownKeyCode": "change-trail.unknown-key",
+      "rules": [
+        {
+          "description": "`entries` draw only with `mode: declared` or `mode: mixed`.",
+          "codes": [
+            "change-trail.entries-ignored"
+          ]
+        },
+        {
+          "description": "`around` and its retired spelling `focus` are not both set.",
+          "codes": [
+            "change-trail.around-and-focus"
+          ]
+        }
+      ],
+      "note": "The fence body is one YAML mapping, with no wrapper key. An empty body (or comments only) is the whole trail and gives no diagnostic; a scalar or list root gives `change-trail.not-a-mapping`."
+    },
+    "inline": {
+      "path": "change-trail › entries[]",
+      "entry": "mapping",
+      "entryCode": "change-trail.invalid-entry",
+      "unknownKeyCode": "change-trail.invalid-entry",
+      "note": "An inline entry: a change entity defined in the fence, with the frontmatter keys of its `type` in the file's own spelling. An item that is not a mapping and not a `\"[[Name]]\"` string, or has no usable `name`, is dropped with `change-trail.invalid-entry`. A name may appear once in the fence, inline or as a reference."
+    },
+    "reference": {
+      "path": "change-trail › entries[] (reference)",
+      "entry": "mapping",
+      "entryCode": "change-trail.invalid-entry",
+      "unknownKeyCode": "change-trail.reference-key",
+      "note": "A reference to a file, which defines the entity: a quoted `\"[[Name]]\"` item, or a mapping whose `name` is one. It carries only `delta`; any other key is reported and ignored."
+    }
+  },
+  "keys": [
+    {
+      "path": "change-trail › around",
+      "scope": "root",
+      "key": "around",
+      "type": "center",
+      "intended": "a quoted \"[[wikilink]]\", or self",
+      "constraint": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the entity whose file holds the fence). The reader also takes a bare name, `self` in any case and YAML's nested-array reading of an unquoted `[[Name]]`. `null` counts as absent; another value (blank, number, list, mapping) gives no center.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.invalid-focus",
+        "change-trail.unresolved-focus"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "around"
+    },
+    {
+      "path": "change-trail › entries[]",
+      "scope": "root",
+      "key": "entries",
+      "type": "list",
+      "of": "inline",
+      "intended": "a list of inline entries",
+      "constraint": "The fence's own entries: inline entries and references to files. Read only with `mode: declared` or `mixed`. `null` counts as absent; a non-list is reported and ignored. Inline entries land in `entries`, references in `references`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.invalid-entry",
+        "change-trail.entries-ignored",
+        "change-trail.duplicate-entry"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "entries"
+    },
+    {
+      "path": "change-trail › focus",
+      "scope": "root",
+      "key": "focus",
+      "type": "any",
+      "constraint": "Still read as `around` (same values) when `around` is absent.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-20",
+        "sinceFormat": null,
+        "replacedBy": "around",
+        "effect": "read"
+      },
+      "codes": [
+        "change-trail.retired-focus"
+      ],
+      "required": false
+    },
+    {
+      "path": "change-trail › mode",
+      "scope": "root",
+      "key": "mode",
+      "type": "enum",
+      "values": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "intended": "one of infer, declared, mixed",
+      "normalize": "trim-lowercase",
+      "constraint": "`infer` draws the organization's trail, `declared` only the fence's entries, `mixed` lays the entries over the organization's trail. Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `infer`. `infer` is left out of the AST.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unknown-mode"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "default": "infer",
+      "astField": "mode"
+    },
+    {
+      "path": "change-trail › radius",
+      "scope": "root",
+      "key": "radius",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps from the center; meaning only with a center. A fraction is floored silently, a negative number is clamped to 0, `inf` is read in any case. `null` counts as absent; a number written as a string, a list or a mapping is ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "radius"
+    },
+    {
+      "path": "change-trail › show",
+      "scope": "root",
+      "key": "show",
+      "type": "enum",
+      "values": [
+        "all",
+        "open",
+        "recent"
+      ],
+      "intended": "one of all, open, recent",
+      "normalize": "trim-lowercase",
+      "constraint": "Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `all`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unknown-show"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "default": "all",
+      "astField": "show"
+    },
+    {
+      "path": "change-trail › entries[] › agreement-of",
+      "scope": "inline",
+      "key": "agreement-of",
+      "type": "links",
+      "form": "string-or-list",
+      "intended": "a quoted \"[[wikilink]]\" or a list of them",
+      "constraint": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.bare-link-unresolved"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreementOf"
+    },
+    {
+      "path": "change-trail › entries[] › created_at",
+      "scope": "inline",
+      "key": "created_at",
+      "type": "date",
+      "intended": "a date YYYY-MM-DD",
+      "constraint": "Underscore spelling, as in a file. The reader keeps any non-blank scalar as text and checks no format.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "createdAt"
+    },
+    {
+      "path": "change-trail › entries[] › delta",
+      "scope": "inline",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "remove"
+      ],
+      "intended": "one of add, remove",
+      "normalize": "trim-lowercase",
+      "constraint": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "change-trail › entries[] › derived-from",
+      "scope": "inline",
+      "key": "derived-from",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "One link or a list. A bare name is an inline entry of this fence (`derivedFrom`); a quoted `\"[[Name]]\"` is a file (`derivedFromFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.bare-link-unresolved",
+        "change-trail.unresolved-derived-from"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "derivedFrom"
+    },
+    {
+      "path": "change-trail › entries[] › for-domain",
+      "scope": "inline",
+      "key": "for-domain",
+      "type": "links",
+      "form": "string-or-list",
+      "intended": "a quoted \"[[wikilink]]\" or a list of them",
+      "constraint": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.bare-link-unresolved"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "forDomain"
+    },
+    {
+      "path": "change-trail › entries[] › name",
+      "scope": "inline",
+      "key": "name",
+      "type": "plain-name",
+      "intended": "a non-blank string, not written as a [[wikilink]]",
+      "constraint": "Non-blank after trim. A bare name is an inline entry; a name written `\"[[Name]]\"` makes the item a reference.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.invalid-entry",
+        "change-trail.duplicate-entry"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "change-trail › entries[] › observes",
+      "scope": "inline",
+      "key": "observes",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "One link or a list. A bare name is an inline entry of this fence (`observes`); a quoted `\"[[Name]]\"` is a file (`observesFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.bare-link-unresolved"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "observes"
+    },
+    {
+      "path": "change-trail › entries[] › stage",
+      "scope": "inline",
+      "key": "stage",
+      "type": "any",
+      "constraint": "Warning; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-23",
+        "sinceFormat": null,
+        "replacedBy": "type",
+        "effect": "error"
+      },
+      "codes": [
+        "change-trail.retired-stage-key"
+      ],
+      "required": false
+    },
+    {
+      "path": "change-trail › entries[] › status",
+      "scope": "inline",
+      "key": "status",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Any non-blank scalar; a number or boolean is read as its text, a blank or non-scalar value is ignored. Not checked against a set.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "status"
+    },
+    {
+      "path": "change-trail › entries[] › type",
+      "scope": "inline",
+      "key": "type",
+      "type": "enum",
+      "values": [
+        "signal",
+        "insight",
+        "driver",
+        "proposal",
+        "organizational-decision-record",
+        "agreement"
+      ],
+      "intended": "one of signal, insight, driver, proposal, organizational-decision-record, agreement",
+      "normalize": "trim-lowercase",
+      "constraint": "The same values as a file's `type:`; the short `odr` is gone. Case and surrounding whitespace are forgiven. A missing, non-string or unknown value drops the item.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unknown-type"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "astField": "stage"
+    },
+    {
+      "path": "change-trail › entries[] (reference) › delta",
+      "scope": "reference",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "remove"
+      ],
+      "intended": "one of add, remove",
+      "normalize": "trim-lowercase",
+      "constraint": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "change-trail › entries[] (reference) › name",
+      "scope": "reference",
+      "key": "name",
+      "type": "wikilink",
+      "intended": "a quoted \"[[wikilink]]\"",
+      "constraint": "A quoted `\"[[Name]]\"` (YAML's nested-array reading of an unquoted one is also read).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "change-trail.duplicate-entry"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    }
+  ],
+  "codes": [
+    {
+      "code": "parse.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the whole trail is shown.",
+      "reachable": "yes"
+    },
+    {
+      "code": "parse.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the whole trail is shown.",
+      "reachable": "no"
+    },
+    {
+      "code": "change-trail.not-a-mapping",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "The fence body is a scalar or a list.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unknown-key",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A top-level key other than around, focus, show, radius, mode, entries.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.invalid-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`around` (or `focus`) is not a usable center.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.around-and-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Both `around` and `focus` are set; `around` wins.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unknown-show",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`show` is outside all, open, recent.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unsupported-radius",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`radius` is neither a number nor `inf`, or is negative (clamped to 0).",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unknown-mode",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`mode` is outside infer, declared, mixed.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.entries-ignored",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`entries` has a valid item while the mode is infer.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.invalid-entry",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`entries` is not a list, an item is neither a mapping nor a `\"[[Name]]\"` string, has no usable `name`, or an inline entry has an unknown key.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.reference-key",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A reference carries a key other than `name` and `delta`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.retired-stage-key",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "An inline entry has the retired key `stage`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unknown-type",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "An inline entry's `type` is missing, not a string or outside the set; the item is dropped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.duplicate-entry",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A name is listed a second time (inline or as a reference); the second is ignored.",
+      "reachable": "yes",
+      "semantic": true
+    },
+    {
+      "code": "change-trail.unknown-delta",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`delta` is not add or remove; the item is kept without a delta.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.bare-link-unresolved",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`for-domain` / `agreement-of` is written without brackets, or a bare `derived-from` / `observes` name names no inline entry of the fence.",
+      "reachable": "yes",
+      "semantic": true
+    },
+    {
+      "code": "change-trail.retired-focus",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The fence has a top-level `focus` and no `around`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "change-trail.unresolved-focus",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "The center is not on the trail, or `around: self` sits outside an entity's own file.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "change-trail.inline-file-exists",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "With `mode: mixed`, an inline entry has the name of a file; the file is drawn.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "change-trail.unresolved-reference",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A reference (without `delta: remove`) names nothing on the trail.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "change-trail.remove-unknown",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A reference with `delta: remove` names nothing on the trail.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "change-trail.unresolved-derived-from",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A `\"[[Name]]\"` in an inline entry's `derived-from` resolves to no file on the trail.",
+      "reachable": "with-lookup"
+    }
+  ]
+}

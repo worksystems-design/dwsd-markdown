@@ -1,0 +1,13 @@
+around: self
+mode: mixed
+entries:
+  - name: Night Shift Strain
+    type: organizational-decision-record
+    derived-from:
+      - "[[Strain Pattern]]"
+    status: accepted
+    delta: add
+  - name: Rest Rule
+    type: agreement
+    derived-from: Night Shift Strain
+    observes: "[[Strain Pattern]]"
