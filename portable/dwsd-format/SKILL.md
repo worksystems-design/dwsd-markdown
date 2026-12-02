@@ -17,10 +17,12 @@ to this one; read them in this order and do not rely on memory of earlier versio
 2. **`references/types/<type>.md`** — open the page of the type before you write one:
    fields, relationships, body sections, a worked example, how to read it.
 3. **`references/templates/<type>.md`** — a bare skeleton to start a new file from.
-4. **`references/conventions.md`** — the full rules (naming, links and locators, `same-as`,
+4. **`references/dsl/<kind>.md`** — the structure of a fenced block (a board, …): keys,
+   forms, retired keys and codes, with a JSON Schema and examples in `references/dsl/<kind>/`.
+5. **`references/conventions.md`** — the full rules (naming, links and locators, `same-as`,
    Live Links, the embedded fences, format versions). Look things up there when the guide
    is not enough.
-5. **`references/contract.json`** — the checkable part as data: types, folders, required and
+6. **`references/contract.json`** — the checkable part as data: types, folders, required and
    known fields, their kinds and allowed values, and the places tools read (`managed`).
 
 Working rules:

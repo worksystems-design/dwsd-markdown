@@ -1,0 +1,10 @@
+title: WIP Limits
+flightlevel: FL2
+
+columns:
+  - Backlog
+  - name: Doing
+    wip: 3
+  - name: Review
+    wip: [1, 2]
+  - Done

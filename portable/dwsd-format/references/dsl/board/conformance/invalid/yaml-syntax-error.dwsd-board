@@ -1,0 +1,5 @@
+title: Malformed indent
+
+lanes:
+  - name: X
+   columns: [Y]

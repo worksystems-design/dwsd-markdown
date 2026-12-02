@@ -1,0 +1,1460 @@
+{
+  "kind": "board",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.board",
+    "aliases": [
+      "dwsd-board",
+      "wsd.board",
+      "wsd-board"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-board"
+  },
+  "unknownKeys": "ignored",
+  "maxGroupDepth": 3,
+  "scopes": {
+    "root": {
+      "path": "board",
+      "entry": "mapping",
+      "note": "The whole document is one YAML mapping. A scalar, list or null root gives an empty board and no diagnostic."
+    },
+    "note": {
+      "path": "board › notes[]",
+      "entry": "mapping",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+    },
+    "column": {
+      "path": "board › columns[]",
+      "entry": "string-or-mapping",
+      "alsoAt": [
+        "board › lanes[] › columns[]",
+        "board › groups[] › columns[]"
+      ],
+      "entryCode": "board.invalid-column",
+      "note": "A bare string is a name-only column. A mapping with a `columns` or `groups` key and no `split` key is a group, not a column."
+    },
+    "split": {
+      "path": "board › columns[] › split",
+      "entry": "mapping"
+    },
+    "section": {
+      "path": "board › columns[] › split › of[]",
+      "entry": "string-or-mapping",
+      "entryCode": "board.invalid-split",
+      "note": "A bare string is a name-only section."
+    },
+    "lane": {
+      "path": "board › lanes[]",
+      "entry": "string-or-mapping",
+      "alsoAt": [
+        "board › groups[] › lanes[]"
+      ],
+      "entryCode": "board.invalid-lane",
+      "note": "A bare string is a name-only lane of type `named`."
+    },
+    "group": {
+      "path": "board › groups[]",
+      "entry": "mapping",
+      "alsoAt": [
+        "board › lanes[] › groups[]",
+        "board › groups[] › groups[]",
+        "board › columns[] (a mapping with `columns` or `groups` and no `split`)"
+      ],
+      "entryCode": "board.invalid-group",
+      "note": "Groups nest up to depth 3; a deeper group is skipped with `board.nested-too-deep`."
+    }
+  },
+  "keys": [
+    {
+      "path": "board › aging",
+      "scope": "root",
+      "key": "aging",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Any non-blank string; no pattern check.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "aging"
+    },
+    {
+      "path": "board › agreements",
+      "scope": "root",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.agreements-invalid",
+        "board.unresolved-ref",
+        "board.note-ambiguous",
+        "board.change-entity-in-agreements"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreements"
+    },
+    {
+      "path": "board › board",
+      "scope": "root",
+      "key": "board",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-07-15",
+        "replacedBy": "title",
+        "effect": "error"
+      },
+      "codes": [
+        "board.retired-key"
+      ],
+      "required": false
+    },
+    {
+      "path": "board › columns[]",
+      "scope": "root",
+      "key": "columns",
+      "type": "list",
+      "of": "column",
+      "intended": "a list of column entries",
+      "constraint": "A non-list is ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "columns"
+    },
+    {
+      "path": "board › flightlevel",
+      "scope": "root",
+      "key": "flightlevel",
+      "type": "enum",
+      "values": [
+        "FL1",
+        "FL2",
+        "FL3"
+      ],
+      "intended": "one of FL1, FL2, FL3",
+      "normalize": "trim",
+      "constraint": "Case-sensitive; surrounding whitespace is forgiven. `null` counts as absent; anything else is dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-flightlevel"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "flightLevel"
+    },
+    {
+      "path": "board › focus-fit",
+      "scope": "root",
+      "key": "focus-fit",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": null,
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › focus_fit",
+      "scope": "root",
+      "key": "focus_fit",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": null,
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › groups[]",
+      "scope": "root",
+      "key": "groups",
+      "type": "list",
+      "of": "group",
+      "intended": "a list of group entries",
+      "constraint": "A group whose subtree holds lanes stays a group node; a columns-only group flattens into `columns` (each column carries the group path) plus a metadata entry in the AST `groups`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-group",
+        "board.nested-too-deep"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "groups"
+    },
+    {
+      "path": "board › interactions",
+      "scope": "root",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.interactions-invalid"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "interactions"
+    },
+    {
+      "path": "board › labels",
+      "scope": "root",
+      "key": "labels",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": "tags",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › lanes[]",
+      "scope": "root",
+      "key": "lanes",
+      "type": "list",
+      "of": "lane",
+      "intended": "a list of lane entries",
+      "constraint": "A non-list is ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "lanes"
+    },
+    {
+      "path": "board › notes[]",
+      "scope": "root",
+      "key": "notes",
+      "type": "list",
+      "of": "note",
+      "intended": "a list of note entries",
+      "constraint": "A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "notes"
+    },
+    {
+      "path": "board › policy",
+      "scope": "root",
+      "key": "policy",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › refs",
+      "scope": "root",
+      "key": "refs",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › tags",
+      "scope": "root",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "board › timebox",
+      "scope": "root",
+      "key": "timebox",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Any non-blank string, no pattern check (a duration like `2w` is the intended form). An absolute date in the past raises the validator warning.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.timebox-in-past"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "timebox"
+    },
+    {
+      "path": "board › title",
+      "scope": "root",
+      "key": "title",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "title"
+    },
+    {
+      "path": "board › notes[] › author",
+      "scope": "note",
+      "key": "author",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "author"
+    },
+    {
+      "path": "board › notes[] › on",
+      "scope": "note",
+      "key": "on",
+      "type": "locator",
+      "intended": "a non-blank position locator string",
+      "constraint": "Position locator in the same board: optional `.` root, segments `lane:` / `group:` / `col:` / `split:`, optional `::before` / `::in` / `::after`. `.` alone is the whole board. Resolves case-insensitively to exactly one place.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.note-orphan"
+      ],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "locator"
+    },
+    {
+      "path": "board › notes[] › resolved",
+      "scope": "note",
+      "key": "resolved",
+      "type": "boolean",
+      "intended": "true or false",
+      "constraint": "Only the literal `true` counts.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": false,
+      "astField": "resolved"
+    },
+    {
+      "path": "board › notes[] › text",
+      "scope": "note",
+      "key": "text",
+      "type": "text",
+      "intended": "a string",
+      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": "",
+      "astField": "text"
+    },
+    {
+      "path": "board › columns[] › aging",
+      "scope": "column",
+      "key": "aging",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Any non-blank string; no pattern check.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "aging"
+    },
+    {
+      "path": "board › columns[] › agreements",
+      "scope": "column",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.agreements-invalid",
+        "board.unresolved-ref",
+        "board.note-ambiguous",
+        "board.change-entity-in-agreements"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreements"
+    },
+    {
+      "path": "board › columns[] › check",
+      "scope": "column",
+      "key": "check",
+      "type": "any",
+      "constraint": "Still read as an agreement `DoD: <text>` after the column's own.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-11-26",
+        "replacedBy": "agreements",
+        "effect": "read"
+      },
+      "codes": [
+        "board.retired-check"
+      ],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › group",
+      "scope": "column",
+      "key": "group",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "Group path, outer to inner, added under the group the column sits in. A path deeper than 3 raises the validator info.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.nested-group-too-deep"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "group"
+    },
+    {
+      "path": "board › columns[] › interactions",
+      "scope": "column",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.interactions-invalid"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "interactions"
+    },
+    {
+      "path": "board › columns[] › labels",
+      "scope": "column",
+      "key": "labels",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": "tags",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › max-returns",
+      "scope": "column",
+      "key": "max-returns",
+      "type": "count",
+      "intended": "an integer >= 0",
+      "constraint": "Any YAML number is read (no range check, so 2.5 and -1 pass); anything else is ignored.",
+      "aliases": [
+        "max_returns"
+      ],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "returns"
+    },
+    {
+      "path": "board › columns[] › name",
+      "scope": "column",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-column"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "board › columns[] › policy",
+      "scope": "column",
+      "key": "policy",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › refs",
+      "scope": "column",
+      "key": "refs",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › split",
+      "scope": "column",
+      "key": "split",
+      "type": "map",
+      "of": "split",
+      "intended": "a mapping (split)",
+      "constraint": "`null` counts as absent; a non-mapping is dropped. With no valid section the whole split is dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-split"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "split"
+    },
+    {
+      "path": "board › columns[] › status-category",
+      "scope": "column",
+      "key": "status-category",
+      "type": "enum",
+      "values": [
+        "to-do",
+        "in-progress",
+        "done",
+        "waiting",
+        "assess"
+      ],
+      "intended": "one of to-do, in-progress, done, waiting, assess",
+      "normalize": "trim-lowercase",
+      "constraint": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-status-category"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "statusCategory"
+    },
+    {
+      "path": "board › columns[] › statuses",
+      "scope": "column",
+      "key": "statuses",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-11-16",
+        "replacedBy": null,
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › tags",
+      "scope": "column",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "board › columns[] › wip",
+      "scope": "column",
+      "key": "wip",
+      "type": "wip",
+      "intended": "an integer >= 0, or a list of two integers >= 0 [min, max]",
+      "constraint": "A number N is the maximum only; `[min, max]` is a range. The validator wants integers >= 0, min <= max, not `[0, 0]` (it checks top-level columns and their split sections only).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-wip",
+        "board.invalid-wip-range"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "wipMax"
+    },
+    {
+      "path": "board › columns[] › split › direction",
+      "scope": "split",
+      "key": "direction",
+      "type": "enum",
+      "values": [
+        "horizontal",
+        "vertical"
+      ],
+      "intended": "one of horizontal, vertical",
+      "normalize": "trim",
+      "constraint": "Case-sensitive; a non-string is ignored, another string falls back to vertical. Vertical is left out of the AST.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-split"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "ignored",
+      "default": "vertical",
+      "astField": "splitDirection"
+    },
+    {
+      "path": "board › columns[] › split › of[]",
+      "scope": "split",
+      "key": "of",
+      "type": "list",
+      "of": "section",
+      "intended": "a list of section entries",
+      "constraint": "The sections. A non-list, or no valid section, drops the split without a diagnostic.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "split"
+    },
+    {
+      "path": "board › columns[] › split › of[] › aging",
+      "scope": "section",
+      "key": "aging",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Any non-blank string; no pattern check.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "aging"
+    },
+    {
+      "path": "board › columns[] › split › of[] › agreements",
+      "scope": "section",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.agreements-invalid",
+        "board.unresolved-ref",
+        "board.note-ambiguous",
+        "board.change-entity-in-agreements"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreements"
+    },
+    {
+      "path": "board › columns[] › split › of[] › interactions",
+      "scope": "section",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.interactions-invalid"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "interactions"
+    },
+    {
+      "path": "board › columns[] › split › of[] › name",
+      "scope": "section",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-split"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "board › columns[] › split › of[] › policy",
+      "scope": "section",
+      "key": "policy",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › split › of[] › refs",
+      "scope": "section",
+      "key": "refs",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › split › of[] › status",
+      "scope": "section",
+      "key": "status",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": "status-category",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › columns[] › split › of[] › status-category",
+      "scope": "section",
+      "key": "status-category",
+      "type": "enum",
+      "values": [
+        "to-do",
+        "in-progress",
+        "done",
+        "waiting",
+        "assess"
+      ],
+      "intended": "one of to-do, in-progress, done, waiting, assess",
+      "normalize": "trim-lowercase",
+      "constraint": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-status-category"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "tag"
+    },
+    {
+      "path": "board › columns[] › split › of[] › wip",
+      "scope": "section",
+      "key": "wip",
+      "type": "wip",
+      "intended": "an integer >= 0, or a list of two integers >= 0 [min, max]",
+      "constraint": "As column `wip` (a number is the maximum only).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-wip",
+        "board.invalid-wip-range"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "wipMax"
+    },
+    {
+      "path": "board › lanes[] › agreements",
+      "scope": "lane",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.agreements-invalid",
+        "board.unresolved-ref",
+        "board.note-ambiguous",
+        "board.change-entity-in-agreements"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreements"
+    },
+    {
+      "path": "board › lanes[] › columns[]",
+      "scope": "lane",
+      "key": "columns",
+      "type": "list",
+      "of": "column",
+      "intended": "a list of column entries",
+      "constraint": "Lane-local columns; with `groups` they form the lane's children, columns first.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "children"
+    },
+    {
+      "path": "board › lanes[] › groups[]",
+      "scope": "lane",
+      "key": "groups",
+      "type": "list",
+      "of": "group",
+      "intended": "a list of group entries",
+      "constraint": "Lane-local groups (depth counts from 1 inside the lane).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-group"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "children"
+    },
+    {
+      "path": "board › lanes[] › interactions",
+      "scope": "lane",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.interactions-invalid"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "interactions"
+    },
+    {
+      "path": "board › lanes[] › labels",
+      "scope": "lane",
+      "key": "labels",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": "tags",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › lanes[] › name",
+      "scope": "lane",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-lane"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "board › lanes[] › policy",
+      "scope": "lane",
+      "key": "policy",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › lanes[] › refs",
+      "scope": "lane",
+      "key": "refs",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › lanes[] › status-category",
+      "scope": "lane",
+      "key": "status-category",
+      "type": "enum",
+      "values": [
+        "to-do",
+        "in-progress",
+        "done",
+        "waiting",
+        "assess"
+      ],
+      "intended": "one of to-do, in-progress, done, waiting, assess",
+      "normalize": "trim-lowercase",
+      "constraint": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-status-category"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "statusCategory"
+    },
+    {
+      "path": "board › lanes[] › tags",
+      "scope": "lane",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "board › lanes[] › type",
+      "scope": "lane",
+      "key": "type",
+      "type": "enum",
+      "values": [
+        "named",
+        "assignee",
+        "expedite"
+      ],
+      "intended": "one of named, assignee, expedite",
+      "normalize": "none",
+      "constraint": "Case-sensitive and not trimmed. A non-string is ignored; another string falls back to `named`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.unknown-lane-type"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "ignored",
+      "default": "named",
+      "astField": "type"
+    },
+    {
+      "path": "board › lanes[] › wip",
+      "scope": "lane",
+      "key": "wip",
+      "type": "wip",
+      "intended": "an integer >= 0, or a list of two integers >= 0 [min, max]",
+      "constraint": "A number N binds both minimum and maximum; `[min, max]` is a range. The validator checks top-level lanes of type `named`, and flags a wip on another type.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-wip",
+        "board.invalid-wip-range",
+        "board.lane-wip-on-non-named"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "wipMax"
+    },
+    {
+      "path": "board › groups[] › agreements",
+      "scope": "group",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "A string stays a string, a list stays a list (trimmed, non-strings and blanks dropped). An entry that is `[[...]]` is a wikilink; other entries are inline text.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.agreements-invalid",
+        "board.unresolved-ref",
+        "board.note-ambiguous",
+        "board.change-entity-in-agreements"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "agreements"
+    },
+    {
+      "path": "board › groups[] › columns[]",
+      "scope": "group",
+      "key": "columns",
+      "type": "list",
+      "of": "column",
+      "intended": "a list of column entries",
+      "constraint": "The group's columns; each carries the group path.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "children"
+    },
+    {
+      "path": "board › groups[] › groups[]",
+      "scope": "group",
+      "key": "groups",
+      "type": "list",
+      "of": "group",
+      "intended": "a list of group entries",
+      "constraint": "Sub-groups.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.nested-too-deep"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "children"
+    },
+    {
+      "path": "board › groups[] › interactions",
+      "scope": "group",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Always a list in the AST (a single string is wrapped); trimmed, non-strings and blanks dropped. Wikilink or inline entries.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.interactions-invalid"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "interactions"
+    },
+    {
+      "path": "board › groups[] › labels",
+      "scope": "group",
+      "key": "labels",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-21",
+        "replacedBy": "tags",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › groups[] › lanes[]",
+      "scope": "group",
+      "key": "lanes",
+      "type": "list",
+      "of": "lane",
+      "intended": "a list of lane entries",
+      "constraint": "Read only when the group stays a node (its subtree holds lanes); a columns-only group ignores it.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "children"
+    },
+    {
+      "path": "board › groups[] › name",
+      "scope": "group",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; a YAML number, boolean or null is not a name (quote it). Duplicate names are allowed.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-group"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "board › groups[] › policy",
+      "scope": "group",
+      "key": "policy",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › groups[] › refs",
+      "scope": "group",
+      "key": "refs",
+      "type": "any",
+      "constraint": "Ignored silently, like an unknown key.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-06-22",
+        "replacedBy": "agreements",
+        "effect": "ignored"
+      },
+      "codes": [],
+      "required": false
+    },
+    {
+      "path": "board › groups[] › status-category",
+      "scope": "group",
+      "key": "status-category",
+      "type": "enum",
+      "values": [
+        "to-do",
+        "in-progress",
+        "done",
+        "waiting",
+        "assess"
+      ],
+      "intended": "one of to-do, in-progress, done, waiting, assess",
+      "normalize": "trim-lowercase",
+      "constraint": "One lowercase value, not a list. Case and surrounding whitespace are forgiven. `null` counts as absent; anything else outside the set is dropped (no tint).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "board.invalid-status-category"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "statusCategory"
+    },
+    {
+      "path": "board › groups[] › tags",
+      "scope": "group",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    }
+  ],
+  "codes": [
+    {
+      "code": "board.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the board is empty.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the board is empty.",
+      "reachable": "no"
+    },
+    {
+      "code": "board.retired-key",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The root mapping has the retired key `board`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.retired-check",
+      "severity": "info",
+      "stage": "parse",
+      "trigger": "A column has the retired key `check`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-flightlevel",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`flightlevel` is set but not FL1, FL2 or FL3.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-status-category",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`status-category` is set outside the closed set.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-wip",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`wip` is neither a number nor a list of two numbers.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-column",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A column entry is a blank string, not a string or mapping, or has no usable `name`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-lane",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A lane entry is a blank string, not a string or mapping, or has no usable `name`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.unknown-lane-type",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Lane `type` is a string outside named, assignee, expedite.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-split",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`split` is not a mapping, a section is blank, of the wrong type or nameless, or `direction` is unknown.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-group",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A group entry is not a mapping or has no usable `name`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.nested-too-deep",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Groups nest deeper than 3; the deeper group is skipped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.invalid-wip-range",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A wip is not an integer >= 0, or min > max, or `[0, 0]`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.lane-wip-on-non-named",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A lane of type assignee or expedite has a wip.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.empty-board",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The board has a title but no columns and no lanes.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.flightlevel-unknown",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "The AST flight level is not FL1 to FL3 (the parser already drops those).",
+      "reachable": "no"
+    },
+    {
+      "code": "board.timebox-in-past",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "`timebox` is an absolute date before now.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.agreements-invalid",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "`agreements` is blank, has a blank or non-string entry, or has the wrong type (the parser already cleans these).",
+      "reachable": "no"
+    },
+    {
+      "code": "board.interactions-invalid",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "`interactions` is not a list or has a blank or non-string entry (the parser already cleans these).",
+      "reachable": "no"
+    },
+    {
+      "code": "board.label-typo-suspect",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A `status-category` value is one edit away from a root `tags` entry.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.unresolved-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A wikilink agreement does not resolve in the organization.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "board.note-ambiguous",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A wikilink resolves to a plain note whose name several notes share.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "board.change-entity-in-agreements",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A wikilink agreement resolves to a change entity (signal, insight, driver, proposal, decision record).",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "board.unresolved-position-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A position ref from elsewhere in the organization points at a place on this board that does not exist.",
+      "reachable": "with-position-refs"
+    },
+    {
+      "code": "board.ambiguous-position-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A position ref from elsewhere in the organization matches more than one place on this board.",
+      "reachable": "with-position-refs"
+    },
+    {
+      "code": "board.note-orphan",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A note's `on` locator resolves to no place, or to more than one.",
+      "reachable": "yes"
+    },
+    {
+      "code": "board.nested-group-too-deep",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A column's group path has more than 3 levels.",
+      "reachable": "yes"
+    }
+  ]
+}

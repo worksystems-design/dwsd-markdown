@@ -1,0 +1,5 @@
+title: Bad WIP
+
+columns:
+  - { name: Ready, wip: [5, 2] }
+  - { name: Doing, wip: 3 }

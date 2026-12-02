@@ -1,0 +1,7 @@
+title: Columns
+flightlevel: FL2
+
+columns:
+  - Backlog
+  - name: Doing
+  - Done

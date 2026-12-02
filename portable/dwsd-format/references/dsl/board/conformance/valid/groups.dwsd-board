@@ -1,0 +1,12 @@
+title: Groups
+flightlevel: FL2
+
+groups:
+  - name: Development
+    columns:
+      - In Dev
+      - Code Review
+  - name: Delivery
+    columns:
+      - Staging
+      - Done

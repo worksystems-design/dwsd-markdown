@@ -1,0 +1,6 @@
+title: Half-typed input
+
+columns:
+  - Ready
+  - { name: Doing, wip: abc }
+  - Done

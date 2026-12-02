@@ -1,0 +1,16 @@
+title: Sprint 14 Retro Board
+
+columns:
+  - Backlog
+  - In Progress
+  - Review
+  - Done
+
+notes:
+  - on: "col:In Progress::in"
+    text: WIP feels too high here — revisit the limit at next planning
+  - on: "col:Review::in"
+    text: Two items were stuck waiting on external approval — cleared
+    resolved: true
+  - on: "col:Staging::in"
+    text: Old note pinned to the Staging column we retired last week
