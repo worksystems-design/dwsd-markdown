@@ -767,6 +767,10 @@ and where its agreements landed. Same files, read from a different place.
 
 ## Embedded DSL fences
 
+The **structure** of each fence — keys, forms, retired keys, diagnostic codes — is defined in
+[`dsl/`](dsl/README.md), one page per DSL with a JSON Schema and conformance examples (since
+1.13.0). This section says what each view shows; where the two differ, `dsl/` wins.
+
 Six fence tags are parsed and rendered by the app. All six DSLs are **plain YAML**,
 and all fence tags use the dot form. The first two are tied to a type and are **authored**;
 the other four are **inferred views** that may appear in any entity body — the topology,
@@ -782,7 +786,8 @@ org chart and units view may also stand alone as a file (see below):
   [`types/flight-route.md`](types/flight-route.md).
 - **any entity** (optional) → ```` ```dwsd.topology ```` — an inline **flight-level
   context map**, inferred from the org's relationships rather than authored. Keys:
-  `mode: infer` (the only mode so far), `around:` (a wikilink naming the entity to center
+  `mode:` (`infer`, the default; `declared` or `mixed` let it carry `work-systems:` and
+  `contributes-to:` of its own, a sketch), `around:` (a wikilink naming the entity to center
   on; when omitted, the map centers on the entity hosting the block), and `radius:` (how
   many relationship hops the map reaches). Purely a view — it declares no relationships
   and is never part of a type's required body structure.
@@ -790,7 +795,7 @@ org chart and units view may also stand alone as a file (see below):
   every `individual` and its `reports-to` chain, drawn top-down as a tree of person boxes.
   A person without `reports-to` is a root; a vacancy is an individual with the position in
   `role:` (the Goldcrust and Voltfeld examples name theirs `NA1`). Keys: `mode: infer`,
-  `around:` (a person), `radius:` (a number or `{ up, down }`), and `notes:` — a note
+  `around:` (a person), `radius:` (a number, `inf`, or `{ up, down, lateral }`), and `notes:` — a note
   written on a box, naming it with a bare wikilink. Nothing else is listed in the fence:
   rename a file or move a `reports-to`, and the chart follows.
 - **any entity** (optional) → ```` ```dwsd.units ```` — the **unit structure**: every

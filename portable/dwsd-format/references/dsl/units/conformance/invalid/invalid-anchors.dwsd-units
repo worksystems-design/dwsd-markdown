@@ -1,0 +1,23 @@
+mode: declared
+layout: nested
+units:
+  - { name: Bakery Operations, unit-type: work-system }
+  - name: Bakehouse
+    unit-type: team
+    tags: [shift-a]
+    anchors: [Production Standup]
+  - name: Deliveries
+    unit-type: [team, work-system]
+    tags: [pilot, q3]
+    anchors:
+      interaction: [Production Standup, Route Review]
+      agreement: [Production Cadence, Delivery Window Agreement]
+      ai-agent: [Oven Scheduler, Route Planner]
+  - { name: Wholesale, unit-type: team }
+member-of:
+  - { from: Bakehouse, to: Bakery Operations }
+  - { from: Deliveries, to: Bakery Operations }
+  - { from: Wholesale, to: Bakery Operations }
+notes:
+  - on: "[[Deliveries]]"
+    text: "Route Planner pilot until November"

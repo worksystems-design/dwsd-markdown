@@ -1,0 +1,670 @@
+{
+  "kind": "units",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.units",
+    "aliases": [
+      "dwsd-units",
+      "wsd.units",
+      "wsd-units"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-units"
+  },
+  "unknownKeys": "ignored",
+  "emptyDocument": "valid",
+  "scopes": {
+    "root": {
+      "path": "units",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "`around` and its retired spelling `focus` are not both set.",
+          "codes": [
+            "units.around-and-focus"
+          ]
+        }
+      ],
+      "note": "The fence body is one YAML mapping, with no wrapper key. An empty body (or comments only) is the whole structure in `mode: infer` and gives no diagnostic; a scalar or list root is read as an empty body, without a diagnostic."
+    },
+    "radius": {
+      "path": "units › radius",
+      "entry": "mapping",
+      "note": "The mapping form of `radius`: one value per direction. A missing direction is 1."
+    },
+    "note": {
+      "path": "units › notes[]",
+      "entry": "mapping",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+    },
+    "unit": {
+      "path": "units › units[]",
+      "entry": "mapping",
+      "entryCode": "units.invalid-unit",
+      "note": "A unit: a mapping with a `name`. An entry that is not a mapping, or has no non-blank string `name`, is dropped with `units.invalid-unit`. Any other key on a unit (`flightlevel`, `contributes-to`, ...) is ignored: the view reads it from the workspace index."
+    },
+    "anchors": {
+      "path": "units › units[] › anchors",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "Every entity type holds a list of non-blank strings.",
+          "codes": []
+        }
+      ],
+      "note": "Each key is an entity type (`agreement`, `interaction`, `ai-agent`, ...), each value a list of entity names or quoted `\"[[wikilinks]]\"`. A value that is not a list is ignored silently; non-string and blank items are dropped."
+    },
+    "edge": {
+      "path": "units › member-of[]",
+      "entry": "mapping",
+      "entryCode": "units.invalid-edge",
+      "note": "An edge: a mapping with `from` (the member) and `to` (the unit that contains it). An entry that is not a mapping, or whose `from` or `to` is not a string, is dropped with `units.invalid-edge`."
+    }
+  },
+  "keys": [
+    {
+      "path": "units › around",
+      "scope": "root",
+      "key": "around",
+      "type": "center",
+      "intended": "a quoted \"[[wikilink]]\", or self",
+      "constraint": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the unit whose file holds the fence). Surrounding whitespace is forgiven; `null` counts as absent; another value (a bare name, a `\"[[Name]]#locator\"`, a number, a list) is reported and gives no center. An explicit center that is no declared unit is reported outside `mode: infer`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-focus",
+        "units.unresolved-focus"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "around"
+    },
+    {
+      "path": "units › focus",
+      "scope": "root",
+      "key": "focus",
+      "type": "any",
+      "constraint": "Still read as `around` (same values) when `around` is absent.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-20",
+        "sinceFormat": null,
+        "replacedBy": "around",
+        "effect": "read"
+      },
+      "codes": [
+        "units.retired-focus"
+      ],
+      "required": false
+    },
+    {
+      "path": "units › layout",
+      "scope": "root",
+      "key": "layout",
+      "type": "enum",
+      "values": [
+        "tree",
+        "nested"
+      ],
+      "intended": "one of tree, nested",
+      "normalize": "trim-lowercase",
+      "constraint": "`nested` draws a unit's children inside it, `tree` draws them below it with `member-of` edges. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value is reported and read as `nested`.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unknown-layout"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "default": "nested",
+      "astField": "layout"
+    },
+    {
+      "path": "units › member-of[]",
+      "scope": "root",
+      "key": "member-of",
+      "type": "list",
+      "of": "edge",
+      "intended": "a list of edge entries",
+      "constraint": "Containment edges from a member up to its unit (the direction of the `member-of:` frontmatter key). A non-list is ignored silently. An edge whose ends are not drawn units is not drawn.",
+      "aliases": [
+        "member_of"
+      ],
+      "retired": null,
+      "codes": [
+        "units.invalid-edge",
+        "units.duplicate-edge",
+        "units.cycle",
+        "units.multiple-parents"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "memberOf"
+    },
+    {
+      "path": "units › mode",
+      "scope": "root",
+      "key": "mode",
+      "type": "enum",
+      "values": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "intended": "one of infer, declared, mixed",
+      "normalize": "none",
+      "constraint": "`infer` draws the organization's units, `declared` only the fence's, `mixed` lays the fence's units and edges over the inferred ones. Exact spelling; another string is reported and read as `infer`; `null` or a non-string is ignored (read as `infer`).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unknown-mode"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "ignored",
+      "nullAbsent": true,
+      "default": "infer",
+      "astField": "mode"
+    },
+    {
+      "path": "units › notes[]",
+      "scope": "root",
+      "key": "notes",
+      "type": "list",
+      "of": "note",
+      "intended": "a list of note entries",
+      "constraint": "Inline notes pinned to a unit. A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "notes"
+    },
+    {
+      "path": "units › radius",
+      "scope": "root",
+      "key": "radius",
+      "type": "radius",
+      "of": "radius",
+      "intended": "an integer >= 0, inf, or a mapping (radius)",
+      "constraint": "How many nesting steps are drawn around the center: a number for both directions, `inf` (any case) for all of them, or a mapping per direction. `null` counts as absent. Absent, `mode: infer` draws one step each way; a declared or mixed fence cuts nothing. A fraction is kept as it is; a negative number is clamped to 0 and an unreadable string read as 1, both reported; a list or boolean is read as 1 silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "radius"
+    },
+    {
+      "path": "units › shape",
+      "scope": "root",
+      "key": "shape",
+      "type": "enum",
+      "values": [
+        "box",
+        "circle"
+      ],
+      "intended": "one of box, circle",
+      "normalize": "trim-lowercase",
+      "constraint": "How a unit is drawn. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value is reported and read as `box`. `box` is left out of the AST.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unknown-shape"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "default": "box",
+      "astField": "shape"
+    },
+    {
+      "path": "units › tags",
+      "scope": "root",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "units › title",
+      "scope": "root",
+      "key": "title",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The view's heading. Trimmed; a blank or non-string value is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "title"
+    },
+    {
+      "path": "units › units[]",
+      "scope": "root",
+      "key": "units",
+      "type": "list",
+      "of": "unit",
+      "intended": "a list of unit entries",
+      "constraint": "The fence's own units. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-unit"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "units"
+    },
+    {
+      "path": "units › radius › down",
+      "scope": "radius",
+      "key": "down",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps into the units the center contains. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "down"
+    },
+    {
+      "path": "units › radius › lateral",
+      "scope": "radius",
+      "key": "lateral",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps sideways; read for symmetry with the topology and without effect: a containment tree has no lateral step. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "lateral"
+    },
+    {
+      "path": "units › radius › up",
+      "scope": "radius",
+      "key": "up",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps toward the units that contain the center. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "up"
+    },
+    {
+      "path": "units › notes[] › author",
+      "scope": "note",
+      "key": "author",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "author"
+    },
+    {
+      "path": "units › notes[] › on",
+      "scope": "note",
+      "key": "on",
+      "type": "locator",
+      "intended": "a non-blank position locator string",
+      "constraint": "The unit the note pins: `\"[[Name]]\"` or a bare name, matched case-insensitively against the units that are drawn.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.note-orphan"
+      ],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "locator"
+    },
+    {
+      "path": "units › notes[] › resolved",
+      "scope": "note",
+      "key": "resolved",
+      "type": "boolean",
+      "intended": "true or false",
+      "constraint": "Only the literal `true` counts.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": false,
+      "astField": "resolved"
+    },
+    {
+      "path": "units › notes[] › text",
+      "scope": "note",
+      "key": "text",
+      "type": "text",
+      "intended": "a string",
+      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": "",
+      "astField": "text"
+    },
+    {
+      "path": "units › units[] › anchors",
+      "scope": "unit",
+      "key": "anchors",
+      "type": "map",
+      "of": "anchors",
+      "intended": "a mapping (anchors)",
+      "constraint": "Declared anchored entities, the authoring form without a workspace index. `null` counts as absent; a value that is not a mapping is reported and ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-anchors"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "anchors"
+    },
+    {
+      "path": "units › units[] › delta",
+      "scope": "unit",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "Only meaningful with `mode: mixed` (a planned change drawn over the inferred units). Exact spelling; `null` counts as absent; any other value is reported and the item is kept without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "units › units[] › name",
+      "scope": "unit",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The unit's entity name (the basename of its `unit` file). Kept as written.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-unit"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "units › units[] › tags",
+      "scope": "unit",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "units › units[] › unit-type",
+      "scope": "unit",
+      "key": "unit-type",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "One token or a list (`company`, `department`, `team`, `work-system`, ...), one chip per value, kept as written. Items are trimmed, non-strings and blanks dropped.",
+      "aliases": [
+        "unit_type"
+      ],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "unitType"
+    },
+    {
+      "path": "units › member-of[] › delta",
+      "scope": "edge",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "Only meaningful with `mode: mixed` (a planned change drawn over the inferred units). Exact spelling; `null` counts as absent; any other value is reported and the item is kept without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "units › member-of[] › from",
+      "scope": "edge",
+      "key": "from",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The member (the child). Kept as written; a blank string is kept and names no unit.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "from"
+    },
+    {
+      "path": "units › member-of[] › to",
+      "scope": "edge",
+      "key": "to",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The containing unit (the parent). Kept as written; a blank string is kept and names no unit.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "units.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "to"
+    }
+  ],
+  "codes": [
+    {
+      "code": "parse.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the whole structure is shown.",
+      "reachable": "yes"
+    },
+    {
+      "code": "parse.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the whole structure is shown.",
+      "reachable": "no"
+    },
+    {
+      "code": "units.unknown-mode",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`mode` is a string outside infer, declared, mixed; the view reads `infer`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.unknown-layout",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`layout` is outside tree, nested; the view reads `nested`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.unknown-shape",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`shape` is outside box, circle; the units are drawn as boxes.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.invalid-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`around` (or `focus`) is neither `self` nor a `\"[[Name]]\"`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.around-and-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Both `around` and `focus` are set; `around` wins.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.unsupported-radius",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`radius` (or one of its directions) is neither a number nor `inf`, or is negative (clamped to 0).",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.invalid-unit",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A `units` entry is not a mapping or has no non-blank string `name`; it is dropped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.invalid-anchors",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A unit's `anchors` is not a mapping; it is ignored.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.invalid-edge",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A `member-of` entry is not a mapping, or its `from` or `to` is not a string; it is dropped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.unknown-delta",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A unit's or an edge's `delta` is not add, change or remove; the item is kept without a delta.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.retired-focus",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The fence has a top-level `focus` and no `around`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.unresolved-focus",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "With `mode: declared`, the center names no declared unit (with the organization: no unit at all, outside `mode: infer`).",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.duplicate-edge",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The same `member-of` edge (from, to) is listed twice; the second is ignored.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.cycle",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A `member-of` edge closes a containment cycle (or points at its own unit); it is not drawn.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.multiple-parents",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A unit is a member of several units; the first parent in document order is kept.",
+      "reachable": "yes"
+    },
+    {
+      "code": "units.note-orphan",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "With `mode: declared`, a note's `on` names no drawn unit (with the organization: in every mode).",
+      "reachable": "yes"
+    }
+  ]
+}

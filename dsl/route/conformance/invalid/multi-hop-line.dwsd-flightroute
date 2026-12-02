@@ -1,0 +1,11 @@
+title: Edge Vocabulary
+for: feature
+bands:
+  - name: Strategy
+    fl: 3
+  - name: Delivery
+    fl: 1
+path:
+  - epic @ Strategy -> story @ Strategy -> task @ Strategy
+  - story @ Strategy --> task @ Delivery
+  - task @ Delivery ..> epic @ Strategy

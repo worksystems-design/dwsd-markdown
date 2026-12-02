@@ -1,0 +1,14 @@
+title: Night Hand-over Route
+for-domain:
+  - "[[Dispatch Desk]]"
+  - "[[Route Steward]]"
+  - "[[Night Desk]]"
+bands:
+  - name: Desk
+    fl: 2
+  - name: Couriers
+    fl: 1
+path:
+  - booking @ Desk -> pickup @ Desk
+  - pickup @ Desk --> pickup @ Couriers
+  - pickup @ Couriers ..> ()

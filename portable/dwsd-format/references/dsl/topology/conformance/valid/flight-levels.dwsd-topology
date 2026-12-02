@@ -1,0 +1,5 @@
+mode: declared
+work-systems:
+  - { name: "Squad Aurora", flightlevel: 1 }
+  - { name: "Reliability Mid", flightlevel: 2 }
+  - { name: "Delivery Ops", flightlevel: 3 }

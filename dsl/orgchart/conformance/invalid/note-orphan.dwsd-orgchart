@@ -1,0 +1,20 @@
+mode: declared
+title: Goldcrust line organization
+tags: [goldcrust, structure]
+individuals:
+  - { name: Mara Holt, role: Owner & Head Baker }
+  - { name: Jonas Keller, role: Head of Operations }
+  - { name: Lena Frei, role: Shop Manager }
+  - { name: Nils Vogt }
+  - { name: NA1, role: Delivery Coordinator }
+reports-to:
+  - { from: Jonas Keller, to: Mara Holt }
+  - { from: Lena Frei, to: Jonas Keller }
+  - { from: Nils Vogt, to: Jonas Keller }
+  - { from: NA1, to: Jonas Keller }
+notes:
+  - on: "[[NA2]]"
+    text: "Open since June — Nils covers the wholesale round until the seat is filled."
+  - on: "[[Mara Holt]]"
+    text: "Succession conversation held."
+    resolved: true

@@ -1,0 +1,13 @@
+title: "Delivery Topology"
+tags: ["Strategy", "Ops", "Platform"]
+mode: declared
+work-systems:
+  - name: "Delivery Ops"
+    flightlevel: 2
+  - name: "Platform Ops"
+    flightlevel: 2
+  - name: "Portfolio Strategy"
+    flightlevel: 3
+contributes-to:
+  - { from: "Delivery Ops", to: "Portfolio Strategy" }
+  - { from: "Platform Ops", to: "Portfolio Strategy" }

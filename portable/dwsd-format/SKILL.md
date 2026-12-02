@@ -2,12 +2,12 @@
 name: dwsd-format
 description: >-
   Read, write and review DWSD organization files: the Dynamic Work Systems Design Markdown
-  format (format 1.12). One file is one entity; the frontmatter `type:` decides the type;
+  format (format 1.13). One file is one entity; the frontmatter `type:` decides the type;
   relationships are wikilinks. Use whenever you create, change or review files of a DWSD
   organization, or answer a question about the format.
 ---
 
-# DWSD format 1.12
+# DWSD format 1.13
 
 A DWSD organization is a folder of Markdown files. Everything you need is in the files next
 to this one; read them in this order and do not rely on memory of earlier versions.

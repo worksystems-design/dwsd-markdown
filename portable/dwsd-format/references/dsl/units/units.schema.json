@@ -1,0 +1,329 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DWSD units DSL (`dwsd.units` fence, `*.dwsd-units` file)",
+  "$comment": "Generated from the reference parser; do not edit. Validate the YAML-parsed value (yaml core schema: unquoted 1, true, null are not strings). The schema describes the intended form of every key: what a correct file is. The parser is more tolerant (it drops or coerces some wrong values without a diagnostic); those cases are listed in the parser-lags file, the schema is not loosened for them. The structure checks (an edge listed twice, a cycle, a unit with several parents, a note or center that names no drawn unit) and the checks against the organization are out of its reach. additionalProperties is true everywhere because unknown keys are ignored by design at every scope; deprecated properties are retired keys. An empty document (YAML null) is a correct file.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "description": "The fence body is one YAML mapping, with no wrapper key. An empty body (or comments only) is the whole structure in `mode: infer` and gives no diagnostic; a scalar or list root is read as an empty body, without a diagnostic.",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "description": "`infer` draws the organization's units, `declared` only the fence's, `mixed` lays the fence's units and edges over the inferred ones. Exact spelling; another string is reported and read as `infer`; `null` or a non-string is ignored (read as `infer`).",
+      "default": "infer"
+    },
+    "layout": {
+      "type": "string",
+      "enum": [
+        "tree",
+        "nested"
+      ],
+      "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+      "description": "`nested` draws a unit's children inside it, `tree` draws them below it with `member-of` edges. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value is reported and read as `nested`.",
+      "default": "nested"
+    },
+    "shape": {
+      "type": "string",
+      "enum": [
+        "box",
+        "circle"
+      ],
+      "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
+      "description": "How a unit is drawn. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value is reported and read as `box`. `box` is left out of the AST.",
+      "default": "box"
+    },
+    "around": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+        },
+        {
+          "const": "self"
+        }
+      ],
+      "description": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the unit whose file holds the fence). Surrounding whitespace is forgiven; `null` counts as absent; another value (a bare name, a `\"[[Name]]#locator\"`, a number, a list) is reported and gives no center. An explicit center that is no declared unit is reported outside `mode: infer`."
+    },
+    "radius": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "const": "inf"
+        },
+        {
+          "$ref": "#/$defs/radius"
+        }
+      ],
+      "description": "How many nesting steps are drawn around the center: a number for both directions, `inf` (any case) for all of them, or a mapping per direction. `null` counts as absent. Absent, `mode: infer` draws one step each way; a declared or mixed fence cuts nothing. A fraction is kept as it is; a negative number is clamped to 0 and an unreadable string read as 1, both reported; a list or boolean is read as 1 silently."
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "The view's heading. Trimmed; a blank or non-string value is ignored silently."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+      "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unit"
+      },
+      "description": "The fence's own units. A non-list is ignored silently.",
+      "default": []
+    },
+    "member-of": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "description": "Containment edges from a member up to its unit (the direction of the `member-of:` frontmatter key). A non-list is ignored silently. An edge whose ends are not drawn units is not drawn.",
+      "default": []
+    },
+    "member_of": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "description": "Containment edges from a member up to its unit (the direction of the `member-of:` frontmatter key). A non-list is ignored silently. An edge whose ends are not drawn units is not drawn.",
+      "default": [],
+      "$comment": "Alias of `member-of`; `member-of` wins when both are present."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      },
+      "description": "Inline notes pinned to a unit. A non-list is ignored; an entry that is not a mapping is dropped silently."
+    },
+    "focus": {
+      "type": "string",
+      "deprecated": true,
+      "description": "Retired 2026-10-20, replaced by `around`. Still read as `around` (same values) when `around` is absent (units.retired-focus)."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "description": "`around` and its retired spelling `focus` are not both set.",
+      "not": {
+        "type": "object",
+        "required": [
+          "around",
+          "focus"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "radius": {
+      "type": "object",
+      "description": "The mapping form of `radius`: one value per direction. A missing direction is 1.",
+      "properties": {
+        "up": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps toward the units that contain the center. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+          "default": 1
+        },
+        "down": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps into the units the center contains. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+          "default": 1
+        },
+        "lateral": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps sideways; read for symmetry with the topology and without effect: a containment tree has no lateral step. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+          "default": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "note": {
+      "type": "object",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The unit the note pins: `\"[[Name]]\"` or a bare name, matched case-insensitively against the units that are drawn."
+        },
+        "text": {
+          "type": "string",
+          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "default": ""
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Only the literal `true` counts.",
+          "default": false
+        },
+        "author": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; otherwise ignored."
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": true
+    },
+    "unit": {
+      "type": "object",
+      "description": "A unit: a mapping with a `name`. An entry that is not a mapping, or has no non-blank string `name`, is dropped with `units.invalid-unit`. Any other key on a unit (`flightlevel`, `contributes-to`, ...) is ignored: the view reads it from the workspace index.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The unit's entity name (the basename of its `unit` file). Kept as written."
+        },
+        "unit-type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "One token or a list (`company`, `department`, `team`, `work-system`, ...), one chip per value, kept as written. Items are trimmed, non-strings and blanks dropped."
+        },
+        "unit_type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "One token or a list (`company`, `department`, `team`, `work-system`, ...), one chip per value, kept as written. Items are trimmed, non-strings and blanks dropped.",
+          "$comment": "Alias of `unit-type`; `unit-type` wins when both are present."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ],
+          "description": "Only meaningful with `mode: mixed` (a planned change drawn over the inferred units). Exact spelling; `null` counts as absent; any other value is reported and the item is kept without a delta."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+        },
+        "anchors": {
+          "$ref": "#/$defs/anchors",
+          "description": "Declared anchored entities, the authoring form without a workspace index. `null` counts as absent; a value that is not a mapping is reported and ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "anchors": {
+      "type": "object",
+      "description": "Each key is an entity type (`agreement`, `interaction`, `ai-agent`, ...), each value a list of entity names or quoted `\"[[wikilinks]]\"`. A value that is not a list is ignored silently; non-string and blank items are dropped.",
+      "properties": {},
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "description": "Every entity type holds a list of non-blank strings.",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "description": "An edge: a mapping with `from` (the member) and `to` (the unit that contains it). An entry that is not a mapping, or whose `from` or `to` is not a string, is dropped with `units.invalid-edge`.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The member (the child). Kept as written; a blank string is kept and names no unit."
+        },
+        "to": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The containing unit (the parent). Kept as written; a blank string is kept and names no unit."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ],
+          "description": "Only meaningful with `mode: mixed` (a planned change drawn over the inferred units). Exact spelling; `null` counts as absent; any other value is reported and the item is kept without a delta."
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

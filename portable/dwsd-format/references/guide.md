@@ -1,4 +1,4 @@
-# DWSD format 1.12 — guide for agents
+# DWSD format 1.13 — guide for agents
 
 A DWSD organization is a folder of
 Markdown files.

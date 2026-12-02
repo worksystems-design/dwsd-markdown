@@ -1,0 +1,13 @@
+mode: declared
+layout: tree
+focus: "[[Bakery Operations]]"
+radius: { up: 1, down: inf }
+units:
+  - { name: Goldcrust Bakery, unit-type: company }
+  - { name: Bakery Operations, unit-type: work-system }
+  - { name: Bakehouse, unit-type: team }
+  - { name: Deliveries, unit-type: team }
+member-of:
+  - { from: Bakery Operations, to: Goldcrust Bakery }
+  - { from: Bakehouse, to: Bakery Operations }
+  - { from: Deliveries, to: Bakery Operations }

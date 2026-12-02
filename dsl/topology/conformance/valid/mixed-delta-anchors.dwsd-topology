@@ -1,0 +1,21 @@
+mode: mixed
+work-systems:
+  - { name: "Squad Vega", flightlevel: 1 }
+  - { name: "Delivery Ops", flightlevel: 3 }
+  - name: "Squad Aurora"
+    flightlevel: 1
+    delta: add
+    anchors:
+      agreement: ["Team Working Agreement"]
+      meeting: ["Weekly Sync"]
+  - name: "Reliability Mid"
+    flightlevel: 2
+    delta: change
+  - name: "Legacy Ops"
+    flightlevel: 3
+    delta: remove
+contributes-to:
+  - { from: "Squad Vega", to: "Reliability Mid" }
+  - { from: "Reliability Mid", to: "Delivery Ops" }
+  - { from: "Reliability Mid", to: "Legacy Ops", delta: remove }
+  - { from: "Squad Aurora", to: "Reliability Mid", delta: add }

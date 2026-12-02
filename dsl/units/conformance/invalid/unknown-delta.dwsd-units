@@ -1,0 +1,8 @@
+mode: mixed
+layout: nested
+units:
+  - { name: Catering, unit-type: team, delta: add }
+  - { name: Deliveries, delta: retire }
+member-of:
+  - { from: Catering, to: Bakery Operations, delta: add }
+  - { from: Deliveries, to: Bakery Operations, delta: remove }

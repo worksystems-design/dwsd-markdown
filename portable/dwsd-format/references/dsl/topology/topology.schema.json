@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DWSD topology DSL (`dwsd.topology` fence, `*.dwsd-topology` file)",
+  "$comment": "Generated from the reference parser; do not edit. Validate the YAML-parsed value (yaml core schema: unquoted 1, true, null are not strings). The schema describes the intended form of every key: what a correct file is. The parser is more tolerant (it drops or coerces some wrong values without a diagnostic); those cases are listed in the parser-lags file, the schema is not loosened for them. The validator checks (a repeated line, a line to a lower flight level, a note that names no drawn work system, `lateral` above 1) and the checks against the organization (a center that is no known work system, a flight level that differs from the work system's file) are out of its reach. additionalProperties is true everywhere because unknown keys are ignored by design at every scope; deprecated properties are retired keys. An empty document (YAML null) is a correct file.",
+  "type": [
+    "object",
+    "null"
+  ],
+  "description": "The fence body (or the standalone file) is one YAML mapping, with no wrapper key. An empty body (or comments only) is `mode: infer` around the containing file, or the whole organization; a scalar or list root reads the same way and gives no diagnostic.",
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "description": "`infer` draws the organization's work systems from the workspace, `declared` only the fence's `work-systems` and `contributes-to`, `mixed` lays the fence's entries over the inferred topology as a diff. Exact spelling; a string outside the set is reported and read as `infer`; a non-string is read as `infer` silently.",
+      "default": "infer"
+    },
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Data only (export file names), not drawn. Non-blank after trim; otherwise ignored silently."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+      "description": "Document-level chips, drawn in the header. Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+    },
+    "around": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+        },
+        {
+          "const": "self"
+        }
+      ],
+      "description": "The center: a quoted `\"[[Work System]]\"` (the alias form `[[Name|Text]]` too), or `self` (the work system whose file holds the fence). Surrounding whitespace is forgiven. `null` counts as absent; any other value (a bare name, a number, YAML's nested-array reading of an unquoted `[[Name]]`) gives no center. Without a center an embedded fence centers on its containing work system, and `mode: infer` otherwise draws the whole organization."
+    },
+    "radius": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "const": "inf"
+        },
+        {
+          "$ref": "#/$defs/radius"
+        }
+      ],
+      "description": "How many `contributes-to` steps the view reaches from the center: a number for every axis, `inf` (any case) for all of them, or a mapping per axis. `null` counts as absent. Absent, `mode: infer` reaches one step; a declared or mixed fence cuts nothing. A fraction is kept as it is; a negative number is clamped to 0 and an unreadable string read as 1, both reported; a list or boolean is read as 1 silently. A number above 1 also sets `lateral` above 1 (the validator info)."
+    },
+    "work-systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workSystem"
+      },
+      "description": "The fence's own work systems; read in every mode (the boxes of `declared`, the overlay of `mixed`). A non-list is ignored silently.",
+      "default": []
+    },
+    "work_systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workSystem"
+      },
+      "description": "The fence's own work systems; read in every mode (the boxes of `declared`, the overlay of `mixed`). A non-list is ignored silently.",
+      "default": [],
+      "$comment": "Alias of `work-systems`; `work-systems` wins when both are present."
+    },
+    "contributes-to": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "description": "The fence's own lines between work systems, from a contributor to the work system it feeds. A non-list is ignored silently.",
+      "default": []
+    },
+    "contributes_to": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edge"
+      },
+      "description": "The fence's own lines between work systems, from a contributor to the work system it feeds. A non-list is ignored silently.",
+      "default": [],
+      "$comment": "Alias of `contributes-to`; `contributes-to` wins when both are present."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      },
+      "description": "A non-list is ignored; an entry that is not a mapping is dropped silently."
+    },
+    "focus": {
+      "type": "string",
+      "deprecated": true,
+      "description": "Retired 2026-10-20, replaced by `around`. Still read as `around` (same values) when `around` is absent (topology.retired-focus)."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "description": "`around` and its retired spelling `focus` are not both set.",
+      "not": {
+        "type": "object",
+        "required": [
+          "around",
+          "focus"
+        ]
+      }
+    },
+    {
+      "description": "The retired `focus`, where it is still read, takes the values of `around`: a quoted `\"[[wikilink]]\"` or `self`.",
+      "if": {
+        "type": "object",
+        "required": [
+          "focus"
+        ]
+      },
+      "then": {
+        "properties": {
+          "focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+              },
+              {
+                "const": "self"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "radius": {
+      "type": "object",
+      "description": "The mapping form of `radius`: one value per axis. A missing axis is 1.",
+      "properties": {
+        "up": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps toward the work systems the center contributes to. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+          "default": 1
+        },
+        "down": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps toward its contributors. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+          "default": 1
+        },
+        "lateral": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "const": "inf"
+            }
+          ],
+          "description": "Steps sideways. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported. A value above 1 gives the validator info `topology.unsupported-radius`: there is no lateral step yet.",
+          "default": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "note": {
+      "type": "object",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A work system of this topology by name, case-insensitive: bare, as a `[[wikilink]]` or as `node:<name>`; `.` alone is the whole topology. A name that matches no drawn work system is reported."
+        },
+        "text": {
+          "type": "string",
+          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "default": ""
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Only the literal `true` counts.",
+          "default": false
+        },
+        "author": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; otherwise ignored."
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": true
+    },
+    "workSystem": {
+      "type": "object",
+      "description": "A work system the fence lists. An entry that is not a mapping, or has no non-blank string `name`, is dropped with `topology.invalid-work-system`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank. A plain name is text; a quoted `\"[[Work System]]\"` (or `[[Target|Alias]]`) points the box at that file, and the box answers to the bare target and the alias alike. A non-string or blank value drops the entry."
+        },
+        "flightlevel": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3
+          ],
+          "description": "The Flight Level band: 1 operational, 2 coordination, 3 strategy. A number, not `FL1` and not a string. `null` counts as absent; any other value is reported and omitted."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ],
+          "description": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta."
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "Chips of this work system (one tags marker with the count on the box). Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+        },
+        "anchors": {
+          "$ref": "#/$defs/anchors",
+          "description": "Entities shown on the box without a workspace: a mapping from an entity type to a list of names. `null` counts as absent; a list or scalar is reported and ignored."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "anchors": {
+      "type": "object",
+      "description": "Each key is an entity type as the drawer groups it (`agreement`, `interaction`, `meeting`, `ai-agent`, `role`, `individual`, `unit`, `mandate`, …); its value a list of entity names, each plain text or a `[[wikilink]]` to the file. A value that is not a list is skipped silently, a non-string or blank name dropped; a type with no names left is dropped.",
+      "properties": {},
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "description": "Every value is a list of non-blank names (plain text or a `[[wikilink]]`).",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "description": "One line from a contributor to the work system it feeds; the value chain flows upward, so a line should end on the same or a higher flight level. An entry that is not a mapping, or whose `from` or `to` is not a string, is dropped with `topology.invalid-edge`.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The work system the line starts at (the contributor): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently."
+        },
+        "to": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "The work system the line ends at (the work system it feeds): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently."
+        },
+        "delta": {
+          "type": "string",
+          "enum": [
+            "add",
+            "change",
+            "remove"
+          ],
+          "description": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta."
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

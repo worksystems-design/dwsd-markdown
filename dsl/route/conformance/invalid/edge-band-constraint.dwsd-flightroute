@@ -1,0 +1,10 @@
+title: band-constraint-violation
+bands:
+  - name: Strategy
+    fl: 3
+  - name: Delivery
+    fl: 1
+path:
+  - epic @ Strategy -> story @ Strategy
+  - story @ Strategy -> task @ Delivery
+  - task @ Delivery --> subtask @ Delivery

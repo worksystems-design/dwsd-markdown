@@ -1,0 +1,14 @@
+mode: declared
+focus: "[[Jonas Keller]]"
+radius: { up: 1, down: inf }
+individuals:
+  - { name: Mara Holt, role: Owner & Head Baker }
+  - { name: Lena Frei, role: Shop Manager }
+  - { name: Jonas Keller, role: Assistant Manager }
+  - { name: Selin Aydin, role: Shift Lead }
+  - { name: Pia Brandt, role: Driver }
+reports-to:
+  - { from: Lena Frei, to: Mara Holt }
+  - { from: Jonas Keller, to: Lena Frei }
+  - { from: Selin Aydin, to: Jonas Keller }
+  - { from: Pia Brandt, to: Selin Aydin }

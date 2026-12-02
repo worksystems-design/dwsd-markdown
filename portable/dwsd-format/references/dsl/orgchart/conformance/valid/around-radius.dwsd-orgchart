@@ -1,0 +1,3 @@
+mode: infer
+around: "[[Jonas Keller]]"
+radius: { up: 1, down: inf }

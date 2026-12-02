@@ -1,0 +1,233 @@
+{
+  "kind": "topology",
+  "description": "Values the schema rejects (not the intended form) that the reference parser accepts without any diagnostic. Each is a candidate for a parser warning; the schema stays strict. `ignored`: the topology reads as if the value were absent; `coerced`: the parser keeps the value in some form.",
+  "lags": [
+    {
+      "path": "topology › around",
+      "part": "value",
+      "example": " self ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › around",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes-to[]",
+      "part": "entry",
+      "example": {
+        "from": "",
+        "to": "B"
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes-to[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes-to[] › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes-to[] › from",
+      "part": "value",
+      "example": " ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes-to[] › to",
+      "part": "value",
+      "example": " ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › contributes_to[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › mode",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[]",
+      "part": "entry",
+      "example": "Z",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[] › author",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[] › on",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[] › resolved",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › notes[] › text",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius",
+      "part": "value",
+      "example": true,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius › down",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius › down",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius › lateral",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius › up",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › radius › up",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › tags",
+      "part": "value",
+      "example": "1",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › title",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[] › anchors",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[] › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[] › flightlevel",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[] › tags",
+      "part": "value",
+      "example": "1",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work-systems[] › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "topology › work_systems[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+mode: infer
+around: "[[Platform Squad]]"
+radius: { up: 1, down: 1 }

@@ -1,0 +1,253 @@
+{
+  "kind": "route",
+  "checkedWith": "parse + validate, no org lookup; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "minimal",
+      "file": "valid/minimal.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "bands",
+      "file": "valid/bands.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "edges",
+      "file": "valid/edges.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "delivery",
+      "file": "valid/delivery.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "expanded-edges",
+      "file": "valid/expanded-edges.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "linked-item-types",
+      "file": "valid/linked-item-types.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "for-domain-list",
+      "file": "valid/for-domain-list.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "binding",
+      "file": "valid/binding.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "at-stages",
+      "file": "valid/at-stages.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "notes",
+      "file": "valid/notes.dwsd-flightroute",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-flightroute",
+      "codes": [
+        "route.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unterminated-block-comment",
+      "file": "invalid/unterminated-block-comment.dwsd-flightroute",
+      "codes": [
+        "preprocessor.unterminated-block-comment"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "legacy-header",
+      "file": "invalid/legacy-header.dwsd-flightroute",
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "legacy-keys",
+      "file": "invalid/legacy-keys.dwsd-flightroute",
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-route-key",
+      "file": "invalid/retired-route-key.dwsd-flightroute",
+      "codes": [
+        "route.retired-key"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-for",
+      "file": "invalid/invalid-for.dwsd-flightroute",
+      "codes": [
+        "route.invalid-for"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-for-domain",
+      "file": "invalid/invalid-for-domain.dwsd-flightroute",
+      "codes": [
+        "route.invalid-for-domain"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-band",
+      "file": "invalid/invalid-band.dwsd-flightroute",
+      "codes": [
+        "route.invalid-band"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-band-fl",
+      "file": "invalid/invalid-band-fl.dwsd-flightroute",
+      "codes": [
+        "route.invalid-band-fl"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-trigger",
+      "file": "invalid/invalid-trigger.dwsd-flightroute",
+      "codes": [
+        "route.invalid-trigger"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-edge",
+      "file": "invalid/invalid-edge.dwsd-flightroute",
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "multi-hop-line",
+      "file": "invalid/multi-hop-line.dwsd-flightroute",
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "delivery-without-dotted-glyph",
+      "file": "invalid/delivery-without-dotted-glyph.dwsd-flightroute",
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-bound-to",
+      "file": "invalid/invalid-bound-to.dwsd-flightroute",
+      "codes": [
+        "route.invalid-bound-to"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "flow-not-subset-path",
+      "file": "invalid/flow-not-subset-path.dwsd-flightroute",
+      "codes": [
+        "route.flow-not-subset-path"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "invalid-at-stages",
+      "file": "invalid/invalid-at-stages.dwsd-flightroute",
+      "codes": [
+        "route.invalid-at-stages"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-stage",
+      "file": "invalid/unknown-stage.dwsd-flightroute",
+      "codes": [
+        "route.unknown-stage"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "duplicate-stage",
+      "file": "invalid/duplicate-stage.dwsd-flightroute",
+      "codes": [
+        "route.duplicate-stage"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "empty-route",
+      "file": "invalid/empty-route.dwsd-flightroute",
+      "codes": [
+        "route.empty-route"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "edge-band-constraint",
+      "file": "invalid/edge-band-constraint.dwsd-flightroute",
+      "codes": [
+        "route.edge-band-constraint",
+        "route.edge-band-constraint"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "ambiguous-stage-name",
+      "file": "invalid/ambiguous-stage-name.dwsd-flightroute",
+      "codes": [
+        "route.ambiguous-stage-name"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "stage-name-spelling",
+      "file": "invalid/stage-name-spelling.dwsd-flightroute",
+      "codes": [
+        "route.stage-name-spelling"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "note-orphan",
+      "file": "invalid/note-orphan.dwsd-flightroute",
+      "codes": [
+        "route.note-orphan"
+      ],
+      "schema": "pass"
+    }
+  ]
+}

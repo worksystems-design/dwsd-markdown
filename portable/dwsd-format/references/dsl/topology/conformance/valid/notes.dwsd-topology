@@ -1,0 +1,9 @@
+mode: declared
+around: "[[Bakery Operations]]"
+tags: [alpha, beta]
+work-systems:
+  - name: "Bakery Operations"
+    flightlevel: 2
+notes:
+  - on: "."
+    text: Whole-topology reviewer note

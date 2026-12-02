@@ -1,0 +1,17 @@
+mode: declared
+layout: nested
+shape: hexagon
+title: Rising Roots
+units:
+  - { name: Rising Roots, unit-type: org }
+  - { name: Field Circle, unit-type: circle }
+  - { name: Soil Lab, unit-type: team }
+  - { name: Growers Guild, unit-type: [team, work-system] }
+  - { name: Sample Flow, unit-type: [team, work-system] }
+  - { name: Insight Engine, unit-type: [team, platform] }
+member-of:
+  - { from: Field Circle, to: Rising Roots }
+  - { from: Sample Flow, to: Rising Roots }
+  - { from: Insight Engine, to: Rising Roots }
+  - { from: Soil Lab, to: Field Circle }
+  - { from: Growers Guild, to: Field Circle }

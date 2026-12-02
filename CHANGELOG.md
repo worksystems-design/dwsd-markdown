@@ -6,6 +6,27 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-02
+
+Format: 1.13.0
+
+- **The structure of the six DSLs is part of the format.** `dsl/` has one page per DSL —
+  board, flight route, topology, org chart, units, change trail — with its key list, a JSON
+  Schema (2020-12) of a correct block and conformance examples (correct and incorrect, with
+  the diagnostic codes a reader reports). The schema describes the intended form; a reader
+  stays tolerant, and where the reference reader is more lenient without saying so, a
+  `parser-lags` file lists it. The tables on the pages are generated from the key lists
+  (`contracts/build-dsl-pages.py`, checked by `check-fields.py`); the files come from the
+  reference parser and are kept equal to it by its tests. Nothing that was correct becomes
+  incorrect. Thomas, 2026-12-02 ("Ja, macht.").
+- Wording brought in line: topology `mode` takes `declared` and `mixed`; org chart `radius`
+  may name `lateral`; a flight-route band span has two or three distinct levels.
+- A board is any picture of flow (Kanban, Scrum, …), not only a Kanban board.
+  Contract 1.13 (unchanged types; new `dsl` block naming each DSL's page, key list and
+  schema), guide 1.13, plugin 0.30.0, portable skill with `dsl/`.
+  Host impact: `dsl/` (new), `conventions.md` › Embedded DSL fences, `types/visualization.md`,
+  `types/flight-route.md`, `contracts/1.13.json`. Tools may validate fences against the schemas.
+
 ## 2026-11-26
 
 Format: 1.12.0

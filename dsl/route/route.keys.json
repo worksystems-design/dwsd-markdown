@@ -1,0 +1,879 @@
+{
+  "kind": "route",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.flightroute",
+    "aliases": [
+      "dwsd-flightroute",
+      "wsd.flightroute",
+      "wsd-flightroute"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-flightroute"
+  },
+  "unknownKeys": "ignored",
+  "scopes": {
+    "root": {
+      "path": "route",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "The top-level keys are a closed set; the parser ignores any other key silently.",
+          "codes": []
+        }
+      ],
+      "note": "The fence body is one YAML mapping. A scalar, list or empty body gives an empty route and no diagnostic, except the old `route \"Name\"` header (`route.legacy-syntax`). A root with one of the retired keys `fl-triggers`, `fl-path`, `fl-bands` or `flow` gives one `route.legacy-syntax` error and an empty route: nothing else in it is read. Lines starting with `'` and `/' … '/` blocks are comments, stripped before the YAML is read."
+    },
+    "band": {
+      "path": "route › bands[]",
+      "entry": "mapping",
+      "entryCode": "route.invalid-band",
+      "note": "An entry that is not a mapping, or has no usable `name`, is dropped with `route.invalid-band`."
+    },
+    "trigger": {
+      "path": "route › triggers[]",
+      "entry": "mapping",
+      "entryCode": "route.invalid-trigger",
+      "rules": [
+        {
+          "description": "`generates` names stages written `itemType @ Band`.",
+          "codes": [
+            "route.invalid-trigger"
+          ]
+        }
+      ],
+      "note": "An external start event (drawn outside the bands). An entry that is not a mapping, or has no usable `name`, is dropped with `route.invalid-trigger`."
+    },
+    "edge": {
+      "path": "route › path[]",
+      "entry": "string-or-mapping",
+      "entryCode": "route.invalid-edge",
+      "rules": [
+        {
+          "description": "`from` is a stage `itemType @ Band`; `to` is a stage or the outside sink `()`.",
+          "codes": [
+            "route.invalid-edge"
+          ]
+        },
+        {
+          "description": "A `delivery` edge goes to the outside sink `()`, and only a `delivery` edge does.",
+          "codes": [
+            "route.invalid-edge"
+          ]
+        }
+      ],
+      "note": "One hop. An edge line with no glyph, more than one hop, a side that is not a stage, or `()` reached without `..>` is dropped with `route.invalid-edge` (an error for the last two); so is an expanded mapping without a usable `from`, `to` or `kind`. The parser also reads `→` as `->`."
+    },
+    "binding": {
+      "path": "route › bound-to[]",
+      "entry": "mapping",
+      "entryCode": "route.invalid-bound-to",
+      "note": "One band and the boards it is bound to; the relation is N:M. An entry that is not a mapping, or has no usable `band`, is dropped with `route.invalid-bound-to`."
+    },
+    "board": {
+      "path": "route › bound-to[] › boards[]",
+      "entry": "string-or-mapping",
+      "entryCode": "route.invalid-bound-to",
+      "note": "A bare string is a coarse binding. A blank string, an entry that is neither a string nor a mapping, or a mapping without a usable `board` is dropped with `route.invalid-bound-to`."
+    },
+    "pin": {
+      "path": "route › bound-to[] › boards[] › stages[]",
+      "entry": "mapping",
+      "entryCode": "route.invalid-bound-to",
+      "note": "A single-key mapping whose key is an item type of the band (its name as a locator writes it) and whose value is a position locator on the board. An entry that is not a single-key mapping, or whose locator is not a non-blank string, is dropped with `route.invalid-bound-to`. The item type must live in the band per `path` (Flow ⊆ Path, the validator)."
+    },
+    "at-stage": {
+      "path": "route › at-stages[]",
+      "entry": "mapping",
+      "entryCode": "route.invalid-at-stages",
+      "unknownKeyCode": "route.invalid-at-stages",
+      "rules": [
+        {
+          "description": "`stage` is a stage name `itemType @ Band` as a locator writes it: without brackets and without `stage:`.",
+          "codes": [
+            "route.invalid-at-stages"
+          ]
+        }
+      ],
+      "note": "What the route itself places at one of its stages; it applies to the stage itself (the `::in` slot). An entry that is not a mapping, or has no usable `stage`, is skipped with `route.invalid-at-stages` (a `null` entry silently); an unknown key is reported and ignored."
+    },
+    "note": {
+      "path": "route › notes[]",
+      "entry": "mapping",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+    }
+  },
+  "keys": [
+    {
+      "path": "route › at-stages[]",
+      "scope": "root",
+      "key": "at-stages",
+      "type": "list",
+      "of": "at-stage",
+      "intended": "a list of at-stage entries",
+      "constraint": "The agreements and interactions the route places at its own stages. `null` counts as absent; a non-list is reported and ignored. Two entries for one stage are merged in order.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-at-stages",
+        "route.unknown-stage",
+        "route.duplicate-stage",
+        "route.unresolved-at-stage-ref"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "atStages"
+    },
+    {
+      "path": "route › bands[]",
+      "scope": "root",
+      "key": "bands",
+      "type": "list",
+      "of": "band",
+      "intended": "a list of band entries",
+      "constraint": "The named bands work moves through. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "routeBands"
+    },
+    {
+      "path": "route › bound-to[]",
+      "scope": "root",
+      "key": "bound-to",
+      "type": "list",
+      "of": "binding",
+      "intended": "a list of binding entries",
+      "constraint": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored silently.",
+      "aliases": [
+        "boundTo"
+      ],
+      "retired": null,
+      "codes": [
+        "route.flow-not-subset-path",
+        "route.stage-name-spelling",
+        "route.unresolved-board-ref"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "boundTo"
+    },
+    {
+      "path": "route › fl-bands",
+      "scope": "root",
+      "key": "fl-bands",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-12",
+        "sinceFormat": null,
+        "replacedBy": "bands",
+        "effect": "error"
+      },
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "required": false
+    },
+    {
+      "path": "route › fl-path",
+      "scope": "root",
+      "key": "fl-path",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-12",
+        "sinceFormat": null,
+        "replacedBy": "path",
+        "effect": "error"
+      },
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "required": false
+    },
+    {
+      "path": "route › fl-triggers",
+      "scope": "root",
+      "key": "fl-triggers",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-12",
+        "sinceFormat": null,
+        "replacedBy": "triggers",
+        "effect": "error"
+      },
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "required": false
+    },
+    {
+      "path": "route › flow",
+      "scope": "root",
+      "key": "flow",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-12",
+        "sinceFormat": null,
+        "replacedBy": "bound-to",
+        "effect": "error"
+      },
+      "codes": [
+        "route.legacy-syntax"
+      ],
+      "required": false
+    },
+    {
+      "path": "route › for",
+      "scope": "root",
+      "key": "for",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The primary flight-item-type: a quoted `\"[[Item Type]]\"` (a connection) or plain text (a description, never looked up). Kept verbatim after trim. An unquoted `[[Item Type]]`, which YAML reads as a nested list, is reported and dropped; another non-string or a blank is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-for",
+        "route.unresolved-item-type-ref",
+        "route.item-type-ref-kind"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "astField": "primaryItemType"
+    },
+    {
+      "path": "route › for-domain",
+      "scope": "root",
+      "key": "for-domain",
+      "type": "links",
+      "form": "string-or-list",
+      "intended": "a quoted \"[[wikilink]]\" or a list of them",
+      "constraint": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, or a list item that is not a string, is reported (an unquoted `[[Name]]` names the quoting fix); `null`, blanks and `null` items are skipped silently. A string that is not a wikilink is kept and only checked against the organization.",
+      "aliases": [
+        "for_domain"
+      ],
+      "retired": null,
+      "codes": [
+        "route.invalid-for-domain",
+        "route.unresolved-domain-ref"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "forDomain"
+    },
+    {
+      "path": "route › notes[]",
+      "scope": "root",
+      "key": "notes",
+      "type": "list",
+      "of": "note",
+      "intended": "a list of note entries",
+      "constraint": "Free notes pinned to a stage or the whole route. A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "notes"
+    },
+    {
+      "path": "route › path[]",
+      "scope": "root",
+      "key": "path",
+      "type": "list",
+      "of": "edge",
+      "intended": "a list of edge entries",
+      "constraint": "The route itself, one hop per entry: an edge line or the expanded `{ from, to, kind }` mapping, mixed freely. Stages are never declared; they are inferred from the edges and the trigger targets. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-edge",
+        "route.edge-band-constraint",
+        "route.ambiguous-stage-name"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "pathEdges"
+    },
+    {
+      "path": "route › route",
+      "scope": "root",
+      "key": "route",
+      "type": "any",
+      "constraint": "Error; the value is dropped.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-07-15",
+        "sinceFormat": null,
+        "replacedBy": "title",
+        "effect": "error"
+      },
+      "codes": [
+        "route.retired-key"
+      ],
+      "required": false
+    },
+    {
+      "path": "route › tags",
+      "scope": "root",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips, document scope only (a `tags` key in a band, trigger or stage is not read). A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "route › title",
+      "scope": "root",
+      "key": "title",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The route name. Non-blank after trim; another value is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "title"
+    },
+    {
+      "path": "route › triggers[]",
+      "scope": "root",
+      "key": "triggers",
+      "type": "list",
+      "of": "trigger",
+      "intended": "a list of trigger entries",
+      "constraint": "External start events, outside the bands. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "routeTriggers"
+    },
+    {
+      "path": "route › bands[] › fl",
+      "scope": "band",
+      "key": "fl",
+      "type": "flight-levels",
+      "intended": "a flight level 1, 2 or 3, or a span of two or three of them, e.g. [2, 3]",
+      "constraint": "The flight level that colors the band, or a span like `[2, 3]` (one color, no gradient); omit it for a custom band. The parser keeps any number or non-empty list of numbers; a level outside 1 to 3 or a fraction is the validator's warning. Another value is reported and dropped; `null` counts as absent.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-band",
+        "route.invalid-band-fl"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "fl"
+    },
+    {
+      "path": "route › bands[] › name",
+      "scope": "band",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim. Stages and bindings name the band by it.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-band"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "route › triggers[] › generates",
+      "scope": "trigger",
+      "key": "generates",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "One stage `itemType @ Band` or a list (fan-out). A target that is not a string or not a stage is reported and skipped; spacing around `@` is forgiven. Absent or `null`: the trigger generates nothing.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-trigger"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "astField": "generates"
+    },
+    {
+      "path": "route › triggers[] › name",
+      "scope": "trigger",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-trigger"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "route › path[] › from",
+      "scope": "edge",
+      "key": "from",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "A stage `itemType @ Band`; spacing around `@` is forgiven.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "from"
+    },
+    {
+      "path": "route › path[] › kind",
+      "scope": "edge",
+      "key": "kind",
+      "type": "enum",
+      "values": [
+        "generate",
+        "copy",
+        "feedback",
+        "delivery"
+      ],
+      "intended": "one of generate, copy, feedback, delivery",
+      "normalize": "trim",
+      "constraint": "The edge kind by name (the line form says it with the glyph). Case-sensitive; surrounding whitespace is forgiven.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "astField": "kind"
+    },
+    {
+      "path": "route › path[] › to",
+      "scope": "edge",
+      "key": "to",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "A stage `itemType @ Band`, or `()` (the outside sink) for a delivery edge.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "to"
+    },
+    {
+      "path": "route › bound-to[] › band",
+      "scope": "binding",
+      "key": "band",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "A band named in `bands` (Flow ⊆ Path: an undeclared band is an error from the validator).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-bound-to",
+        "route.flow-not-subset-path"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "band"
+    },
+    {
+      "path": "route › bound-to[] › boards[]",
+      "scope": "binding",
+      "key": "boards",
+      "type": "list",
+      "of": "board",
+      "intended": "a list of board entries",
+      "constraint": "The boards the band lives on. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "boards"
+    },
+    {
+      "path": "route › bound-to[] › boards[] › board",
+      "scope": "board",
+      "key": "board",
+      "type": "wikilink",
+      "intended": "a quoted \"[[wikilink]]\"",
+      "constraint": "The board, a quoted `\"[[Board]]\"`. Any non-blank string is kept; whether it names a board is checked against the organization.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-bound-to",
+        "route.unresolved-board-ref"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "board"
+    },
+    {
+      "path": "route › bound-to[] › boards[] › stages[]",
+      "scope": "board",
+      "key": "stages",
+      "type": "list",
+      "of": "pin",
+      "intended": "a list of pin entries",
+      "constraint": "Stages pinned to positions on this board. A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.flow-not-subset-path",
+        "route.stage-name-spelling"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "stages"
+    },
+    {
+      "path": "route › at-stages[] › agreements",
+      "scope": "at-stage",
+      "key": "agreements",
+      "type": "strings",
+      "form": "string-or-list",
+      "intended": "a non-blank string or a list of non-blank strings",
+      "constraint": "As on a board node: a `\"[[Agreement]]\"` or an inline rule as text, one or a list. An item that is not a string is reported and skipped (an unquoted `[[Name]]` names the quoting fix); blanks and `null` items are skipped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-at-stages",
+        "route.unresolved-at-stage-ref"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "astField": "agreements"
+    },
+    {
+      "path": "route › at-stages[] › interactions",
+      "scope": "at-stage",
+      "key": "interactions",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "As on a board node: `\"[[Interaction]]\"` links or inline text. A single string is read as a one-item list. An item that is not a string is reported and skipped; blanks and `null` items are skipped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-at-stages",
+        "route.unresolved-at-stage-ref"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "astField": "interactions"
+    },
+    {
+      "path": "route › at-stages[] › stage",
+      "scope": "at-stage",
+      "key": "stage",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "A stage a path line or a trigger produces, named as in a locator. A leading `stage:` and a `[[link]]` item type are forgiven. A stage no path line or trigger produces is a warning and stays (drawn nowhere).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.invalid-at-stages",
+        "route.unknown-stage",
+        "route.duplicate-stage"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "itemType"
+    },
+    {
+      "path": "route › notes[] › author",
+      "scope": "note",
+      "key": "author",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "author"
+    },
+    {
+      "path": "route › notes[] › on",
+      "scope": "note",
+      "key": "on",
+      "type": "locator",
+      "intended": "a non-blank position locator string",
+      "constraint": "A stage locator `stage:<itemType> @ <Band>` with an optional `::before` / `::in` / `::after`, or `.` for the whole route. One that resolves to no stage is the validator's warning.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "route.note-orphan",
+        "route.stage-name-spelling"
+      ],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "locator"
+    },
+    {
+      "path": "route › notes[] › resolved",
+      "scope": "note",
+      "key": "resolved",
+      "type": "boolean",
+      "intended": "true or false",
+      "constraint": "Only the literal `true` counts.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": false,
+      "astField": "resolved"
+    },
+    {
+      "path": "route › notes[] › text",
+      "scope": "note",
+      "key": "text",
+      "type": "text",
+      "intended": "a string",
+      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": "",
+      "astField": "text"
+    }
+  ],
+  "codes": [
+    {
+      "code": "route.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag, an unquoted `[[wikilink]]` inside a line); the route is empty.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure while reading the YAML; the route is empty.",
+      "reachable": "no"
+    },
+    {
+      "code": "parse.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the route is empty.",
+      "reachable": "no"
+    },
+    {
+      "code": "preprocessor.unterminated-block-comment",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "A `/'` block comment is not closed with `'/`; the route is empty.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.legacy-syntax",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The old `route \"Name\"` header, or a root with a retired key `fl-triggers`, `fl-path`, `fl-bands` or `flow`; the route is empty.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.retired-key",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The root has the retired key `route` (the title is `title`).",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-for",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`for` is an unquoted `[[wikilink]]` (a nested YAML list).",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-for-domain",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`for-domain` is neither a string nor a list, or a list item is not a string.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-band",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A band is not a mapping, has no usable `name`, or its `fl` is not a number or a list of numbers.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-trigger",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A trigger is not a mapping, has no usable `name`, or a `generates` target is not a stage.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-edge",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A path entry is not a usable hop (no glyph, a side that is not a stage, a missing or unknown `kind`, a sink without delivery); an error for `()` reached without `..>` and for a line with more than one hop.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-bound-to",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A binding is not a mapping or has no usable `band`, a board entry is blank or unusable, or a pinned stage is not a single-key mapping to a non-blank locator.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-at-stages",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`at-stages` is not a list, an entry is not a mapping, has an unknown key or no usable `stage`, or an item is not a string.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.unknown-stage",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "An `at-stages` entry names a stage no path line or trigger produces.",
+      "reachable": "yes",
+      "semantic": true
+    },
+    {
+      "code": "route.duplicate-stage",
+      "severity": "info",
+      "stage": "parse",
+      "trigger": "Two `at-stages` entries name the same stage; they are merged in order.",
+      "reachable": "yes",
+      "semantic": true
+    },
+    {
+      "code": "route.empty-route",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The route has a title but no path and no triggers.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.invalid-band-fl",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A band's `fl` is not an integer 1 to 3 (or a list of them).",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.flow-not-subset-path",
+      "severity": "error",
+      "stage": "validate",
+      "trigger": "Flow ⊆ Path: a bound band is not in `bands`, or a pinned item type does not live in that band per `path`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.edge-band-constraint",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A `generate` edge crosses bands, or a `copy` edge stays in one band.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.ambiguous-stage-name",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "One band holds two stages whose names differ only in letter case.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.stage-name-spelling",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A pinned item type or a note locator names a stage in another letter case than the path.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.note-orphan",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A note's `on` locator resolves to no stage.",
+      "reachable": "yes"
+    },
+    {
+      "code": "route.unresolved-board-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A bound board does not resolve in the organization.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "route.unresolved-domain-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A `for-domain` target does not resolve in the organization.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "route.unresolved-item-type-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A wikilink item type (a stage or `for`) does not resolve in the organization.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "route.item-type-ref-kind",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A wikilink item type resolves to an entity that is not a flight-item-type.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "route.unresolved-at-stage-ref",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A `[[link]]` in an `at-stages` entry does not resolve in the organization.",
+      "reachable": "with-lookup"
+    }
+  ]
+}

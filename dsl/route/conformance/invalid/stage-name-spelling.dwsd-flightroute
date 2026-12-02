@@ -1,0 +1,23 @@
+title: Item types - text or wikilink
+for: "[[Bake Order]]"
+bands:
+  - name: Coordination
+    fl: 2
+  - name: Bakehouse
+    fl: 1
+  - name: Delivery
+    fl: 1
+triggers:
+  - name: shop order
+    generates:
+      - "[[Bake Order]] @ Coordination"
+path:
+  - "[[Bake Order]] @ Coordination --> [[Bake Order]] @ Bakehouse"
+  - "[[Bake Order]] @ Bakehouse -> [[Customer Parcel|parcel]] @ Bakehouse"
+  - "[[Customer Parcel|parcel]] @ Bakehouse --> customer parcel @ Delivery"
+  - "customer parcel @ Delivery -> [[Missing Type]] @ Delivery"
+notes:
+  - on: "stage:Bake Order @ Coordination::in"
+    text: New spelling - the stage is named by its link target, exact case.
+  - on: "stage:bake order @ Bakehouse::in"
+    text: Old spelling - still lands for one release, with a deprecation warning.

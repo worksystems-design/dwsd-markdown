@@ -1,0 +1,17 @@
+route: Retired Key Witness
+for: customer
+
+bands:
+  - name: FL2 Coordination
+    fl: 2
+  - name: FL1 Delivery
+    fl: 1
+
+triggers:
+  - name: new feature
+    generates:
+      - epic @ FL1 Delivery
+
+path:
+  - epic @ FL1 Delivery -> story @ FL1 Delivery
+  - story @ FL1 Delivery ..> ()

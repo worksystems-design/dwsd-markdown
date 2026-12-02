@@ -1,0 +1,17 @@
+mode: declared
+individuals:
+  - { name: Mara Holt, role: Owner & Head Baker }
+  - { name: Tom Reuben, role: Baker }
+  - { name: Jonas Keller, role: Head of Operations }
+  - { name: Lena Frei, role: Shop Manager }
+  - { name: Selin Aydin, role: Shop Manager }
+  - { name: Pia Brandt, role: Driver }
+  - { name: NA1, role: Delivery Coordinator }
+reports-to:
+  - { from: Mara Holt, to: Jonas Keller }
+  - { from: Tom Reuben, to: Mara Holt }
+  - { from: Jonas Keller, to: Mara Holt }
+  - { from: Lena Frei, to: Jonas Keller }
+  - { from: Selin Aydin, to: Jonas Keller }
+  - { from: Pia Brandt, to: Jonas Keller }
+  - { from: NA1, to: Jonas Keller }

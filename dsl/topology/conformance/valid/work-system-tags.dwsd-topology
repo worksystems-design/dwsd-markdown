@@ -1,0 +1,4 @@
+mode: declared
+work-systems:
+  - { name: "Squad Aurora", flightlevel: 1, tags: ["delivery", "core"] }
+  - { name: "Delivery Ops", flightlevel: 3, tags: ["strategy"] }

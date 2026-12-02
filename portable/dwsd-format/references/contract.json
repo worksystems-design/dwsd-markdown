@@ -1,5 +1,5 @@
 {
-  "format": "1.12",
+  "format": "1.13",
   "aliases": [],
   "okf": "0.2",
   "shared-fields": {
@@ -932,5 +932,43 @@
         "gives": "a reference to an object in another system; a host that knows the system can resolve it live"
       }
     ]
+  },
+  "dsl": {
+    "board": {
+      "tag": "dwsd.board",
+      "page": "dsl/board.md",
+      "keys": "dsl/board/board.keys.json",
+      "schema": "dsl/board/board.schema.json"
+    },
+    "route": {
+      "tag": "dwsd.flightroute",
+      "page": "dsl/route.md",
+      "keys": "dsl/route/route.keys.json",
+      "schema": "dsl/route/route.schema.json"
+    },
+    "topology": {
+      "tag": "dwsd.topology",
+      "page": "dsl/topology.md",
+      "keys": "dsl/topology/topology.keys.json",
+      "schema": "dsl/topology/topology.schema.json"
+    },
+    "orgchart": {
+      "tag": "dwsd.orgchart",
+      "page": "dsl/orgchart.md",
+      "keys": "dsl/orgchart/orgchart.keys.json",
+      "schema": "dsl/orgchart/orgchart.schema.json"
+    },
+    "units": {
+      "tag": "dwsd.units",
+      "page": "dsl/units.md",
+      "keys": "dsl/units/units.keys.json",
+      "schema": "dsl/units/units.schema.json"
+    },
+    "change-trail": {
+      "tag": "dwsd.change-trail",
+      "page": "dsl/change-trail.md",
+      "keys": "dsl/change-trail/change-trail.keys.json",
+      "schema": "dsl/change-trail/change-trail.schema.json"
+    }
   }
 }

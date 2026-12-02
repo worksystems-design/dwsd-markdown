@@ -1,0 +1,30 @@
+title: Feature Delivery (flow not subset of path)
+for: "[[idee]]"
+
+bands:
+  - name: Company Wall
+    fl: 3
+  - name: Core Products
+    fl: [2, 3]
+  - name: Teams
+    fl: 1
+
+triggers:
+  - name: new feature idea
+    generates:
+      - canvas @ Core Products
+      - outcomes @ Core Products
+
+path:
+  - canvas @ Core Products -> outcomes @ Core Products
+  - outcomes @ Core Products -> initiative @ Core Products
+  - initiative @ Core Products -> epic @ Core Products
+  - epic @ Core Products --> epic @ Teams
+  - epic @ Teams -> story @ Teams
+  - initiative @ Core Products ..> ()
+  - story @ Teams ..> ()
+
+bound-to:
+  - band: Delivery Teams
+    boards:
+      - "[[team-alpha]]"

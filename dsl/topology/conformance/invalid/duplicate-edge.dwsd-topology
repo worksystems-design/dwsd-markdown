@@ -1,0 +1,14 @@
+title: Bands and connections
+mode: declared
+work-systems:
+  - { name: "Strategy Office", flightlevel: 3 }
+  - { name: "DC Charger", flightlevel: 2 }
+  - { name: "Grid Portfolio", flightlevel: 2 }
+  - { name: "Team Volt", flightlevel: 1 }
+  - { name: "Team Watt", flightlevel: 1 }
+contributes-to:
+  - { from: "Team Volt", to: "DC Charger" }
+  - { from: "DC Charger", to: "Grid Portfolio" }
+  - { from: "DC Charger", to: "Grid Portfolio" }
+  - { from: "Grid Portfolio", to: "Strategy Office" }
+  - { from: "Team Volt", to: "Team Watt" }

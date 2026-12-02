@@ -1,0 +1,25 @@
+mode: declared
+individuals:
+  - name: Mara Holt
+    role: Owner & Head Baker
+    tags: [founder]
+    anchors:
+      interaction: [Operations 1-1]
+      agreement: [Shop Manager Mandate]
+      ai-agent: [Demand Forecast Assistant]
+  - name: Jonas Keller
+    role: Head of Operations
+    tags: [new-role, ops]
+    anchors:
+      interaction: [Operations 1-1, Ops Weekly]
+      agreement: [Shop Manager Mandate, Operations Handover]
+      ai-agent: [Demand Forecast Assistant, Roster Bot]
+  - { name: Lena Frei, role: Shop Manager }
+  - { name: Nils Vogt }
+reports-to:
+  - { from: Jonas Keller, to: Mara Holt }
+  - { from: Lena Frei, to: Mara Holt }
+  - { from: Nils Vogt, to: Mara Holt }
+notes:
+  - on: "[[Mara Holt]]"
+    text: "Owner is on leave in July"

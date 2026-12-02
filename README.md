@@ -50,6 +50,8 @@ OKF, `agents.md`, and DWSD share the same Karpathy LLM-wiki lineage. See [`okf.m
 - **[conventions.md](conventions.md)** — the rules that apply to *every* entity:
   frontmatter, the `type` field, wikilink relationships, positions, tracking fields,
   DSL fences, and the structure vs. flow distinction.
+- **[dsl/](dsl/README.md)** — the structure of the six fenced DSLs (board, flight route,
+  topology, org chart, units, change trail): keys, JSON Schemas and conformance examples.
 - **[okf.md](okf.md)** — how DWSD conforms to the Open Knowledge Format (OKF), and what it
   adds as the organizational profile of that format.
 

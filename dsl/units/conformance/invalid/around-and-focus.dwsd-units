@@ -1,0 +1,14 @@
+mode: declared
+layout: nested
+around: "[[Bakery Operations]]"
+focus: "[[Bakehouse]]"
+radius: { up: 1, down: 1 }
+units:
+  - { name: Goldcrust Bakery, unit-type: company }
+  - { name: Bakery Operations, unit-type: work-system }
+  - { name: Bakehouse, unit-type: team }
+  - { name: Night Shift, unit-type: team }
+member-of:
+  - { from: Bakery Operations, to: Goldcrust Bakery }
+  - { from: Bakehouse, to: Bakery Operations }
+  - { from: Night Shift, to: Bakehouse }

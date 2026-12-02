@@ -1,0 +1,188 @@
+{
+  "kind": "topology",
+  "checkedWith": "parse + validate, no org lookup; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "minimal",
+      "file": "valid/minimal.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "flight-levels",
+      "file": "valid/flight-levels.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "contributes-to-network",
+      "file": "valid/contributes-to-network.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "around-radius",
+      "file": "valid/around-radius.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "mixed-delta-anchors",
+      "file": "valid/mixed-delta-anchors.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "work-system-tags",
+      "file": "valid/work-system-tags.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "infer-around",
+      "file": "valid/infer-around.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "title-and-tags",
+      "file": "valid/title-and-tags.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "delta-trio",
+      "file": "valid/delta-trio.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "notes",
+      "file": "valid/notes.dwsd-topology",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-topology",
+      "codes": [
+        "parse.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-focus",
+      "file": "invalid/retired-focus.dwsd-topology",
+      "codes": [
+        "topology.retired-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "unknown-mode",
+      "file": "invalid/unknown-mode.dwsd-topology",
+      "codes": [
+        "topology.unknown-mode"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-around",
+      "file": "invalid/invalid-around.dwsd-topology",
+      "codes": [
+        "topology.invalid-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "around-and-focus",
+      "file": "invalid/around-and-focus.dwsd-topology",
+      "codes": [
+        "topology.around-and-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "negative-radius",
+      "file": "invalid/negative-radius.dwsd-topology",
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "lateral-radius",
+      "file": "invalid/lateral-radius.dwsd-topology",
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "invalid-work-system",
+      "file": "invalid/invalid-work-system.dwsd-topology",
+      "codes": [
+        "topology.invalid-work-system"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-flightlevel",
+      "file": "invalid/invalid-flightlevel.dwsd-topology",
+      "codes": [
+        "topology.invalid-flightlevel"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-delta",
+      "file": "invalid/unknown-delta.dwsd-topology",
+      "codes": [
+        "topology.unknown-delta"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-anchors",
+      "file": "invalid/invalid-anchors.dwsd-topology",
+      "codes": [
+        "topology.invalid-anchors"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-edge",
+      "file": "invalid/invalid-edge.dwsd-topology",
+      "codes": [
+        "topology.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "duplicate-edge",
+      "file": "invalid/duplicate-edge.dwsd-topology",
+      "codes": [
+        "topology.duplicate-edge"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "downward-contribution",
+      "file": "invalid/downward-contribution.dwsd-topology",
+      "codes": [
+        "topology.downward-contribution"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "note-orphan",
+      "file": "invalid/note-orphan.dwsd-topology",
+      "codes": [
+        "topology.note-orphan"
+      ],
+      "schema": "pass"
+    }
+  ]
+}

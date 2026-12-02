@@ -1,0 +1,3 @@
+mode: declared
+work-systems:
+  - { title: "Squad Aurora", flightlevel: 1 }

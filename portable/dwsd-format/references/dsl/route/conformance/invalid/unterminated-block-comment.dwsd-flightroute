@@ -1,0 +1,8 @@
+/' the route below is a draft
+title: Minimal Route
+for: feature
+bands:
+  - name: Delivery
+    fl: 1
+path:
+  - epic @ Delivery -> story @ Delivery

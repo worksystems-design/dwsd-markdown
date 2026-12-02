@@ -1,0 +1,8 @@
+title: Retired Two Keys
+fl-triggers:
+  - quarterly-planning
+fl-path:
+  - level: FL3
+    label: Strategy
+  - level: FL2
+    label: Coordination

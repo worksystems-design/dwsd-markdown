@@ -1,0 +1,10 @@
+mode: declared
+individuals:
+  - { name: Bastian Lorenz, role: "[[Manufacturing Lead]]" }
+  - { name: Greta Vossberg, role: "[[Release Train Engineer|RTE]]" }
+  - { name: Elias Moreau, role: "[[System Architect]]" }
+  - { name: Daria Novak, role: Hardware Engineer }
+reports-to:
+  - { from: Greta Vossberg, to: Bastian Lorenz }
+  - { from: Elias Moreau, to: Bastian Lorenz }
+  - { from: Daria Novak, to: Bastian Lorenz }

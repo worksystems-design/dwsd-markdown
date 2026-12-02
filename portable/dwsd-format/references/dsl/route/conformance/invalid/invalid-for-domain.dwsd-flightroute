@@ -1,0 +1,10 @@
+title: Unquoted Domain Route
+for-domain: [[Dispatch Desk]]
+bands:
+  - name: Desk
+    fl: 2
+  - name: Couriers
+    fl: 1
+path:
+  - booking @ Desk -> pickup @ Desk
+  - pickup @ Desk --> pickup @ Couriers

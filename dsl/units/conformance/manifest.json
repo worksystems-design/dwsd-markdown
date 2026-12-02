@@ -1,0 +1,192 @@
+{
+  "kind": "units",
+  "checkedWith": "parse + validate as `dwsd-dsl check` runs them without the workspace (outside mode: declared, an unresolved center or note is not reported), no org lookup; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "declared-nested",
+      "file": "valid/declared-nested.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "declared-tree",
+      "file": "valid/declared-tree.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "mixed-delta",
+      "file": "valid/mixed-delta.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "circles",
+      "file": "valid/circles.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "title-tags-notes",
+      "file": "valid/title-tags-notes.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "unit-anchors-tags",
+      "file": "valid/unit-anchors-tags.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "around-radius",
+      "file": "valid/around-radius.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "infer-around",
+      "file": "valid/infer-around.dwsd-units",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-units",
+      "codes": [
+        "parse.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-mode",
+      "file": "invalid/unknown-mode.dwsd-units",
+      "codes": [
+        "units.unknown-mode"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-layout",
+      "file": "invalid/unknown-layout.dwsd-units",
+      "codes": [
+        "units.unknown-layout"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-shape",
+      "file": "invalid/unknown-shape.dwsd-units",
+      "codes": [
+        "units.unknown-shape"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-around",
+      "file": "invalid/invalid-around.dwsd-units",
+      "codes": [
+        "units.invalid-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "around-and-focus",
+      "file": "invalid/around-and-focus.dwsd-units",
+      "codes": [
+        "units.around-and-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-focus",
+      "file": "invalid/retired-focus.dwsd-units",
+      "codes": [
+        "units.retired-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "unsupported-radius",
+      "file": "invalid/unsupported-radius.dwsd-units",
+      "codes": [
+        "units.unsupported-radius"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-unit",
+      "file": "invalid/invalid-unit.dwsd-units",
+      "codes": [
+        "units.invalid-unit"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-anchors",
+      "file": "invalid/invalid-anchors.dwsd-units",
+      "codes": [
+        "units.invalid-anchors"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-edge",
+      "file": "invalid/invalid-edge.dwsd-units",
+      "codes": [
+        "units.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-delta",
+      "file": "invalid/unknown-delta.dwsd-units",
+      "codes": [
+        "units.unknown-delta"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unresolved-around",
+      "file": "invalid/unresolved-around.dwsd-units",
+      "codes": [
+        "units.unresolved-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "duplicate-edge",
+      "file": "invalid/duplicate-edge.dwsd-units",
+      "codes": [
+        "units.duplicate-edge"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "cycle",
+      "file": "invalid/cycle.dwsd-units",
+      "codes": [
+        "units.cycle"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "multiple-parents",
+      "file": "invalid/multiple-parents.dwsd-units",
+      "codes": [
+        "units.multiple-parents"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "note-orphan",
+      "file": "invalid/note-orphan.dwsd-units",
+      "codes": [
+        "units.note-orphan"
+      ],
+      "schema": "pass"
+    }
+  ]
+}

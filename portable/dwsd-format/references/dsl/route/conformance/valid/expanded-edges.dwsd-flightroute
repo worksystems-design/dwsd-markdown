@@ -1,0 +1,21 @@
+title: Feature Delivery
+for: "[[idee]]"
+
+bands:
+  - name: Flight Level 2
+    fl: 2
+  - name: Flight Level 1
+    fl: 1
+
+triggers:
+  - name: new feature
+    generates:
+      - epic @ Flight Level 1
+
+path:
+  - from: epic @ Flight Level 1
+    to: story @ Flight Level 1
+    kind: generate
+  - from: story @ Flight Level 1
+    to: ()
+    kind: delivery

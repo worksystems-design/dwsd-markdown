@@ -1,0 +1,18 @@
+title: Onboarding Delivery Route
+tags: [onboarding, q3-goal]
+bands:
+  - name: Coordination
+    fl: 2
+  - name: Delivery
+    fl: 1
+path:
+  - discovery @ Coordination --> build @ Delivery
+  - build @ Delivery -> ship @ Delivery
+notes:
+  - on: "."
+    text: "**Whole-route review** — this delivery flow is under review this quarter."
+  - on: "stage:discovery @ Coordination::before"
+    text: Confirm the API contract before discovery starts
+  - on: "stage:build @ Delivery::in"
+    text: WIP cap agreed at *three* items in this stage
+    resolved: true

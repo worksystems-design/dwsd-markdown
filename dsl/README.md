@@ -9,10 +9,14 @@ versioned with it ([conventions](../conventions.md) › Format versions).
 | DSL | Fence tag | Own file | Page |
 |---|---|---|---|
 | Board | `dwsd.board` | `.dwsd-board` | [board.md](board.md) |
+| Flight route | `dwsd.flightroute` | `.dwsd-flightroute` | [route.md](route.md) |
+| Topology | `dwsd.topology` | `.dwsd-topology` | [topology.md](topology.md) |
+| Org chart | `dwsd.orgchart` | `.dwsd-orgchart` | [orgchart.md](orgchart.md) |
+| Units | `dwsd.units` | `.dwsd-units` | [units.md](units.md) |
 | Change trail | `dwsd.change-trail` | `.dwsd-change-trail` | [change-trail.md](change-trail.md) |
 
-The flight route, topology, org chart and units DSLs follow; until then
-[conventions](../conventions.md) › Embedded DSL fences and the type pages describe them.
+What each view means is described in [conventions](../conventions.md) › Embedded DSL fences
+and on the type pages; these pages define the structure, and win where the two differ.
 
 For each DSL:
 

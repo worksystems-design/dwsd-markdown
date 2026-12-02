@@ -1,0 +1,17 @@
+title: Agreements at a stage
+for: feature
+bands:
+  - name: Coordination
+    fl: 2
+  - name: Delivery
+    fl: 1
+path:
+  - feature @ Coordination --> story @ Delivery
+  - story @ Delivery ..> ()
+at-stages:
+  - stage: task @ Delivery
+    agreements:
+      - "[[Definition of Ready]]"
+      - Specs arrive with drawings attached
+    interactions:
+      - "[[Stand-up]]"

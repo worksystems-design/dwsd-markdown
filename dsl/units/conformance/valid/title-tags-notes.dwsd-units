@@ -1,0 +1,27 @@
+mode: declared
+layout: tree
+title: Goldcrust structure
+tags: [goldcrust, structure]
+units:
+  - { name: Goldcrust Bakery, unit-type: company }
+  - { name: Bakery Strategy, unit-type: [leadership, work-system] }
+  - { name: Bakery Operations, unit-type: [department, work-system] }
+  - { name: Bakehouse, unit-type: [team, work-system] }
+  - { name: Market Street Shop, unit-type: [team, work-system] }
+  - { name: Station Road Shop, unit-type: [team, work-system] }
+  - { name: Deliveries, unit-type: team }
+  - { name: Wholesale, unit-type: team }
+member-of:
+  - { from: Bakery Strategy, to: Goldcrust Bakery }
+  - { from: Bakery Operations, to: Bakery Strategy }
+  - { from: Bakehouse, to: Bakery Operations }
+  - { from: Market Street Shop, to: Bakery Operations }
+  - { from: Station Road Shop, to: Bakery Operations }
+  - { from: Deliveries, to: Bakery Operations }
+  - { from: Wholesale, to: Bakery Operations }
+notes:
+  - on: "[[Deliveries]]"
+    text: "Two drivers, one van — the Saturday route overruns."
+  - on: "[[Bakery Operations]]"
+    text: "Shifts reviewed."
+    resolved: true

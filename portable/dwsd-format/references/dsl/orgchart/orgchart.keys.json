@@ -1,0 +1,615 @@
+{
+  "kind": "orgchart",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.orgchart",
+    "aliases": [
+      "dwsd-orgchart",
+      "wsd.orgchart",
+      "wsd-orgchart"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-orgchart"
+  },
+  "unknownKeys": "ignored",
+  "emptyDocument": "valid",
+  "scopes": {
+    "root": {
+      "path": "orgchart",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "`around` and its retired spelling `focus` are not both set.",
+          "codes": [
+            "orgchart.around-and-focus"
+          ]
+        }
+      ],
+      "note": "The fence body is one YAML mapping, with no wrapper key. An empty body (or comments only) is the whole organization in `mode: infer` and gives no diagnostic; a scalar or list root reads the same way, silently."
+    },
+    "radius": {
+      "path": "orgchart › radius",
+      "entry": "mapping",
+      "note": "The per-direction form of `radius`."
+    },
+    "individual": {
+      "path": "orgchart › individuals[]",
+      "entry": "mapping",
+      "entryCode": "orgchart.invalid-individual",
+      "note": "A person. An entry that is not a mapping, or has no non-blank `name`, is dropped with `orgchart.invalid-individual`. Any other key (`employment`, `level`, `member-of`) is ignored without a diagnostic: the chart has no employment or vacancy key, a vacancy is an individual such as `NA1` with the open position in `role`."
+    },
+    "anchors": {
+      "path": "orgchart › individuals[] › anchors",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "Every value is a list of non-blank strings.",
+          "codes": []
+        }
+      ],
+      "note": "A mapping from an entity type key (`agreement`, `interaction`, `ai-agent`, `mandate`, `role` …) to the names of the entities of that type, each a name or a quoted `\"[[Name]]\"`. A value that is not a list is skipped silently, as is an item that is not a non-blank string."
+    },
+    "edge": {
+      "path": "orgchart › reports-to[]",
+      "entry": "mapping",
+      "alsoAt": [
+        "orgchart › reports_to[]"
+      ],
+      "entryCode": "orgchart.invalid-edge",
+      "note": "A reporting line, from the report up to the manager (the direction of the `reports-to:` frontmatter key). An entry that is not a mapping, or lacks a string `from` or `to`, is dropped with `orgchart.invalid-edge`."
+    },
+    "note": {
+      "path": "orgchart › notes[]",
+      "entry": "mapping",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+    }
+  },
+  "keys": [
+    {
+      "path": "orgchart › around",
+      "scope": "root",
+      "key": "around",
+      "type": "center",
+      "intended": "a quoted \"[[wikilink]]\", or self",
+      "constraint": "The person the chart is centered on: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the person whose file holds the fence; elsewhere the whole organization). Surrounding whitespace is forgiven. `null` counts as absent; another value (a bare name, a number, a list) gives no center and a warning.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-focus",
+        "orgchart.unresolved-focus"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "around"
+    },
+    {
+      "path": "orgchart › focus",
+      "scope": "root",
+      "key": "focus",
+      "type": "any",
+      "constraint": "Still read as `around` (same values) when `around` is absent.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-20",
+        "sinceFormat": null,
+        "replacedBy": "around",
+        "effect": "read"
+      },
+      "codes": [
+        "orgchart.retired-focus"
+      ],
+      "required": false
+    },
+    {
+      "path": "orgchart › individuals[]",
+      "scope": "root",
+      "key": "individuals",
+      "type": "list",
+      "of": "individual",
+      "intended": "a list of individual entries",
+      "constraint": "The people the fence lists (`mode: declared` and `mixed`). A non-list is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-individual"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "individuals"
+    },
+    {
+      "path": "orgchart › mode",
+      "scope": "root",
+      "key": "mode",
+      "type": "enum",
+      "values": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "intended": "one of infer, declared, mixed",
+      "normalize": "none",
+      "constraint": "`infer` draws every individual of the organization with its `reports-to`, `declared` only the fence's `individuals` and `reports-to`, `mixed` lays them over the inferred chart as a diff. Exact spelling: a string outside the set is reported and read as `infer`; a non-string (also `null`) is read as `infer` silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unknown-mode"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "ignored",
+      "default": "infer",
+      "astField": "mode"
+    },
+    {
+      "path": "orgchart › notes[]",
+      "scope": "root",
+      "key": "notes",
+      "type": "list",
+      "of": "note",
+      "intended": "a list of note entries",
+      "constraint": "Notes pinned to a person box. A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "notes"
+    },
+    {
+      "path": "orgchart › radius",
+      "scope": "root",
+      "key": "radius",
+      "type": "radius",
+      "of": "radius",
+      "intended": "an integer >= 0, inf, or a mapping (radius)",
+      "constraint": "How many reporting steps are drawn from the center: a number or `inf` for both directions, or `{ up, down }`. `null` counts as absent. A fraction is kept, a negative number is clamped to 0 with a warning, another string is reported and read as 1; a list or a boolean is read as 1 silently. Without a center it prunes nothing.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "radius"
+    },
+    {
+      "path": "orgchart › reports-to[]",
+      "scope": "root",
+      "key": "reports-to",
+      "type": "list",
+      "of": "edge",
+      "intended": "a list of edge entries",
+      "constraint": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored silently.",
+      "aliases": [
+        "reports_to"
+      ],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-edge",
+        "orgchart.duplicate-edge",
+        "orgchart.cycle",
+        "orgchart.multiple-managers"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "reportsTo"
+    },
+    {
+      "path": "orgchart › tags",
+      "scope": "root",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "orgchart › title",
+      "scope": "root",
+      "key": "title",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The document heading; also names the export file. Trimmed; a blank or non-string value is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "title"
+    },
+    {
+      "path": "orgchart › radius › down",
+      "scope": "radius",
+      "key": "down",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps down (reports). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "down"
+    },
+    {
+      "path": "orgchart › radius › lateral",
+      "scope": "radius",
+      "key": "lateral",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Read for symmetry with the topology; a reporting tree has no lateral relation, so it has no effect. A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "lateral"
+    },
+    {
+      "path": "orgchart › radius › up",
+      "scope": "radius",
+      "key": "up",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps up the reporting line (managers). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "up"
+    },
+    {
+      "path": "orgchart › individuals[] › anchors",
+      "scope": "individual",
+      "key": "anchors",
+      "type": "map",
+      "of": "anchors",
+      "intended": "a mapping (anchors)",
+      "constraint": "The entities anchored on the person when no organization is at hand. `null` counts as absent; a value that is not a mapping is reported and ignored, except `0`, `false` and an empty string, which are ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-anchors"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "anchors"
+    },
+    {
+      "path": "orgchart › individuals[] › delta",
+      "scope": "individual",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "orgchart › individuals[] › name",
+      "scope": "individual",
+      "key": "name",
+      "type": "plain-name",
+      "intended": "a non-blank string, not written as a [[wikilink]]",
+      "constraint": "The individual's name, the basename of its file, as written (not trimmed); not a `[[wikilink]]`, which is kept with its brackets.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-individual"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "orgchart › individuals[] › role",
+      "scope": "individual",
+      "key": "role",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The primary role: free text, or a quoted `\"[[Role]]\"` link to a role entity (shown by its name). Trimmed; a blank or non-string value is ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "role"
+    },
+    {
+      "path": "orgchart › individuals[] › tags",
+      "scope": "individual",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "orgchart › reports-to[] › delta",
+      "scope": "edge",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "orgchart › reports-to[] › from",
+      "scope": "edge",
+      "key": "from",
+      "type": "plain-name",
+      "intended": "a non-blank string, not written as a [[wikilink]]",
+      "constraint": "The report, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "from"
+    },
+    {
+      "path": "orgchart › reports-to[] › to",
+      "scope": "edge",
+      "key": "to",
+      "type": "plain-name",
+      "intended": "a non-blank string, not written as a [[wikilink]]",
+      "constraint": "The manager, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.invalid-edge"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "to"
+    },
+    {
+      "path": "orgchart › notes[] › author",
+      "scope": "note",
+      "key": "author",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "author"
+    },
+    {
+      "path": "orgchart › notes[] › on",
+      "scope": "note",
+      "key": "on",
+      "type": "locator",
+      "intended": "a non-blank position locator string",
+      "constraint": "The person the note is pinned to, in the same chart: `\"[[Name]]\"` or the bare name, matched case-insensitively against the drawn people. The whole-document `.` and board or route segments pin nothing here.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "orgchart.note-orphan"
+      ],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "locator"
+    },
+    {
+      "path": "orgchart › notes[] › resolved",
+      "scope": "note",
+      "key": "resolved",
+      "type": "boolean",
+      "intended": "true or false",
+      "constraint": "Only the literal `true` counts.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": false,
+      "astField": "resolved"
+    },
+    {
+      "path": "orgchart › notes[] › text",
+      "scope": "note",
+      "key": "text",
+      "type": "text",
+      "intended": "a string",
+      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": "",
+      "astField": "text"
+    }
+  ],
+  "codes": [
+    {
+      "code": "parse.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the whole organization is drawn.",
+      "reachable": "yes"
+    },
+    {
+      "code": "parse.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the whole organization is drawn.",
+      "reachable": "no"
+    },
+    {
+      "code": "orgchart.unknown-mode",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`mode` is a string outside infer, declared, mixed; read as infer.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.invalid-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`around` (or `focus`) is neither `self` nor a `\"[[Name]]\"`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.around-and-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Both `around` and `focus` are set; `around` wins.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.unsupported-radius",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`radius` or one of its directions is a string other than `inf` (read as 1), or a negative number (clamped to 0).",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.invalid-individual",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "An `individuals` entry is not a mapping or has no non-blank string `name`; it is skipped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.unknown-delta",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A person's or a reporting line's `delta` is not add, change or remove; it is omitted.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.invalid-anchors",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A person's `anchors` is not a mapping; it is ignored.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.invalid-edge",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A `reports-to` entry is not a mapping or lacks a string `from` or `to`; it is skipped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.retired-focus",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The fence has a top-level `focus` and no `around`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.unresolved-focus",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "The `\"[[Name]]\"` center is neither an individual of the organization nor one the fence lists (without the organization: checked only outside `mode: infer`).",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.duplicate-edge",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The same reporting line (from, to) is listed twice; the second is ignored.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.cycle",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A reporting line closes a cycle (or points at its own report) and is not drawn.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.multiple-managers",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A drawn person reports to several managers; the first manager by name is kept.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.note-orphan",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A note's `on` names no drawn person.",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.for-domain-names-individual",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "An entity file's `for-domain` names a drawn person; a person is no domain, so the entity lands nowhere.",
+      "reachable": "with-lookup"
+    }
+  ]
+}

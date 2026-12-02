@@ -1,0 +1,3 @@
+mode: declared
+work-systems:
+  - { name: "Squad Aurora", flightlevel: 1 }

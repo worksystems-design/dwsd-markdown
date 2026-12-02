@@ -1,0 +1,13 @@
+mode: declared
+around: "[[Bakery Operations]]"
+work-systems:
+  - name: "Bakery Operations"
+    flightlevel: 2
+notes:
+  - on: "node:Bakery Operations"
+    text: This system carries the most WIP — candidate for a bottleneck review
+  - on: "node:Bakery Operations"
+    text: Supplier onboarding finished — this note can be archived
+    resolved: true
+  - on: "node:Ghost System"
+    text: Note about a work system that is no longer on this topology

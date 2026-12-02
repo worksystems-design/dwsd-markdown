@@ -48,7 +48,7 @@ boards. In plain Markdown the block still reads as a YAML document.
 | `tags` | string list | Descriptive chips, document scope only |
 | `for` | wikilink or string | The primary flight-item-type the route describes — a wikilink to its file, or plain text when it has none |
 | `for-domain` | wikilink or list of wikilinks | The **domain** — a work system, a role or a unit — **responsible** for the route: who has to take care when it changes. Points *up*. An unresolved target is a warning, never an error |
-| `bands` | list of `{ name, fl }` | The named bands work moves through; `fl` is `1`/`2`/`3` or a span like `[1, 2]`; omit `fl` for a pure custom band |
+| `bands` | list of `{ name, fl }` | The named bands work moves through; `fl` is `1`/`2`/`3` or a span of two or three distinct levels (`[1, 2]`); omit `fl` for a pure custom band |
 | `triggers` | list of `{ name, generates }` | External start events outside the bands; `generates` is one stage or a list (fan-out) |
 | `path` | edge list | The route itself — typed edges between stages |
 | `bound-to` | list of band→board bindings | Optional binding of bands to boards (see below) |

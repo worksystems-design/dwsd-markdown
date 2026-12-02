@@ -1,0 +1,279 @@
+{
+  "kind": "route",
+  "description": "Values the schema rejects (not the intended form) that the reference parser accepts without any diagnostic. Each is a candidate for a parser warning; the schema stays strict. `ignored`: the route reads as if the value were absent; `coerced`: the parser keeps the value in some form.",
+  "lags": [
+    {
+      "path": "route › at-stages[]",
+      "part": "entry",
+      "example": {
+        "stage": "stage:b @ B"
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[]",
+      "part": "entry",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[]",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[] › agreements",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[] › interactions",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[] › interactions",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › at-stages[] › stage",
+      "part": "value",
+      "example": "a@B",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bands[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bands[] › fl",
+      "part": "value",
+      "example": null,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[]",
+      "part": "entry",
+      "example": {
+        "band": "B",
+        "boards": "x"
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[] › boards[]",
+      "part": "entry",
+      "example": "Z",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[] › boards[]",
+      "part": "value",
+      "example": [
+        "a"
+      ],
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[] › boards[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[] › boards[] › board",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › bound-to[] › boards[] › stages[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › boundTo[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › for",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › for-domain",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › for-domain",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › for_domain",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › for_domain",
+      "part": "value",
+      "example": " ",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[]",
+      "part": "entry",
+      "example": "Z",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[] › author",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[] › on",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[] › resolved",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › notes[] › text",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › path[]",
+      "part": "entry",
+      "example": "a@B->b@B",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › path[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › path[] › from",
+      "part": "value",
+      "example": "a@B",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › path[] › to",
+      "part": "value",
+      "example": "a@B",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › title",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › triggers[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › triggers[] › generates",
+      "part": "value",
+      "example": null,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "route › triggers[] › generates",
+      "part": "value",
+      "example": "a@B",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    }
+  ]
+}

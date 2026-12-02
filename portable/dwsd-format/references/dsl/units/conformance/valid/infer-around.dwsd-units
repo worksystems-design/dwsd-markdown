@@ -1,0 +1,4 @@
+mode: infer
+layout: nested
+around: "[[Technology]]"
+radius: { up: 1, down: 1 }

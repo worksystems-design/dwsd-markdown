@@ -1,0 +1,9 @@
+mode: mixed
+individuals:
+  - { name: NA1, delta: remove }
+  - { name: Rafael Costa, role: Delivery Coordinator, delta: add }
+  - { name: Pia Brandt, delta: remove }
+reports-to:
+  - { from: NA1, to: Jonas Keller, delta: remove }
+  - { from: Rafael Costa, to: Jonas Keller, delta: add }
+  - { from: Pia Brandt, to: Jonas Keller, delta: remove }

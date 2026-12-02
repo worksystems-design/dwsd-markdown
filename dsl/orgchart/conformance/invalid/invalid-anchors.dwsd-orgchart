@@ -1,0 +1,12 @@
+mode: declared
+individuals:
+  - { name: Jonas Keller, role: Head of Operations }
+  - name: Lena Frei
+    role: Shop Manager
+    anchors: [Shop Manager Mandate]
+  - { name: Tom Reuben, role: Baker }
+  - { name: Ruth Adeyemi, role: Baker }
+reports-to:
+  - { from: Lena Frei, to: Jonas Keller }
+  - { from: Tom Reuben, to: Jonas Keller }
+  - { from: Ruth Adeyemi, to: Jonas Keller }

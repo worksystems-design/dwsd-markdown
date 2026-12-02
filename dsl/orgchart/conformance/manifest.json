@@ -1,0 +1,176 @@
+{
+  "kind": "orgchart",
+  "checkedWith": "parse + validate, no org lookup; schema = YAML core schema + Ajv 2020-12",
+  "valid": [
+    {
+      "name": "whole-organization",
+      "file": "valid/whole-organization.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "declared-line-organization",
+      "file": "valid/declared-line-organization.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "around-radius",
+      "file": "valid/around-radius.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "mixed-delta",
+      "file": "valid/mixed-delta.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "declared-delta",
+      "file": "valid/declared-delta.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "header-and-notes",
+      "file": "valid/header-and-notes.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "anchors-and-tags",
+      "file": "valid/anchors-and-tags.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    },
+    {
+      "name": "role-links",
+      "file": "valid/role-links.dwsd-orgchart",
+      "codes": [],
+      "schema": "pass"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "yaml-syntax-error",
+      "file": "invalid/yaml-syntax-error.dwsd-orgchart",
+      "codes": [
+        "parse.syntax-error"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-mode",
+      "file": "invalid/unknown-mode.dwsd-orgchart",
+      "codes": [
+        "orgchart.unknown-mode"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-around",
+      "file": "invalid/invalid-around.dwsd-orgchart",
+      "codes": [
+        "orgchart.invalid-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "around-and-focus",
+      "file": "invalid/around-and-focus.dwsd-orgchart",
+      "codes": [
+        "orgchart.around-and-focus"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "retired-focus",
+      "file": "invalid/retired-focus.dwsd-orgchart",
+      "codes": [
+        "orgchart.retired-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "unsupported-radius",
+      "file": "invalid/unsupported-radius.dwsd-orgchart",
+      "codes": [
+        "orgchart.unsupported-radius"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-individual",
+      "file": "invalid/invalid-individual.dwsd-orgchart",
+      "codes": [
+        "orgchart.invalid-individual"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unknown-delta",
+      "file": "invalid/unknown-delta.dwsd-orgchart",
+      "codes": [
+        "orgchart.unknown-delta"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-anchors",
+      "file": "invalid/invalid-anchors.dwsd-orgchart",
+      "codes": [
+        "orgchart.invalid-anchors"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "invalid-edge",
+      "file": "invalid/invalid-edge.dwsd-orgchart",
+      "codes": [
+        "orgchart.invalid-edge"
+      ],
+      "schema": "fail"
+    },
+    {
+      "name": "unresolved-around",
+      "file": "invalid/unresolved-around.dwsd-orgchart",
+      "codes": [
+        "orgchart.unresolved-focus"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "duplicate-edge",
+      "file": "invalid/duplicate-edge.dwsd-orgchart",
+      "codes": [
+        "orgchart.duplicate-edge"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "cycle",
+      "file": "invalid/cycle.dwsd-orgchart",
+      "codes": [
+        "orgchart.cycle"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "multiple-managers",
+      "file": "invalid/multiple-managers.dwsd-orgchart",
+      "codes": [
+        "orgchart.multiple-managers"
+      ],
+      "schema": "pass"
+    },
+    {
+      "name": "note-orphan",
+      "file": "invalid/note-orphan.dwsd-orgchart",
+      "codes": [
+        "orgchart.note-orphan"
+      ],
+      "schema": "pass"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+title: Feature Delivery Route
+bands:
+  - name: Teams
+    fl: 1
+path:
+  - epic @ Teams -> story @ Teams
+  - story @ Teams -> ship @ Teams
+notes:
+  - on: "stage:epic @ Teams::before"
+    text: Confirm the API contract before this epic starts
+  - on: "stage:story @ Teams::before"
+    text: Story split was agreed in refinement — note handled
+    resolved: true
+  - on: "stage:hotfix @ Teams::before"
+    text: Old note for a hotfix stage that is no longer on this route

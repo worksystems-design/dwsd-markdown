@@ -1,0 +1,14 @@
+mode: declared
+title: Northwind delivery topology — the planned reshape
+tags: [topology, delta]
+work-systems:
+  - { name: "Northwind Strategy", flightlevel: 3 }
+  - { name: "Delivery Coordination", flightlevel: 2, delta: change }
+  - { name: "Platform Squad", flightlevel: 1, delta: add }
+  - { name: "Support", flightlevel: 1, delta: remove }
+  - { name: "Futures Squad", flightlevel: 1 }
+contributes-to:
+  - { from: "Delivery Coordination", to: "Northwind Strategy", delta: change }
+  - { from: "Platform Squad", to: "Delivery Coordination", delta: add }
+  - { from: "Support", to: "Delivery Coordination", delta: remove }
+  - { from: "Futures Squad", to: "Northwind Strategy" }

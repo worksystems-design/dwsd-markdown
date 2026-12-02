@@ -1,0 +1,6 @@
+mode: declared
+focus: "[[Strategy Office]]"
+work-systems:
+  - name: "Strategy Office"
+    flightlevel: 3
+    tags: ["BE-Arch"]

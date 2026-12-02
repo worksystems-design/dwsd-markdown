@@ -1,0 +1,24 @@
+mode: declared
+title: Technology — the next staffing round
+tags: [structure, delta]
+individuals:
+  - { name: Greta Lindgren, role: Chief Technology Officer }
+  - { name: Bastian Roth, role: Head of Data Engineering }
+  - { name: Chiara Colombo, role: Lead Data Engineer, delta: change }
+  - { name: Rosa Delgado, role: Senior Cloud Engineer, delta: remove }
+  - { name: Samir Qureshi, role: Senior BI Developer, delta: add }
+  - { name: Hiro Tanaka, role: Head of Data Science }
+  - { name: Dmitri Volkov, role: Data Scientist }
+  - { name: Keziah Obeng, role: Data Scientist }
+  - { name: Oskar Weiss, role: Data Scientist }
+  - { name: Felix Brandt, role: Data Scientist }
+reports-to:
+  - { from: Bastian Roth, to: Greta Lindgren }
+  - { from: Hiro Tanaka, to: Greta Lindgren }
+  - { from: Chiara Colombo, to: Bastian Roth, delta: change }
+  - { from: Rosa Delgado, to: Bastian Roth, delta: remove }
+  - { from: Samir Qureshi, to: Bastian Roth, delta: add }
+  - { from: Dmitri Volkov, to: Hiro Tanaka }
+  - { from: Keziah Obeng, to: Hiro Tanaka }
+  - { from: Oskar Weiss, to: Hiro Tanaka }
+  - { from: Felix Brandt, to: Hiro Tanaka }

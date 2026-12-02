@@ -1,0 +1,259 @@
+{
+  "kind": "orgchart",
+  "description": "Values the schema rejects (not the intended form) that the reference parser accepts without any diagnostic. Each is a candidate for a parser warning; the schema stays strict. `ignored`: the chart reads as if the value were absent; `coerced`: the parser keeps the value in some form.",
+  "lags": [
+    {
+      "path": "orgchart › around",
+      "part": "value",
+      "example": " self ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › around",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[]",
+      "part": "entry",
+      "example": {
+        "name": "[[Z]]"
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › anchors",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › name",
+      "part": "value",
+      "example": "[[A]]",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › role",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › individuals[] › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › mode",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[]",
+      "part": "entry",
+      "example": {
+        "on": "A",
+        "text": 5
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[]",
+      "part": "entry",
+      "example": "A",
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[] › author",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[] › on",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[] › resolved",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › notes[] › text",
+      "part": "value",
+      "example": 5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › down",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › down",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › lateral",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › lateral",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › up",
+      "part": "value",
+      "example": 2.5,
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › radius › up",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports-to[]",
+      "part": "entry",
+      "example": {
+        "from": "",
+        "to": "B"
+      },
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports-to[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports-to[] › delta",
+      "part": "value",
+      "example": null,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports-to[] › from",
+      "part": "value",
+      "example": " ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports-to[] › to",
+      "part": "value",
+      "example": " ",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › reports_to[]",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › tags",
+      "part": "value",
+      "example": "3",
+      "behavior": "coerced",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › tags",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    },
+    {
+      "path": "orgchart › title",
+      "part": "value",
+      "example": 5,
+      "behavior": "ignored",
+      "recommendation": "warn"
+    }
+  ]
+}

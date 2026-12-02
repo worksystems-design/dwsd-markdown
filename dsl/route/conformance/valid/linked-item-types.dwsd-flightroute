@@ -1,0 +1,13 @@
+title: Referenced Route
+for: "[[Feature]]"
+bands:
+  - name: Coordination
+    fl: 2
+  - name: Delivery
+    fl: 1
+triggers:
+  - name: new feature idea
+    generates:
+      - "[[Epic]] @ Coordination"
+path:
+  - "[[Epic]] @ Coordination --> story @ Delivery"

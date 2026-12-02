@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DWSD route DSL (`dwsd.flightroute` fence, `*.dwsd-flightroute` file)",
+  "$comment": "Generated from the reference parser; do not edit. Validate the YAML-parsed value (yaml core schema: unquoted 1, true, null are not strings). The schema describes the intended form of every key: what a correct file is. The parser is more tolerant (it drops or coerces some wrong values without a diagnostic); those cases are listed in the parser-lags file, the schema is not loosened for them. The checks across keys and against the organization (Flow ⊆ Path, a stage named in `at-stages` that no path line or trigger produces, two spellings of one stage, the band rule of an edge kind, flight levels outside 1 to 3, notes, boards, domains and item types that resolve) are out of its reach. additionalProperties is true everywhere because unknown keys are ignored by design at every scope; deprecated properties are retired keys.",
+  "type": "object",
+  "description": "The fence body is one YAML mapping. A scalar, list or empty body gives an empty route and no diagnostic, except the old `route \"Name\"` header (`route.legacy-syntax`). A root with one of the retired keys `fl-triggers`, `fl-path`, `fl-bands` or `flow` gives one `route.legacy-syntax` error and an empty route: nothing else in it is read. Lines starting with `'` and `/' … '/` blocks are comments, stripped before the YAML is read.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "The route name. Non-blank after trim; another value is ignored silently."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+      "description": "Descriptive chips, document scope only (a `tags` key in a band, trigger or stage is not read). A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped silently."
+    },
+    "for": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "The primary flight-item-type: a quoted `\"[[Item Type]]\"` (a connection) or plain text (a description, never looked up). Kept verbatim after trim. An unquoted `[[Item Type]]`, which YAML reads as a nested list, is reported and dropped; another non-string or a blank is ignored silently."
+    },
+    "for-domain": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+          }
+        }
+      ],
+      "$comment": "A wikilink may be followed by a #locator.",
+      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, or a list item that is not a string, is reported (an unquoted `[[Name]]` names the quoting fix); `null`, blanks and `null` items are skipped silently. A string that is not a wikilink is kept and only checked against the organization."
+    },
+    "for_domain": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\[\\[[^\\[\\]]+\\]\\]"
+          }
+        }
+      ],
+      "$comment": "Alias of `for-domain`; `for-domain` wins when both are present.",
+      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, or a list item that is not a string, is reported (an unquoted `[[Name]]` names the quoting fix); `null`, blanks and `null` items are skipped silently. A string that is not a wikilink is kept and only checked against the organization."
+    },
+    "bands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/band"
+      },
+      "description": "The named bands work moves through. A non-list is ignored silently."
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trigger"
+      },
+      "description": "External start events, outside the bands. A non-list is ignored silently."
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/edgeEntry"
+      },
+      "description": "The route itself, one hop per entry: an edge line or the expanded `{ from, to, kind }` mapping, mixed freely. Stages are never declared; they are inferred from the edges and the trigger targets. A non-list is ignored silently."
+    },
+    "bound-to": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored silently."
+    },
+    "boundTo": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/binding"
+      },
+      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored silently.",
+      "$comment": "Alias of `bound-to`; `bound-to` wins when both are present."
+    },
+    "at-stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/at-stage"
+      },
+      "description": "The agreements and interactions the route places at its own stages. `null` counts as absent; a non-list is reported and ignored. Two entries for one stage are merged in order."
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/note"
+      },
+      "description": "Free notes pinned to a stage or the whole route. A non-list is ignored; an entry that is not a mapping is dropped silently."
+    },
+    "route": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-07-15, replaced by `title`. An error (route.retired-key)."
+    },
+    "fl-triggers": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-10-12, replaced by `triggers`. An error (route.legacy-syntax)."
+    },
+    "fl-path": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-10-12, replaced by `path`. An error (route.legacy-syntax)."
+    },
+    "fl-bands": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-10-12, replaced by `bands`. An error (route.legacy-syntax)."
+    },
+    "flow": {
+      "not": {},
+      "deprecated": true,
+      "description": "Retired 2026-10-12, replaced by `bound-to`. An error (route.legacy-syntax)."
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "description": "The top-level keys are a closed set; the parser ignores any other key silently.",
+      "propertyNames": {
+        "enum": [
+          "title",
+          "tags",
+          "for",
+          "for-domain",
+          "for_domain",
+          "bands",
+          "triggers",
+          "path",
+          "bound-to",
+          "boundTo",
+          "at-stages",
+          "notes"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "band": {
+      "type": "object",
+      "description": "An entry that is not a mapping, or has no usable `name`, is dropped with `route.invalid-band`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim. Stages and bindings name the band by it."
+        },
+        "fl": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "minItems": 2,
+              "maxItems": 3,
+              "uniqueItems": true
+            }
+          ],
+          "description": "The flight level that colors the band, or a span like `[2, 3]` (one color, no gradient); omit it for a custom band. The parser keeps any number or non-empty list of numbers; a level outside 1 to 3 or a fraction is the validator's warning. Another value is reported and dropped; `null` counts as absent."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true
+    },
+    "trigger": {
+      "type": "object",
+      "description": "An external start event (drawn outside the bands). An entry that is not a mapping, or has no usable `name`, is dropped with `route.invalid-trigger`.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim."
+        },
+        "generates": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "One stage `itemType @ Band` or a list (fan-out). A target that is not a string or not a stage is reported and skipped; spacing around `@` is forgiven. Absent or `null`: the trigger generates nothing."
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "description": "`generates` names stages written `itemType @ Band`.",
+          "properties": {
+            "generates": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$",
+                  "not": {
+                    "pattern": "(?:->|\\.\\.>)"
+                  }
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$",
+                    "not": {
+                      "pattern": "(?:->|\\.\\.>)"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "edge": {
+      "type": "object",
+      "description": "One hop. An edge line with no glyph, more than one hop, a side that is not a stage, or `()` reached without `..>` is dropped with `route.invalid-edge` (an error for the last two); so is an expanded mapping without a usable `from`, `to` or `kind`. The parser also reads `→` as `->`.",
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A stage `itemType @ Band`; spacing around `@` is forgiven."
+        },
+        "to": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A stage `itemType @ Band`, or `()` (the outside sink) for a delivery edge."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "generate",
+            "copy",
+            "feedback",
+            "delivery"
+          ],
+          "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace.",
+          "description": "The edge kind by name (the line form says it with the glyph). Case-sensitive; surrounding whitespace is forgiven."
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "additionalProperties": true,
+      "allOf": [
+        {
+          "description": "`from` is a stage `itemType @ Band`; `to` is a stage or the outside sink `()`.",
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$",
+              "not": {
+                "pattern": "(?:->|\\.\\.>)"
+              }
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$",
+                  "not": {
+                    "pattern": "(?:->|\\.\\.>)"
+                  }
+                },
+                {
+                  "const": "()"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "description": "A `delivery` edge goes to the outside sink `()`, and only a `delivery` edge does.",
+          "if": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "delivery"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "to": {
+                "const": "()"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "to": {
+                "not": {
+                  "const": "()"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "edgeEntry": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])? (?:->|-->|\\.\\.>) (?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$|^(?:\\[\\[[^\\[\\]]+\\]\\]|[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?) @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])? \\.\\.> \\(\\)$",
+          "not": {
+            "pattern": "(?:->|\\.\\.>).*(?:->|\\.\\.>)"
+          }
+        },
+        {
+          "$ref": "#/$defs/edge"
+        }
+      ],
+      "$comment": "A path entry: one hop as an edge line `LEFT <glyph> RIGHT` (`->` generate, `-->` copy, `..>` feedback, `..> ()` delivery to the outside sink), each side a stage `itemType @ Band`, or the expanded mapping."
+    },
+    "binding": {
+      "type": "object",
+      "description": "One band and the boards it is bound to; the relation is N:M. An entry that is not a mapping, or has no usable `band`, is dropped with `route.invalid-bound-to`.",
+      "properties": {
+        "band": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A band named in `bands` (Flow ⊆ Path: an undeclared band is an error from the validator)."
+        },
+        "boards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/boardEntry"
+          },
+          "description": "The boards the band lives on. A non-list is ignored silently."
+        }
+      },
+      "required": [
+        "band"
+      ],
+      "additionalProperties": true
+    },
+    "board": {
+      "type": "object",
+      "description": "A bare string is a coarse binding. A blank string, an entry that is neither a string nor a mapping, or a mapping without a usable `board` is dropped with `route.invalid-bound-to`.",
+      "properties": {
+        "board": {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$",
+          "description": "The board, a quoted `\"[[Board]]\"`. Any non-blank string is kept; whether it names a board is checked against the organization."
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pinEntry"
+          },
+          "description": "Stages pinned to positions on this board. A non-list is ignored silently."
+        }
+      },
+      "required": [
+        "board"
+      ],
+      "additionalProperties": true
+    },
+    "boardEntry": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$"
+        },
+        {
+          "$ref": "#/$defs/board"
+        }
+      ],
+      "$comment": "A boards entry: a quoted \"[[Board]]\" (a coarse binding) or a mapping with `board` and the stages pinned on it (a fine binding)."
+    },
+    "pin": {
+      "type": "object",
+      "description": "A single-key mapping whose key is an item type of the band (its name as a locator writes it) and whose value is a position locator on the board. An entry that is not a single-key mapping, or whose locator is not a non-blank string, is dropped with `route.invalid-bound-to`. The item type must live in the band per `path` (Flow ⊆ Path, the validator).",
+      "properties": {},
+      "additionalProperties": true
+    },
+    "pinEntry": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "propertyNames": {
+        "pattern": "^[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "$comment": "A single-key mapping `{ <item type>: <locator> }`: the stage's item type as a locator names it (the token, or a linked stage's target) pinned to a board position (`lane:Name/col:Name`, or a full `[[Board]]#…` locator)."
+    },
+    "at-stage": {
+      "type": "object",
+      "description": "What the route itself places at one of its stages; it applies to the stage itself (the `::in` slot). An entry that is not a mapping, or has no usable `stage`, is skipped with `route.invalid-at-stages` (a `null` entry silently); an unknown key is reported and ignored.",
+      "properties": {
+        "stage": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A stage a path line or a trigger produces, named as in a locator. A leading `stage:` and a `[[link]]` item type are forgiven. A stage no path line or trigger produces is a warning and stays (drawn nowhere)."
+        },
+        "agreements": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          ],
+          "description": "As on a board node: a `\"[[Agreement]]\"` or an inline rule as text, one or a list. An item that is not a string is reported and skipped (an unquoted `[[Name]]` names the quoting fix); blanks and `null` items are skipped silently."
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
+          "description": "As on a board node: `\"[[Interaction]]\"` links or inline text. A single string is read as a one-item list. An item that is not a string is reported and skipped; blanks and `null` items are skipped silently."
+        }
+      },
+      "required": [
+        "stage"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "description": "`stage` is a stage name `itemType @ Band` as a locator writes it: without brackets and without `stage:`.",
+          "properties": {
+            "stage": {
+              "type": "string",
+              "pattern": "^[^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])? @ [^\\s@\\[\\]](?:[^@\\[\\]]*[^\\s@\\[\\]])?$",
+              "not": {
+                "pattern": "(?:->|\\.\\.>)|^[Ss][Tt][Aa][Gg][Ee]:"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "note": {
+      "type": "object",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "properties": {
+        "on": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "A stage locator `stage:<itemType> @ <Band>` with an optional `::before` / `::in` / `::after`, or `.` for the whole route. One that resolves to no stage is the validator's warning."
+        },
+        "text": {
+          "type": "string",
+          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "default": ""
+        },
+        "resolved": {
+          "type": "boolean",
+          "description": "Only the literal `true` counts.",
+          "default": false
+        },
+        "author": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Non-blank after trim; otherwise ignored."
+        }
+      },
+      "required": [
+        "on"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

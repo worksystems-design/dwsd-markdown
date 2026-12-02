@@ -1,0 +1,635 @@
+{
+  "kind": "topology",
+  "generatedFrom": "the reference parser",
+  "fence": {
+    "tag": "dwsd.topology",
+    "aliases": [
+      "dwsd-topology",
+      "wsd.topology",
+      "wsd-topology"
+    ],
+    "tagMatch": "case-insensitive",
+    "fileExtension": ".dwsd-topology"
+  },
+  "unknownKeys": "ignored",
+  "emptyDocument": "valid",
+  "scopes": {
+    "root": {
+      "path": "topology",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "`around` and its retired spelling `focus` are not both set.",
+          "codes": [
+            "topology.around-and-focus"
+          ]
+        },
+        {
+          "description": "The retired `focus`, where it is still read, takes the values of `around`: a quoted `\"[[wikilink]]\"` or `self`.",
+          "codes": [
+            "topology.invalid-focus"
+          ]
+        }
+      ],
+      "note": "The fence body (or the standalone file) is one YAML mapping, with no wrapper key. An empty body (or comments only) is `mode: infer` around the containing file, or the whole organization; a scalar or list root reads the same way and gives no diagnostic."
+    },
+    "radius": {
+      "path": "topology › radius",
+      "entry": "mapping",
+      "note": "The mapping form of `radius`: one value per axis. A missing axis is 1."
+    },
+    "note": {
+      "path": "topology › notes[]",
+      "entry": "mapping",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+    },
+    "workSystem": {
+      "path": "topology › work-systems[]",
+      "entry": "mapping",
+      "entryCode": "topology.invalid-work-system",
+      "note": "A work system the fence lists. An entry that is not a mapping, or has no non-blank string `name`, is dropped with `topology.invalid-work-system`."
+    },
+    "anchors": {
+      "path": "topology › work-systems[] › anchors",
+      "entry": "mapping",
+      "rules": [
+        {
+          "description": "Every value is a list of non-blank names (plain text or a `[[wikilink]]`).",
+          "codes": []
+        }
+      ],
+      "note": "Each key is an entity type as the drawer groups it (`agreement`, `interaction`, `meeting`, `ai-agent`, `role`, `individual`, `unit`, `mandate`, …); its value a list of entity names, each plain text or a `[[wikilink]]` to the file. A value that is not a list is skipped silently, a non-string or blank name dropped; a type with no names left is dropped."
+    },
+    "edge": {
+      "path": "topology › contributes-to[]",
+      "entry": "mapping",
+      "entryCode": "topology.invalid-edge",
+      "note": "One line from a contributor to the work system it feeds; the value chain flows upward, so a line should end on the same or a higher flight level. An entry that is not a mapping, or whose `from` or `to` is not a string, is dropped with `topology.invalid-edge`."
+    }
+  },
+  "keys": [
+    {
+      "path": "topology › around",
+      "scope": "root",
+      "key": "around",
+      "type": "center",
+      "intended": "a quoted \"[[wikilink]]\", or self",
+      "constraint": "The center: a quoted `\"[[Work System]]\"` (the alias form `[[Name|Text]]` too), or `self` (the work system whose file holds the fence). Surrounding whitespace is forgiven. `null` counts as absent; any other value (a bare name, a number, YAML's nested-array reading of an unquoted `[[Name]]`) gives no center. Without a center an embedded fence centers on its containing work system, and `mode: infer` otherwise draws the whole organization.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-focus",
+        "topology.unresolved-focus"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "around"
+    },
+    {
+      "path": "topology › contributes-to[]",
+      "scope": "root",
+      "key": "contributes-to",
+      "type": "list",
+      "of": "edge",
+      "intended": "a list of edge entries",
+      "constraint": "The fence's own lines between work systems, from a contributor to the work system it feeds. A non-list is ignored silently.",
+      "aliases": [
+        "contributes_to"
+      ],
+      "retired": null,
+      "codes": [
+        "topology.invalid-edge",
+        "topology.duplicate-edge",
+        "topology.downward-contribution"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "contributesTo"
+    },
+    {
+      "path": "topology › focus",
+      "scope": "root",
+      "key": "focus",
+      "type": "any",
+      "constraint": "Still read as `around` (same values) when `around` is absent.",
+      "aliases": [],
+      "retired": {
+        "since": "2026-10-20",
+        "sinceFormat": null,
+        "replacedBy": "around",
+        "effect": "read"
+      },
+      "codes": [
+        "topology.retired-focus"
+      ],
+      "required": false
+    },
+    {
+      "path": "topology › mode",
+      "scope": "root",
+      "key": "mode",
+      "type": "enum",
+      "values": [
+        "infer",
+        "declared",
+        "mixed"
+      ],
+      "intended": "one of infer, declared, mixed",
+      "normalize": "none",
+      "constraint": "`infer` draws the organization's work systems from the workspace, `declared` only the fence's `work-systems` and `contributes-to`, `mixed` lays the fence's entries over the inferred topology as a diff. Exact spelling; a string outside the set is reported and read as `infer`; a non-string is read as `infer` silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unknown-mode"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "ignored",
+      "nullAbsent": true,
+      "default": "infer",
+      "astField": "mode"
+    },
+    {
+      "path": "topology › notes[]",
+      "scope": "root",
+      "key": "notes",
+      "type": "list",
+      "of": "note",
+      "intended": "a list of note entries",
+      "constraint": "A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "notes"
+    },
+    {
+      "path": "topology › radius",
+      "scope": "root",
+      "key": "radius",
+      "type": "radius",
+      "of": "radius",
+      "intended": "an integer >= 0, inf, or a mapping (radius)",
+      "constraint": "How many `contributes-to` steps the view reaches from the center: a number for every axis, `inf` (any case) for all of them, or a mapping per axis. `null` counts as absent. Absent, `mode: infer` reaches one step; a declared or mixed fence cuts nothing. A fraction is kept as it is; a negative number is clamped to 0 and an unreadable string read as 1, both reported; a list or boolean is read as 1 silently. A number above 1 also sets `lateral` above 1 (the validator info).",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "radius"
+    },
+    {
+      "path": "topology › tags",
+      "scope": "root",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Document-level chips, drawn in the header. Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "topology › title",
+      "scope": "root",
+      "key": "title",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Data only (export file names), not drawn. Non-blank after trim; otherwise ignored silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "title"
+    },
+    {
+      "path": "topology › work-systems[]",
+      "scope": "root",
+      "key": "work-systems",
+      "type": "list",
+      "of": "workSystem",
+      "intended": "a list of workSystem entries",
+      "constraint": "The fence's own work systems; read in every mode (the boxes of `declared`, the overlay of `mixed`). A non-list is ignored silently.",
+      "aliases": [
+        "work_systems"
+      ],
+      "retired": null,
+      "codes": [
+        "topology.invalid-work-system"
+      ],
+      "required": false,
+      "onOther": "ignored",
+      "default": [],
+      "astField": "workSystems"
+    },
+    {
+      "path": "topology › radius › down",
+      "scope": "radius",
+      "key": "down",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps toward its contributors. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "down"
+    },
+    {
+      "path": "topology › radius › lateral",
+      "scope": "radius",
+      "key": "lateral",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps sideways. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported. A value above 1 gives the validator info `topology.unsupported-radius`: there is no lateral step yet.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "lateral"
+    },
+    {
+      "path": "topology › radius › up",
+      "scope": "radius",
+      "key": "up",
+      "type": "radius",
+      "intended": "an integer >= 0, or inf",
+      "constraint": "Steps toward the work systems the center contributes to. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unsupported-radius"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "default": 1,
+      "astField": "up"
+    },
+    {
+      "path": "topology › notes[] › author",
+      "scope": "note",
+      "key": "author",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank after trim; otherwise ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "author"
+    },
+    {
+      "path": "topology › notes[] › on",
+      "scope": "note",
+      "key": "on",
+      "type": "locator",
+      "intended": "a non-blank position locator string",
+      "constraint": "A work system of this topology by name, case-insensitive: bare, as a `[[wikilink]]` or as `node:<name>`; `.` alone is the whole topology. A name that matches no drawn work system is reported.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.note-orphan"
+      ],
+      "required": true,
+      "missing": "silent",
+      "onOther": "ignored",
+      "astField": "locator"
+    },
+    {
+      "path": "topology › notes[] › resolved",
+      "scope": "note",
+      "key": "resolved",
+      "type": "boolean",
+      "intended": "true or false",
+      "constraint": "Only the literal `true` counts.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": false,
+      "astField": "resolved"
+    },
+    {
+      "path": "topology › notes[] › text",
+      "scope": "note",
+      "key": "text",
+      "type": "text",
+      "intended": "a string",
+      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "default": "",
+      "astField": "text"
+    },
+    {
+      "path": "topology › work-systems[] › anchors",
+      "scope": "workSystem",
+      "key": "anchors",
+      "type": "map",
+      "of": "anchors",
+      "intended": "a mapping (anchors)",
+      "constraint": "Entities shown on the box without a workspace: a mapping from an entity type to a list of names. `null` counts as absent; a list or scalar is reported and ignored.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-anchors"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "nullAbsent": true,
+      "astField": "anchors"
+    },
+    {
+      "path": "topology › work-systems[] › delta",
+      "scope": "workSystem",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "topology › work-systems[] › flightlevel",
+      "scope": "workSystem",
+      "key": "flightlevel",
+      "type": "enum",
+      "values": [
+        1,
+        2,
+        3
+      ],
+      "intended": "one of 1, 2, 3",
+      "normalize": "none",
+      "constraint": "The Flight Level band: 1 operational, 2 coordination, 3 strategy. A number, not `FL1` and not a string. `null` counts as absent; any other value is reported and omitted.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-flightlevel",
+        "topology.fl-mismatch",
+        "topology.downward-contribution"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "flightlevel"
+    },
+    {
+      "path": "topology › work-systems[] › name",
+      "scope": "workSystem",
+      "key": "name",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "Non-blank. A plain name is text; a quoted `\"[[Work System]]\"` (or `[[Target|Alias]]`) points the box at that file, and the box answers to the bare target and the alias alike. A non-string or blank value drops the entry.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-work-system"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "name"
+    },
+    {
+      "path": "topology › work-systems[] › tags",
+      "scope": "workSystem",
+      "key": "tags",
+      "type": "strings",
+      "form": "list",
+      "intended": "a list of non-blank strings",
+      "constraint": "Chips of this work system (one tags marker with the count on the box). Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "aliases": [],
+      "retired": null,
+      "codes": [],
+      "required": false,
+      "onOther": "ignored",
+      "astField": "tags"
+    },
+    {
+      "path": "topology › contributes-to[] › delta",
+      "scope": "edge",
+      "key": "delta",
+      "type": "enum",
+      "values": [
+        "add",
+        "change",
+        "remove"
+      ],
+      "intended": "one of add, change, remove",
+      "normalize": "none",
+      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.unknown-delta"
+      ],
+      "required": false,
+      "onOther": "diagnostic",
+      "onNonString": "diagnostic",
+      "nullAbsent": true,
+      "astField": "delta"
+    },
+    {
+      "path": "topology › contributes-to[] › from",
+      "scope": "edge",
+      "key": "from",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The work system the line starts at (the contributor): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-edge",
+        "topology.duplicate-edge",
+        "topology.downward-contribution"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "from"
+    },
+    {
+      "path": "topology › contributes-to[] › to",
+      "scope": "edge",
+      "key": "to",
+      "type": "string",
+      "intended": "a non-blank string",
+      "constraint": "The work system the line ends at (the work system it feeds): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently.",
+      "aliases": [],
+      "retired": null,
+      "codes": [
+        "topology.invalid-edge",
+        "topology.duplicate-edge",
+        "topology.downward-contribution"
+      ],
+      "required": true,
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
+      "astField": "to"
+    }
+  ],
+  "codes": [
+    {
+      "code": "parse.syntax-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the topology reads as empty.",
+      "reachable": "yes"
+    },
+    {
+      "code": "parse.internal-error",
+      "severity": "error",
+      "stage": "parse",
+      "trigger": "An unexpected failure inside the parser; the topology reads as empty.",
+      "reachable": "no"
+    },
+    {
+      "code": "topology.unknown-mode",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`mode` is a string outside infer, declared, mixed; read as infer.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.around-and-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "Both `around` and `focus` are set; `around` wins.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-focus",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`around` (or `focus`) is neither `self` nor a `\"[[wikilink]]\"`; the view has no written center.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.unsupported-radius",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "`radius` (or one of its axes) is negative (clamped to 0) or a string other than `inf` (read as 1). The validator gives the same code as an info for `lateral` above 1.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-work-system",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A `work-systems` entry is not a mapping or has no non-blank string `name`; it is skipped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-flightlevel",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A work system's `flightlevel` is not 1, 2 or 3; it is omitted.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.unknown-delta",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A work system's or a line's `delta` is not add, change or remove; it is omitted.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-anchors",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A work system's `anchors` is not a mapping; it is ignored.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-edge",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A `contributes-to` entry is not a mapping, or its `from` or `to` is not a string; it is skipped.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.retired-focus",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The fence has a top-level `focus` and no `around`.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.unresolved-focus",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "The written center (or, in `mode: infer`, the containing file) is neither a work system of the organization nor one the fence lists.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "topology.fl-mismatch",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "A listed work system's `flightlevel` differs from its file's; the fence wins.",
+      "reachable": "with-lookup"
+    },
+    {
+      "code": "topology.duplicate-edge",
+      "severity": "info",
+      "stage": "validate",
+      "trigger": "The same `from` → `to` line is listed twice; the second is not drawn.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.downward-contribution",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A line ends on a lower flight level than it starts (both levels known).",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.note-orphan",
+      "severity": "warning",
+      "stage": "validate",
+      "trigger": "A note's `on` names no work system that is drawn.",
+      "reachable": "yes"
+    }
+  ]
+}
