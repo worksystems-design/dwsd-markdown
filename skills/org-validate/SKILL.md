@@ -34,6 +34,9 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
      the org root) — a likely typo. Elsewhere it is a host file: treat it as a note and say
      nothing (`<spec-root>/conventions.md` › Host files). Under 1.0 and 1.1, warn wherever
      it stands.
+   - **Attachments:** files that are not `.md`, and an `attachments/` subfolder anywhere
+     (also inside a model folder), are never a finding. A relative link or image path in a
+     body that points to a missing file is a **note**.
    - **Field kinds:** from format 1.4.0 on, the contract
      (`<spec-root>/contracts/<major>.<minor>.json`) names each type's known keys under
      `fields`. **Warn** on a value outside a closed set of `values`, and on a link whose

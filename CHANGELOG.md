@@ -21,6 +21,10 @@ Format: 1.13.0
   incorrect. Thomas, 2026-12-02 ("Ja, macht.").
 - Wording brought in line: topology `mode` takes `declared` and `mixed`; org chart `radius`
   may name `lateral`; a flight-route band span has two or three distinct levels.
+- **Attachments** (images, PDFs) live in an `attachments/` subfolder next to the pages that
+  use them, also inside a model folder; names unique in the org; embedded as plain Markdown
+  images with a relative path. They are not entities. Agreed with the App (Thomas 03.12.:
+  photos stay plain files, as in Obsidian with a subfolder).
 - A board is any picture of flow (Kanban, Scrum, …), not only a Kanban board.
   Contract 1.13 (unchanged types; new `dsl` block naming each DSL's page, key list and
   schema), guide 1.13, plugin 0.30.0, portable skill with `dsl/`.

@@ -99,6 +99,14 @@ Anywhere else, such a file is a note: no warning, its links resolve, it is not i
 The `type:` field still decides — a `type: role` file outside `roles/` is a role. Since
 format 1.2.0; under 1.0 and 1.1 an unknown `type` is reported wherever it stands.
 
+**Attachments.** Images and other files that are not Markdown — a photo of a flipchart, a
+PDF — are not entities. Keep them in an `attachments/` subfolder next to the pages that use
+them (`sessions/attachments/`, `interactions/attachments/`), and give each a name unique
+in the organization (the page's name plus a suffix), so tools that find files by name
+still find the right one. Embed them as a plain Markdown image or link with a relative
+path: `![14:32](attachments/2026-12-16-module-3-14-32.jpg)`. An `attachments/` folder is
+allowed inside a model folder, and nothing in it is read as an entity.
+
 ## Format versions
 
 The format is a contract between an org folder and every tool that reads or writes it. It
