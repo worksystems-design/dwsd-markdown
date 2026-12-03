@@ -15,8 +15,8 @@ Markdown files.
 - **Work systems and meetings are not types of their own.** A work system is a `unit` with `unit-type` containing `work-system` (it then needs `flightlevel` 1, 2 or 3) and lives in `work-systems/`. A meeting is an `interaction` with `interaction-type: meeting`.
 - **Body:** write in the organization's language (read existing files first), as prose; roles, agreements, mandates and decision records use `##` sections. The README of an org carries `dwsd-format: "<version>"`.
 - **`same-as`** lists the same thing in other systems: `- system: <word>` (one object, one word) plus `id` (stable id) or `url` (browser address); optional `instance`, `label`, `part` (`/lane:X`, `#a-heading`). Not a relation. Identify by `system` + `id`. Write `same-as`, not `sources`.
-- **Live Link** (body): `[text](https://… 'system:key')` names an object in another system; the url is its identity. Not a relation.
-- **Embedded fences** are plain YAML: `dwsd.board` (visualization with `visualization-type: board`), `dwsd.flightroute`, `dwsd.units`, `dwsd.orgchart`. Read the type page before you write one.
+- **Live Link** (body): `[text](https://… 'system:key')` points to an object in another system; the url identifies it.
+- **Embedded fences** are plain YAML: `dwsd.board` `dwsd.flightroute`, `dwsd.topology`, `dwsd.orgchart`, `dwsd.units`, `dwsd.change-trail`; structure in `dsl/<kind>.md`.
 
 Any entity may also carry: `derived-from`, `tags`, `created_at`, `updated_at`, `created_by`, `same-as`.
 
@@ -25,15 +25,15 @@ Any entity may also carry: `derived-from`, `tags`, `created_at`, `updated_at`, `
 ### agreement — `agreements/`
 A working agreement, protocol or SLA. Parties and who is responsible for what are in the body.
 Required: `agreement-type`.
-Fields: `agreement-type` organizational|work; `for-domain` → work-system|role|unit; `agreement-of` locator → work-system|unit|individual; `derived-from` → organizational-decision-record|proposal; `version`; `decision_date` (date); `review_date` (date).
+Fields: `agreement-type` organizational|work; `for-domain` → work-system|role|unit; `agreement-of` locator, bare → work-system|unit|individual; `derived-from` → organizational-decision-record|proposal; `version`; `decision_date` (date); `review_date` (date).
 
 ### ai-agent — `ai-agents/`
 An AI agent present in the organization, described by where it surfaces (`bound-to`).
-Fields: `platform`; `description`; `status` active|deactivated (or other); `for-domain` → work-system|role|unit; `bound-to` locator → work-system|unit|individual.
+Fields: `platform`; `description`; `status` active|deactivated (or other); `for-domain` → work-system|role|unit; `bound-to` locator, bare → work-system|unit|individual.
 
 ### automation — `automations/`
 Acts in the workflow by fixed rules: a rule, a workflow, a whole system. Never a secret in the file.
-Fields: `platform`; `description`; `status` active|deactivated (or other); `for-domain` → work-system|role|unit; `bound-to` locator → work-system|unit|individual.
+Fields: `platform`; `description`; `status` active|deactivated (or other); `for-domain` → work-system|role|unit; `bound-to` locator, bare → work-system|unit|individual.
 
 ### driver — `drivers/`
 Why to act: a situation, its effect and the need that follows. Comes from insights.
@@ -52,16 +52,16 @@ Fields: `role` text or → role; `level`; `reports-to` → individual; `member-o
 
 ### insight — `insights/`
 Meaning drawn from signals. Ladder: signal, insight, driver, proposal, decision, agreement.
-Fields: `observes` locator → any; `title`; `status` new|acknowledged; `acknowledged_at` (datetime); `derived-from` → signal.
+Fields: `observes` locator, bare → any; `title`; `status` new|acknowledged; `acknowledged_at` (datetime); `derived-from` → signal.
 
 ### interaction — `interactions/`
 People acting together: conversation, bilateral, or meeting (scheduled, bundles interactions with outcomes).
 Required: `interaction-type`.
-Fields: `interaction-type` meeting|conversation|bilateral (or other); `interaction-of` locator → work-system|unit|individual|visualization; `for-domain` → work-system|role|unit; `start` (datetime); `end` (datetime); `rrule`; `trigger`; `version`.
+Fields: `interaction-type` meeting|conversation|bilateral (or other); `interaction-of` locator, bare → work-system|unit|individual|visualization; `for-domain` → work-system|role|unit; `start` (datetime); `end` (datetime); `rrule`; `trigger`; `version`.
 
 ### mandate — `mandates/`
 What a holder must or may do, pulled out into its own file. `for-domain` is the holder.
-Fields: `for-domain` → role|unit|work-system; `delegator` → role|unit|work-system|individual; `mandate-of` locator → any; `derived-from` → organizational-decision-record|proposal; `version`; `decision_date` (date); `review_date` (date).
+Fields: `for-domain` → role|unit|work-system; `delegator` → role|unit|work-system|individual; `mandate-of` locator, bare → any; `derived-from` → organizational-decision-record|proposal; `version`; `decision_date` (date); `review_date` (date).
 
 ### organizational-decision-record — `decision-records/`
 A recorded org design decision (like an ADR): Context, Decision, Consequences.
@@ -77,7 +77,7 @@ Fields: `role-keeper` → individual; `for-domain` → work-system|unit; `versio
 
 ### signal — `signals/`
 A selected observation before interpretation.
-Fields: `observes` locator → any.
+Fields: `observes` locator, bare → any.
 
 ### unit — `units/` / `work-systems/`
 Any named grouping (team, department, circle); nestable via `member-of`. With `unit-type` containing `work-system` it is a work system.

@@ -6,6 +6,18 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-04
+
+Format: 1.13.1
+
+- **A locator's `targets` apply to its bare form only.** `agreement-of`, `interaction-of`,
+  `mandate-of`, `observes` and `bound-to` list the entity types a bare `[[entity]]` may name;
+  a positioned locator (`[[Board]]#…/col:X::in`, `[[Route]]/stage:…`) points into a board
+  or route file and is not checked against that list. The guide wrote `locator →` and read
+  as if every locator had to hit those types. Patch: what tools already do, said once.
+  Found by the Lib's write check. Guide 1.13 regenerated (`locator, bare →`), plugin 0.30.1.
+  Host impact: `conventions.md` › Format versions (contract fields), `contracts/1.13.guide.md`.
+
 ## 2026-12-02
 
 Format: 1.13.0

@@ -36,7 +36,7 @@ def field(name, spec):
     kind = spec["kind"]
     if kind in RELATION:
         t = "|".join(spec.get("targets", ["any"]))
-        head = {"wikilink": "→", "locator": "locator →", "text-or-wikilink": "text or →"}[kind]
+        head = {"wikilink": "→", "locator": "locator, bare →", "text-or-wikilink": "text or →"}[kind]
         return f"`{name}` {head} {t}"
     if kind in ("enum", "token-or-list") and spec.get("values"):
         vals = "|".join(spec["values"])

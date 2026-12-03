@@ -174,7 +174,8 @@ Since 1.4.0 the contract also names each type's **frontmatter fields** (`fields`
 `targets` a link may point at. A target is a type name, `work-system` (a unit whose
 `unit-type` includes `work-system`), or `any`; without `targets` a link may point at any
 entity. A `wikilink` or `locator` field may always hold a list (see the relationship rules);
-a `locator` may also be a bare `[[entity]]`. The fields are the **known keys**, not a
+a `locator` may also be a bare `[[entity]]`, and its `targets` apply to that bare form only
+(a positioned locator points into a board or route file). The fields are the **known keys**, not a
 closed list: a key of the author's own stays allowed. The type pages and the contract say the
 same thing; `python contracts/check-fields.py` reports any key that is on one but not the
 other.
