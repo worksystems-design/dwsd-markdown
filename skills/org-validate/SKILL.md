@@ -40,8 +40,11 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
    - **Field kinds:** from format 1.4.0 on, the contract
      (`<spec-root>/contracts/<major>.<minor>.json`) names each type's known keys under
      `fields`. **Warn** on a value outside a closed set of `values`, and on a link whose
-     target is not one of its `targets`. A key the contract does not list is the author's
-     own — say nothing.
+     target is not one of its `targets`. `targets` apply to a bare `[[entity]]` only
+     (format 1.13.1): a positioned locator (`[[Board]]#…/col:X::in`,
+     `[[Route]]/stage:…`) points into a board or route file and is checked under
+     **Locator**, never against `targets`. A key the contract does not list is the
+     author's own — say nothing.
    - **Team integrity:** a unit whose `unit-type` includes `team` should have at least one
      individual with `member-of` naming it — **note** a team without members (its size
      would read as zero).
@@ -54,7 +57,17 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
    `NFC(lowercase(NFC(label)))` — no `ß`→`ss`, no transliteration, never by slug (see
    `conventions.md` › Filename = label = slug). A note (a file without `type:`) is a valid
    target. Report danglers. Flag two files in one org whose labels share a key.
-3. **DSL fence & locator integrity** — three checks:
+3. **DSL fence & locator integrity**:
+   - **Structure per DSL** (format 1.13.0) — `<spec-root>/dsl/<kind>.md` defines each of
+     the six fences (and its `.dwsd-<kind>` file): keys, forms, retired keys, diagnostic
+     codes. `dsl/<kind>/<kind>.schema.json` is a JSON Schema of a correct block, read as
+     YAML 1.2 core (`on:` is a string key, not a boolean). **Warn** on what breaks it,
+     with the page's code where it names one; a retired key is reported as the page's
+     *Retired keys* table says. An unknown key is ignored by design — never flag it unless
+     a check below closes the key set. The checks below add what a schema cannot see
+     (resolution, locators, cross-references); where they and `dsl/` differ, `dsl/` wins.
+     Since 1.13: topology `mode` takes `declared` and `mixed`; org chart `radius` may name
+     `lateral`; a route band span (`fl: [2, 3]`) has two or three distinct levels.
    - **Route fences** (` ```dwsd.flightroute `) — only the closed key set `title:` /
      `tags:` / `for:` / `for-domain:` / `bands:` / `triggers:` / `path:` / `bound-to:` /
      `notes:` / (from format 1.8.0) `at-stages:`. In `at-stages:`, **warn** on a `stage` that
