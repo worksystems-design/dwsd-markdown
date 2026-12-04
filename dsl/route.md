@@ -27,34 +27,34 @@ file. Where today's reference reader is more lenient than the schema without say
 
 | Path | Form | Required | Aliases | Codes |
 |---|---|---|---|---|
-| `route › at-stages[]` | a list of at-stage entries |  |  | `route.invalid-at-stages`, `route.unknown-stage`, `route.duplicate-stage`, `route.unresolved-at-stage-ref` |
-| `route › bands[]` | a list of band entries |  |  |  |
-| `route › bound-to[]` | a list of binding entries |  | `boundTo` | `route.flow-not-subset-path`, `route.stage-name-spelling`, `route.unresolved-board-ref` |
-| `route › for` | a non-blank string |  |  | `route.invalid-for`, `route.unresolved-item-type-ref`, `route.item-type-ref-kind` |
-| `route › for-domain` | a quoted "[[wikilink]]" or a list of them |  | `for_domain` | `route.invalid-for-domain`, `route.unresolved-domain-ref` |
-| `route › notes[]` | a list of note entries |  |  |  |
-| `route › path[]` | a list of edge entries |  |  | `route.invalid-edge`, `route.edge-band-constraint`, `route.ambiguous-stage-name` |
-| `route › tags` | a list of non-blank strings |  |  |  |
-| `route › title` | a non-blank string |  |  |  |
-| `route › triggers[]` | a list of trigger entries |  |  |  |
-| `route › bands[] › fl` | a flight level 1, 2 or 3, or a span of two or three of them, e.g. [2, 3] |  |  | `route.invalid-band`, `route.invalid-band-fl` |
+| `route › at-stages[]` | a list of at-stage entries |  |  | `route.invalid-at-stages`, `route.unknown-stage`, `route.duplicate-stage`, `route.unresolved-at-stage-ref`, `route.tolerated-value` |
+| `route › bands[]` | a list of band entries |  |  | `route.invalid-band`, `route.tolerated-value` |
+| `route › bound-to[]` | a list of binding entries |  | `boundTo` | `route.invalid-bound-to`, `route.flow-not-subset-path`, `route.stage-name-spelling`, `route.unresolved-board-ref`, `route.tolerated-value` |
+| `route › for` | a non-blank string |  |  | `route.invalid-for`, `route.unresolved-item-type-ref`, `route.item-type-ref-kind`, `route.tolerated-value` |
+| `route › for-domain` | a quoted "[[wikilink]]" or a list of them |  | `for_domain` | `route.invalid-for-domain`, `route.unresolved-domain-ref`, `route.tolerated-value` |
+| `route › notes[]` | a list of note entries |  |  | `route.invalid-value`, `route.tolerated-value` |
+| `route › path[]` | a list of edge entries |  |  | `route.invalid-edge`, `route.edge-band-constraint`, `route.ambiguous-stage-name`, `route.tolerated-value` |
+| `route › tags` | a list of non-blank strings |  |  | `route.invalid-value`, `route.tolerated-value` |
+| `route › title` | a non-blank string |  |  | `route.invalid-value`, `route.tolerated-value` |
+| `route › triggers[]` | a list of trigger entries |  |  | `route.invalid-trigger`, `route.tolerated-value` |
+| `route › bands[] › fl` | a flight level 1, 2 or 3, or a span of two or three of them, e.g. [2, 3] |  |  | `route.invalid-band`, `route.invalid-band-fl`, `route.tolerated-value` |
 | `route › bands[] › name` | a non-blank string | yes |  | `route.invalid-band` |
-| `route › triggers[] › generates` | a non-blank string or a list of non-blank strings |  |  | `route.invalid-trigger` |
+| `route › triggers[] › generates` | a non-blank string or a list of non-blank strings |  |  | `route.invalid-trigger`, `route.tolerated-value` |
 | `route › triggers[] › name` | a non-blank string | yes |  | `route.invalid-trigger` |
-| `route › path[] › from` | a non-blank string | yes |  | `route.invalid-edge` |
+| `route › path[] › from` | a non-blank string | yes |  | `route.invalid-edge`, `route.tolerated-value` |
 | `route › path[] › kind` | one of generate, copy, feedback, delivery | yes |  | `route.invalid-edge` |
-| `route › path[] › to` | a non-blank string | yes |  | `route.invalid-edge` |
+| `route › path[] › to` | a non-blank string | yes |  | `route.invalid-edge`, `route.tolerated-value` |
 | `route › bound-to[] › band` | a non-blank string | yes |  | `route.invalid-bound-to`, `route.flow-not-subset-path` |
-| `route › bound-to[] › boards[]` | a list of board entries |  |  |  |
-| `route › bound-to[] › boards[] › board` | a quoted "[[wikilink]]" | yes |  | `route.invalid-bound-to`, `route.unresolved-board-ref` |
-| `route › bound-to[] › boards[] › stages[]` | a list of pin entries |  |  | `route.flow-not-subset-path`, `route.stage-name-spelling` |
-| `route › at-stages[] › agreements` | a non-blank string or a list of non-blank strings |  |  | `route.invalid-at-stages`, `route.unresolved-at-stage-ref` |
-| `route › at-stages[] › interactions` | a list of non-blank strings |  |  | `route.invalid-at-stages`, `route.unresolved-at-stage-ref` |
-| `route › at-stages[] › stage` | a non-blank string | yes |  | `route.invalid-at-stages`, `route.unknown-stage`, `route.duplicate-stage` |
-| `route › notes[] › author` | a non-blank string |  |  |  |
-| `route › notes[] › on` | a non-blank position locator string | yes |  | `route.note-orphan`, `route.stage-name-spelling` |
-| `route › notes[] › resolved` | true or false |  |  |  |
-| `route › notes[] › text` | a string |  |  |  |
+| `route › bound-to[] › boards[]` | a list of board entries |  |  | `route.invalid-bound-to`, `route.tolerated-value` |
+| `route › bound-to[] › boards[] › board` | a quoted "[[wikilink]]" | yes |  | `route.invalid-bound-to`, `route.unresolved-board-ref`, `route.tolerated-value` |
+| `route › bound-to[] › boards[] › stages[]` | a list of pin entries |  |  | `route.invalid-bound-to`, `route.flow-not-subset-path`, `route.stage-name-spelling`, `route.tolerated-value` |
+| `route › at-stages[] › agreements` | a non-blank string or a list of non-blank strings |  |  | `route.invalid-at-stages`, `route.unresolved-at-stage-ref`, `route.tolerated-value` |
+| `route › at-stages[] › interactions` | a list of non-blank strings |  |  | `route.invalid-at-stages`, `route.unresolved-at-stage-ref`, `route.tolerated-value` |
+| `route › at-stages[] › stage` | a non-blank string | yes |  | `route.invalid-at-stages`, `route.unknown-stage`, `route.duplicate-stage`, `route.tolerated-value` |
+| `route › notes[] › author` | a non-blank string |  |  | `route.invalid-value`, `route.tolerated-value` |
+| `route › notes[] › on` | a non-blank position locator string | yes |  | `route.note-orphan`, `route.stage-name-spelling`, `route.invalid-value` |
+| `route › notes[] › resolved` | true or false |  |  | `route.invalid-value`, `route.tolerated-value` |
+| `route › notes[] › text` | a string |  |  | `route.invalid-value`, `route.tolerated-value` |
 
 ### Retired keys
 
@@ -80,13 +80,16 @@ The codes are part of the format; their wording is not.
 | `preprocessor.unterminated-block-comment` | error | A `/'` block comment is not closed with `'/`; the route is empty. |
 | `route.legacy-syntax` | error | The old `route "Name"` header, or a root with a retired key `fl-triggers`, `fl-path`, `fl-bands` or `flow`; the route is empty. |
 | `route.retired-key` | error | The root has the retired key `route` (the title is `title`). |
-| `route.invalid-for` | warning | `for` is an unquoted `[[wikilink]]` (a nested YAML list). |
-| `route.invalid-for-domain` | warning | `for-domain` is neither a string nor a list, or a list item is not a string. |
-| `route.invalid-band` | warning | A band is not a mapping, has no usable `name`, or its `fl` is not a number or a list of numbers. |
-| `route.invalid-trigger` | warning | A trigger is not a mapping, has no usable `name`, or a `generates` target is not a stage. |
-| `route.invalid-edge` | warning | A path entry is not a usable hop (no glyph, a side that is not a stage, a missing or unknown `kind`, a sink without delivery); an error for `()` reached without `..>` and for a line with more than one hop. |
-| `route.invalid-bound-to` | warning | A binding is not a mapping or has no usable `band`, a board entry is blank or unusable, or a pinned stage is not a single-key mapping to a non-blank locator. |
-| `route.invalid-at-stages` | warning | `at-stages` is not a list, an entry is not a mapping, has an unknown key or no usable `stage`, or an item is not a string. |
+| `route.invalid-for` | warning | `for` is an unquoted `[[wikilink]]` (a nested YAML list), another non-string, or blank; it is not read. |
+| `route.invalid-for-domain` | warning | `for-domain` is neither a string nor a list, a list item is not a string, a value is blank (skipped), or a value is not a `[[wikilink]]` (kept). |
+| `route.invalid-band` | warning | `bands` is not a list, a band is not a mapping, has no usable `name`, or its `fl` is not a number or a list of numbers. |
+| `route.invalid-trigger` | warning | `triggers` is not a list, a trigger is not a mapping, has no usable `name`, or a `generates` target is not a stage. |
+| `route.invalid-edge` | warning | `path` is not a list, or a path entry is not a usable hop (no glyph, a side that is not a stage, a missing or unknown `kind`, a sink without delivery); an error for `()` reached without `..>` and for a line with more than one hop. |
+| `route.invalid-bound-to` | warning | `bound-to`, a binding's `boards` or a board's `stages` is not a list, a binding is not a mapping or has no usable `band`, a board entry is blank or unusable (skipped) or not a quoted `"[[Board]]"` (kept), or a pinned stage is not a single-key mapping to a non-blank locator. |
+| `route.invalid-at-stages` | warning | `at-stages` is not a list, an entry is not a mapping, has an unknown key or no usable `stage`, or an item is not a string or blank. |
+| `route.unknown-key` | warning | A top-level key outside the closed set (title, tags, for, for-domain, bands, triggers, path, bound-to, at-stages, notes); it is not read. |
+| `route.invalid-value` | warning | A value of the wrong type or shape is ignored or read as its default: `title` not a non-blank string, `tags` not a list of non-blank strings, `notes` not a list, a note entry not a mapping or without a non-blank `on` (dropped), a note's `text`, `resolved` or `author` of the wrong type. |
+| `route.tolerated-value` | info | A value is not the intended form but reads as meant: a key with no value (`null`), an empty list item, a single string for `tags` or `interactions`, a stage or edge line in another spacing (`a@B`, `→`), `stage:` or brackets in an `at-stages` stage, a one-level `fl` list, whitespace around a link. |
 | `route.unknown-stage` | warning | An `at-stages` entry names a stage no path line or trigger produces. |
 | `route.duplicate-stage` | info | Two `at-stages` entries name the same stage; they are merged in order. |
 | `route.empty-route` | info | The route has a title but no path and no triggers. |

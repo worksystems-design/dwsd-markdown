@@ -15,13 +15,13 @@
         "declared",
         "mixed"
       ],
-      "description": "`infer` draws every individual of the organization with its `reports-to`, `declared` only the fence's `individuals` and `reports-to`, `mixed` lays them over the inferred chart as a diff. Exact spelling: a string outside the set is reported and read as `infer`; a non-string (also `null`) is read as `infer` silently.",
+      "description": "`infer` draws every individual of the organization with its `reports-to`, `declared` only the fence's `individuals` and `reports-to`, `mixed` lays them over the inferred chart as a diff. Exact spelling: any other value is reported and read as `infer`; `null` is read as `infer` with an info.",
       "default": "infer"
     },
     "title": {
       "type": "string",
       "pattern": "\\S",
-      "description": "The document heading; also names the export file. Trimmed; a blank or non-string value is ignored silently."
+      "description": "The document heading; also names the export file. Trimmed; a blank or non-string value is ignored, reported (`null` with an info)."
     },
     "tags": {
       "type": "array",
@@ -30,7 +30,7 @@
         "pattern": "\\S"
       },
       "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
-      "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+      "description": "Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported."
     },
     "around": {
       "anyOf": [
@@ -42,7 +42,7 @@
           "const": "self"
         }
       ],
-      "description": "The person the chart is centered on: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the person whose file holds the fence; elsewhere the whole organization). Surrounding whitespace is forgiven. `null` counts as absent; another value (a bare name, a number, a list) gives no center and a warning."
+      "description": "The person the chart is centered on: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the person whose file holds the fence; elsewhere the whole organization). Surrounding whitespace is forgiven (an info). `null` counts as absent (an info); another value (a bare name, a number, a list) gives no center and a warning."
     },
     "radius": {
       "anyOf": [
@@ -57,7 +57,7 @@
           "$ref": "#/$defs/radius"
         }
       ],
-      "description": "How many reporting steps are drawn from the center: a number or `inf` for both directions, or `{ up, down }`. `null` counts as absent. A fraction is kept, a negative number is clamped to 0 with a warning, another string is reported and read as 1; a list or a boolean is read as 1 silently. Without a center it prunes nothing.",
+      "description": "How many reporting steps are drawn from the center: a whole number or `inf` for both directions, or `{ up, down }`. `null` counts as absent (an info); `inf` is also read in any case and with surrounding whitespace (an info). A fraction is floored, a negative number clamped to 0, and another string, a list or a boolean read as 1, all reported. Without a center it prunes nothing.",
       "default": 1
     },
     "individuals": {
@@ -65,7 +65,7 @@
       "items": {
         "$ref": "#/$defs/individual"
       },
-      "description": "The people the fence lists (`mode: declared` and `mixed`). A non-list is ignored silently.",
+      "description": "The people the fence lists (`mode: declared` and `mixed`). A non-list is ignored, reported (`null` with an info).",
       "default": []
     },
     "reports-to": {
@@ -73,7 +73,7 @@
       "items": {
         "$ref": "#/$defs/edge"
       },
-      "description": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored silently.",
+      "description": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored, reported (`null` with an info).",
       "default": []
     },
     "reports_to": {
@@ -81,7 +81,7 @@
       "items": {
         "$ref": "#/$defs/edge"
       },
-      "description": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored silently.",
+      "description": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored, reported (`null` with an info).",
       "default": [],
       "$comment": "Alias of `reports-to`; `reports-to` wins when both are present."
     },
@@ -90,7 +90,7 @@
       "items": {
         "$ref": "#/$defs/note"
       },
-      "description": "Notes pinned to a person box. A non-list is ignored; an entry that is not a mapping is dropped silently."
+      "description": "Notes pinned to a person box. A non-list is ignored, an entry that is not a mapping dropped, both reported (`null` and an empty entry with an info)."
     },
     "focus": {
       "type": "string",
@@ -126,7 +126,7 @@
               "const": "inf"
             }
           ],
-          "description": "Steps up the reporting line (managers). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+          "description": "Steps up the reporting line (managers). A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
           "default": 1
         },
         "down": {
@@ -139,7 +139,7 @@
               "const": "inf"
             }
           ],
-          "description": "Steps down (reports). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+          "description": "Steps down (reports). A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
           "default": 1
         },
         "lateral": {
@@ -152,7 +152,7 @@
               "const": "inf"
             }
           ],
-          "description": "Read for symmetry with the topology; a reporting tree has no lateral relation, so it has no effect. A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+          "description": "Read for symmetry with the topology; a reporting tree has no lateral relation, so it has no effect. A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
           "default": 1
         }
       },
@@ -168,12 +168,12 @@
           "not": {
             "pattern": "^\\s*\\[\\["
           },
-          "description": "The individual's name, the basename of its file, as written (not trimmed); not a `[[wikilink]]`, which is kept with its brackets."
+          "description": "The individual's name, the basename of its file, as written (not trimmed); not a `[[wikilink]]`, which is kept with its brackets and reported."
         },
         "role": {
           "type": "string",
           "pattern": "\\S",
-          "description": "The primary role: free text, or a quoted `\"[[Role]]\"` link to a role entity (shown by its name). Trimmed; a blank or non-string value is ignored silently."
+          "description": "The primary role: free text, or a quoted `\"[[Role]]\"` link to a role entity (shown by its name). Trimmed; a blank or non-string value is ignored, reported (`null` with an info)."
         },
         "delta": {
           "type": "string",
@@ -182,7 +182,7 @@
             "change",
             "remove"
           ],
-          "description": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta."
+          "description": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent (an info); any other value is reported and the entry is kept without a delta."
         },
         "tags": {
           "type": "array",
@@ -191,11 +191,11 @@
             "pattern": "\\S"
           },
           "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
-          "description": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped."
+          "description": "Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported."
         },
         "anchors": {
           "$ref": "#/$defs/anchors",
-          "description": "The entities anchored on the person when no organization is at hand. `null` counts as absent; a value that is not a mapping is reported and ignored, except `0`, `false` and an empty string, which are ignored silently."
+          "description": "The entities anchored on the person when no organization is at hand. `null` counts as absent (an info); any value that is not a mapping is reported and ignored."
         }
       },
       "required": [
@@ -205,7 +205,7 @@
     },
     "anchors": {
       "type": "object",
-      "description": "A mapping from an entity type key (`agreement`, `interaction`, `ai-agent`, `mandate`, `role` …) to the names of the entities of that type, each a name or a quoted `\"[[Name]]\"`. A value that is not a list is skipped silently, as is an item that is not a non-blank string.",
+      "description": "A mapping from an entity type key (`agreement`, `interaction`, `ai-agent`, `mandate`, `role` …) to the names of the entities of that type, each a name or a quoted `\"[[Name]]\"`. A value that is not a list is skipped, an item that is not a non-blank string dropped, both with `orgchart.invalid-anchors` (`null` with an info).",
       "properties": {},
       "additionalProperties": true,
       "allOf": [
@@ -223,7 +223,7 @@
     },
     "edge": {
       "type": "object",
-      "description": "A reporting line, from the report up to the manager (the direction of the `reports-to:` frontmatter key). An entry that is not a mapping, or lacks a string `from` or `to`, is dropped with `orgchart.invalid-edge`.",
+      "description": "A reporting line, from the report up to the manager (the direction of the `reports-to:` frontmatter key). An entry that is not a mapping, or lacks a non-blank string `from` or `to`, is dropped with `orgchart.invalid-edge`.",
       "properties": {
         "from": {
           "type": "string",
@@ -231,7 +231,7 @@
           "not": {
             "pattern": "^\\s*\\[\\["
           },
-          "description": "The report, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept."
+          "description": "The report, by the individual's name (the file's basename) as written; not a `[[wikilink]]` (kept with its brackets, reported). A missing, non-string or blank value drops the entry with a warning."
         },
         "to": {
           "type": "string",
@@ -239,7 +239,7 @@
           "not": {
             "pattern": "^\\s*\\[\\["
           },
-          "description": "The manager, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept."
+          "description": "The manager, by the individual's name (the file's basename) as written; not a `[[wikilink]]` (kept with its brackets, reported). A missing, non-string or blank value drops the entry with a warning."
         },
         "delta": {
           "type": "string",
@@ -248,7 +248,7 @@
             "change",
             "remove"
           ],
-          "description": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta."
+          "description": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent (an info); any other value is reported and the entry is kept without a delta."
         }
       },
       "required": [
@@ -259,7 +259,7 @@
     },
     "note": {
       "type": "object",
-      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped with `orgchart.invalid-value`.",
       "properties": {
         "on": {
           "type": "string",
@@ -268,18 +268,18 @@
         },
         "text": {
           "type": "string",
-          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "description": "Kept verbatim; a missing value is empty, a non-string value too, reported.",
           "default": ""
         },
         "resolved": {
           "type": "boolean",
-          "description": "Only the literal `true` counts.",
+          "description": "Only the literal `true` counts; a value that is not a boolean is read as `false`, reported.",
           "default": false
         },
         "author": {
           "type": "string",
           "pattern": "\\S",
-          "description": "Non-blank after trim; otherwise ignored."
+          "description": "Non-blank after trim; another value is ignored, reported."
         }
       },
       "required": [

@@ -191,7 +191,7 @@
     {
       "path": "change-trail › radius",
       "part": "value",
-      "example": 2.5,
+      "example": " INF ",
       "behavior": "coerced",
       "recommendation": "warn"
     },

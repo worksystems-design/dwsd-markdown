@@ -44,10 +44,12 @@
       "rules": [
         {
           "description": "Every value is a list of non-blank strings.",
-          "codes": []
+          "codes": [
+            "orgchart.invalid-anchors"
+          ]
         }
       ],
-      "note": "A mapping from an entity type key (`agreement`, `interaction`, `ai-agent`, `mandate`, `role` …) to the names of the entities of that type, each a name or a quoted `\"[[Name]]\"`. A value that is not a list is skipped silently, as is an item that is not a non-blank string."
+      "note": "A mapping from an entity type key (`agreement`, `interaction`, `ai-agent`, `mandate`, `role` …) to the names of the entities of that type, each a name or a quoted `\"[[Name]]\"`. A value that is not a list is skipped, an item that is not a non-blank string dropped, both with `orgchart.invalid-anchors` (`null` with an info)."
     },
     "edge": {
       "path": "orgchart › reports-to[]",
@@ -56,12 +58,13 @@
         "orgchart › reports_to[]"
       ],
       "entryCode": "orgchart.invalid-edge",
-      "note": "A reporting line, from the report up to the manager (the direction of the `reports-to:` frontmatter key). An entry that is not a mapping, or lacks a string `from` or `to`, is dropped with `orgchart.invalid-edge`."
+      "note": "A reporting line, from the report up to the manager (the direction of the `reports-to:` frontmatter key). An entry that is not a mapping, or lacks a non-blank string `from` or `to`, is dropped with `orgchart.invalid-edge`."
     },
     "note": {
       "path": "orgchart › notes[]",
       "entry": "mapping",
-      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+      "entryCode": "orgchart.invalid-value",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped with `orgchart.invalid-value`."
     }
   },
   "keys": [
@@ -71,16 +74,16 @@
       "key": "around",
       "type": "center",
       "intended": "a quoted \"[[wikilink]]\", or self",
-      "constraint": "The person the chart is centered on: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the person whose file holds the fence; elsewhere the whole organization). Surrounding whitespace is forgiven. `null` counts as absent; another value (a bare name, a number, a list) gives no center and a warning.",
+      "constraint": "The person the chart is centered on: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the person whose file holds the fence; elsewhere the whole organization). Surrounding whitespace is forgiven (an info). `null` counts as absent (an info); another value (a bare name, a number, a list) gives no center and a warning.",
       "aliases": [],
       "retired": null,
       "codes": [
         "orgchart.invalid-focus",
-        "orgchart.unresolved-focus"
+        "orgchart.unresolved-focus",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "astField": "around"
     },
     {
@@ -108,14 +111,15 @@
       "type": "list",
       "of": "individual",
       "intended": "a list of individual entries",
-      "constraint": "The people the fence lists (`mode: declared` and `mixed`). A non-list is ignored silently.",
+      "constraint": "The people the fence lists (`mode: declared` and `mixed`). A non-list is ignored, reported (`null` with an info).",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.invalid-individual"
+        "orgchart.invalid-individual",
+        "orgchart.tolerated-value"
       ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": [],
       "astField": "individuals"
     },
@@ -131,15 +135,16 @@
       ],
       "intended": "one of infer, declared, mixed",
       "normalize": "none",
-      "constraint": "`infer` draws every individual of the organization with its `reports-to`, `declared` only the fence's `individuals` and `reports-to`, `mixed` lays them over the inferred chart as a diff. Exact spelling: a string outside the set is reported and read as `infer`; a non-string (also `null`) is read as `infer` silently.",
+      "constraint": "`infer` draws every individual of the organization with its `reports-to`, `declared` only the fence's `individuals` and `reports-to`, `mixed` lays them over the inferred chart as a diff. Exact spelling: any other value is reported and read as `infer`; `null` is read as `infer` with an info.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unknown-mode"
+        "orgchart.unknown-mode",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "onNonString": "ignored",
+      "onNonString": "diagnostic",
       "default": "infer",
       "astField": "mode"
     },
@@ -150,12 +155,15 @@
       "type": "list",
       "of": "note",
       "intended": "a list of note entries",
-      "constraint": "Notes pinned to a person box. A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "constraint": "Notes pinned to a person box. A non-list is ignored, an entry that is not a mapping dropped, both reported (`null` and an empty entry with an info).",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "notes"
     },
     {
@@ -165,15 +173,15 @@
       "type": "radius",
       "of": "radius",
       "intended": "an integer >= 0, inf, or a mapping (radius)",
-      "constraint": "How many reporting steps are drawn from the center: a number or `inf` for both directions, or `{ up, down }`. `null` counts as absent. A fraction is kept, a negative number is clamped to 0 with a warning, another string is reported and read as 1; a list or a boolean is read as 1 silently. Without a center it prunes nothing.",
+      "constraint": "How many reporting steps are drawn from the center: a whole number or `inf` for both directions, or `{ up, down }`. `null` counts as absent (an info); `inf` is also read in any case and with surrounding whitespace (an info). A fraction is floored, a negative number clamped to 0, and another string, a list or a boolean read as 1, all reported. Without a center it prunes nothing.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unsupported-radius"
+        "orgchart.unsupported-radius",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "radius"
     },
@@ -184,7 +192,7 @@
       "type": "list",
       "of": "edge",
       "intended": "a list of edge entries",
-      "constraint": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored silently.",
+      "constraint": "The reporting lines the fence lists, each from the report up to the manager. A non-list is ignored, reported (`null` with an info).",
       "aliases": [
         "reports_to"
       ],
@@ -193,10 +201,11 @@
         "orgchart.invalid-edge",
         "orgchart.duplicate-edge",
         "orgchart.cycle",
-        "orgchart.multiple-managers"
+        "orgchart.multiple-managers",
+        "orgchart.tolerated-value"
       ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": [],
       "astField": "reportsTo"
     },
@@ -207,12 +216,15 @@
       "type": "strings",
       "form": "list",
       "intended": "a list of non-blank strings",
-      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "constraint": "Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "tags"
     },
     {
@@ -221,12 +233,15 @@
       "key": "title",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "The document heading; also names the export file. Trimmed; a blank or non-string value is ignored silently.",
+      "constraint": "The document heading; also names the export file. Trimmed; a blank or non-string value is ignored, reported (`null` with an info).",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "title"
     },
     {
@@ -235,15 +250,15 @@
       "key": "down",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Steps down (reports). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "constraint": "Steps down (reports). A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unsupported-radius"
+        "orgchart.unsupported-radius",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "down"
     },
@@ -253,15 +268,15 @@
       "key": "lateral",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Read for symmetry with the topology; a reporting tree has no lateral relation, so it has no effect. A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "constraint": "Read for symmetry with the topology; a reporting tree has no lateral relation, so it has no effect. A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unsupported-radius"
+        "orgchart.unsupported-radius",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "lateral"
     },
@@ -271,15 +286,15 @@
       "key": "up",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Steps up the reporting line (managers). A missing direction is 1, `null` counts as absent, `inf` is read in any case, a fraction is kept, a negative number is clamped to 0 with a warning; any other value is reported and read as 1.",
+      "constraint": "Steps up the reporting line (managers). A missing direction is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored and a negative number clamped to 0, both reported; any other value is reported and read as 1.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unsupported-radius"
+        "orgchart.unsupported-radius",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "up"
     },
@@ -290,15 +305,15 @@
       "type": "map",
       "of": "anchors",
       "intended": "a mapping (anchors)",
-      "constraint": "The entities anchored on the person when no organization is at hand. `null` counts as absent; a value that is not a mapping is reported and ignored, except `0`, `false` and an empty string, which are ignored silently.",
+      "constraint": "The entities anchored on the person when no organization is at hand. `null` counts as absent (an info); any value that is not a mapping is reported and ignored.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.invalid-anchors"
+        "orgchart.invalid-anchors",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "astField": "anchors"
     },
     {
@@ -313,16 +328,16 @@
       ],
       "intended": "one of add, change, remove",
       "normalize": "none",
-      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta.",
+      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent (an info); any other value is reported and the entry is kept without a delta.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unknown-delta"
+        "orgchart.unknown-delta",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
       "onNonString": "diagnostic",
-      "nullAbsent": true,
       "astField": "delta"
     },
     {
@@ -331,11 +346,12 @@
       "key": "name",
       "type": "plain-name",
       "intended": "a non-blank string, not written as a [[wikilink]]",
-      "constraint": "The individual's name, the basename of its file, as written (not trimmed); not a `[[wikilink]]`, which is kept with its brackets.",
+      "constraint": "The individual's name, the basename of its file, as written (not trimmed); not a `[[wikilink]]`, which is kept with its brackets and reported.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.invalid-individual"
+        "orgchart.invalid-individual",
+        "orgchart.invalid-value"
       ],
       "required": true,
       "missing": "diagnostic",
@@ -348,12 +364,15 @@
       "key": "role",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "The primary role: free text, or a quoted `\"[[Role]]\"` link to a role entity (shown by its name). Trimmed; a blank or non-string value is ignored silently.",
+      "constraint": "The primary role: free text, or a quoted `\"[[Role]]\"` link to a role entity (shown by its name). Trimmed; a blank or non-string value is ignored, reported (`null` with an info).",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "role"
     },
     {
@@ -363,12 +382,15 @@
       "type": "strings",
       "form": "list",
       "intended": "a list of non-blank strings",
-      "constraint": "Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "constraint": "Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "tags"
     },
     {
@@ -383,16 +405,16 @@
       ],
       "intended": "one of add, change, remove",
       "normalize": "none",
-      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent; any other value is reported and the entry is kept without a delta.",
+      "constraint": "Meant for `mode: mixed`, where the entry is laid over the organization as a diff; `mode: declared` draws it too. Exact spelling. `null` counts as absent (an info); any other value is reported and the entry is kept without a delta.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.unknown-delta"
+        "orgchart.unknown-delta",
+        "orgchart.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
       "onNonString": "diagnostic",
-      "nullAbsent": true,
       "astField": "delta"
     },
     {
@@ -401,11 +423,12 @@
       "key": "from",
       "type": "plain-name",
       "intended": "a non-blank string, not written as a [[wikilink]]",
-      "constraint": "The report, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept.",
+      "constraint": "The report, by the individual's name (the file's basename) as written; not a `[[wikilink]]` (kept with its brackets, reported). A missing, non-string or blank value drops the entry with a warning.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.invalid-edge"
+        "orgchart.invalid-edge",
+        "orgchart.invalid-value"
       ],
       "required": true,
       "missing": "diagnostic",
@@ -418,11 +441,12 @@
       "key": "to",
       "type": "plain-name",
       "intended": "a non-blank string, not written as a [[wikilink]]",
-      "constraint": "The manager, by the individual's name (the file's basename) as written; not a `[[wikilink]]`. A missing or non-string value drops the entry with a warning; a blank string is kept.",
+      "constraint": "The manager, by the individual's name (the file's basename) as written; not a `[[wikilink]]` (kept with its brackets, reported). A missing, non-string or blank value drops the entry with a warning.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.invalid-edge"
+        "orgchart.invalid-edge",
+        "orgchart.invalid-value"
       ],
       "required": true,
       "missing": "diagnostic",
@@ -435,12 +459,15 @@
       "key": "author",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "Non-blank after trim; otherwise ignored.",
+      "constraint": "Non-blank after trim; another value is ignored, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "author"
     },
     {
@@ -453,11 +480,12 @@
       "aliases": [],
       "retired": null,
       "codes": [
-        "orgchart.note-orphan"
+        "orgchart.note-orphan",
+        "orgchart.invalid-value"
       ],
       "required": true,
-      "missing": "silent",
-      "onOther": "ignored",
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
       "astField": "locator"
     },
     {
@@ -466,12 +494,15 @@
       "key": "resolved",
       "type": "boolean",
       "intended": "true or false",
-      "constraint": "Only the literal `true` counts.",
+      "constraint": "Only the literal `true` counts; a value that is not a boolean is read as `false`, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": false,
       "astField": "resolved"
     },
@@ -481,12 +512,15 @@
       "key": "text",
       "type": "text",
       "intended": "a string",
-      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "constraint": "Kept verbatim; a missing value is empty, a non-string value too, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "orgchart.invalid-value",
+        "orgchart.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": "",
       "astField": "text"
     }
@@ -510,7 +544,7 @@
       "code": "orgchart.unknown-mode",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "`mode` is a string outside infer, declared, mixed; read as infer.",
+      "trigger": "`mode` is not one of infer, declared, mixed (a string outside the set, a number, a list); read as infer.",
       "reachable": "yes"
     },
     {
@@ -531,14 +565,14 @@
       "code": "orgchart.unsupported-radius",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "`radius` or one of its directions is a string other than `inf` (read as 1), or a negative number (clamped to 0).",
+      "trigger": "`radius` or one of its directions is a string other than `inf`, a boolean or a list (read as 1), a negative number (clamped to 0) or a fraction (floored).",
       "reachable": "yes"
     },
     {
       "code": "orgchart.invalid-individual",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "An `individuals` entry is not a mapping or has no non-blank string `name`; it is skipped.",
+      "trigger": "`individuals` is not a list (ignored), or an entry is not a mapping or has no non-blank string `name` (skipped).",
       "reachable": "yes"
     },
     {
@@ -552,14 +586,28 @@
       "code": "orgchart.invalid-anchors",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "A person's `anchors` is not a mapping; it is ignored.",
+      "trigger": "A person's `anchors` is not a mapping (ignored), a value in it is not a list (skipped), or a name is not a non-blank string (dropped).",
       "reachable": "yes"
     },
     {
       "code": "orgchart.invalid-edge",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "A `reports-to` entry is not a mapping or lacks a string `from` or `to`; it is skipped.",
+      "trigger": "`reports-to` is not a list (ignored), or an entry is not a mapping or lacks a non-blank string `from` or `to` (skipped).",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.invalid-value",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A value of the wrong type or shape is ignored or read as its default: `title` or a `role` not a non-blank string, `tags` not a list of non-blank strings, `notes` not a list, a note entry not a mapping or without a non-blank `on` (dropped), a note's `text`, `resolved` or `author` of the wrong type; or a person's `name` or a line's `from` / `to` written as a `[[wikilink]]` (kept as written).",
+      "reachable": "yes"
+    },
+    {
+      "code": "orgchart.tolerated-value",
+      "severity": "info",
+      "stage": "parse",
+      "trigger": "A value is not the intended form but reads as meant: a key with no value (`null`, read as absent or its default), an empty list item, a single string for `tags`, whitespace around `self`, `inf` with whitespace or capitals.",
       "reachable": "yes"
     },
     {

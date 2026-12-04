@@ -27,29 +27,29 @@ file. Where today's reference reader is more lenient than the schema without say
 
 | Path | Form | Required | Aliases | Codes |
 |---|---|---|---|---|
-| `units › around` | a quoted "[[wikilink]]", or self |  |  | `units.invalid-focus`, `units.unresolved-focus` |
-| `units › layout` | one of tree, nested |  |  | `units.unknown-layout` |
-| `units › member-of[]` | a list of edge entries |  | `member_of` | `units.invalid-edge`, `units.duplicate-edge`, `units.cycle`, `units.multiple-parents` |
-| `units › mode` | one of infer, declared, mixed |  |  | `units.unknown-mode` |
-| `units › notes[]` | a list of note entries |  |  |  |
-| `units › radius` | an integer >= 0, inf, or a mapping (radius) |  |  | `units.unsupported-radius` |
-| `units › shape` | one of box, circle |  |  | `units.unknown-shape` |
-| `units › tags` | a list of non-blank strings |  |  |  |
-| `units › title` | a non-blank string |  |  |  |
-| `units › units[]` | a list of unit entries |  |  | `units.invalid-unit` |
-| `units › radius › down` | an integer >= 0, or inf |  |  | `units.unsupported-radius` |
-| `units › radius › lateral` | an integer >= 0, or inf |  |  | `units.unsupported-radius` |
-| `units › radius › up` | an integer >= 0, or inf |  |  | `units.unsupported-radius` |
-| `units › notes[] › author` | a non-blank string |  |  |  |
-| `units › notes[] › on` | a non-blank position locator string | yes |  | `units.note-orphan` |
-| `units › notes[] › resolved` | true or false |  |  |  |
-| `units › notes[] › text` | a string |  |  |  |
-| `units › units[] › anchors` | a mapping (anchors) |  |  | `units.invalid-anchors` |
-| `units › units[] › delta` | one of add, change, remove |  |  | `units.unknown-delta` |
+| `units › around` | a quoted "[[wikilink]]", or self |  |  | `units.invalid-focus`, `units.unresolved-focus`, `units.tolerated-value` |
+| `units › layout` | one of tree, nested |  |  | `units.unknown-layout`, `units.tolerated-value` |
+| `units › member-of[]` | a list of edge entries |  | `member_of` | `units.invalid-edge`, `units.duplicate-edge`, `units.cycle`, `units.multiple-parents`, `units.tolerated-value` |
+| `units › mode` | one of infer, declared, mixed |  |  | `units.unknown-mode`, `units.tolerated-value` |
+| `units › notes[]` | a list of note entries |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › radius` | an integer >= 0, inf, or a mapping (radius) |  |  | `units.unsupported-radius`, `units.tolerated-value` |
+| `units › shape` | one of box, circle |  |  | `units.unknown-shape`, `units.tolerated-value` |
+| `units › tags` | a list of non-blank strings |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › title` | a non-blank string |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › units[]` | a list of unit entries |  |  | `units.invalid-unit`, `units.tolerated-value` |
+| `units › radius › down` | an integer >= 0, or inf |  |  | `units.unsupported-radius`, `units.tolerated-value` |
+| `units › radius › lateral` | an integer >= 0, or inf |  |  | `units.unsupported-radius`, `units.tolerated-value` |
+| `units › radius › up` | an integer >= 0, or inf |  |  | `units.unsupported-radius`, `units.tolerated-value` |
+| `units › notes[] › author` | a non-blank string |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › notes[] › on` | a non-blank position locator string | yes |  | `units.note-orphan`, `units.invalid-value` |
+| `units › notes[] › resolved` | true or false |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › notes[] › text` | a string |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › units[] › anchors` | a mapping (anchors) |  |  | `units.invalid-anchors`, `units.tolerated-value` |
+| `units › units[] › delta` | one of add, change, remove |  |  | `units.unknown-delta`, `units.tolerated-value` |
 | `units › units[] › name` | a non-blank string | yes |  | `units.invalid-unit` |
-| `units › units[] › tags` | a list of non-blank strings |  |  |  |
-| `units › units[] › unit-type` | a non-blank string or a list of non-blank strings |  | `unit_type` |  |
-| `units › member-of[] › delta` | one of add, change, remove |  |  | `units.unknown-delta` |
+| `units › units[] › tags` | a list of non-blank strings |  |  | `units.invalid-value`, `units.tolerated-value` |
+| `units › units[] › unit-type` | a non-blank string or a list of non-blank strings |  | `unit_type` | `units.invalid-value`, `units.tolerated-value` |
+| `units › member-of[] › delta` | one of add, change, remove |  |  | `units.unknown-delta`, `units.tolerated-value` |
 | `units › member-of[] › from` | a non-blank string | yes |  | `units.invalid-edge` |
 | `units › member-of[] › to` | a non-blank string | yes |  | `units.invalid-edge` |
 
@@ -69,15 +69,17 @@ The codes are part of the format; their wording is not.
 |---|---|---|
 | `parse.syntax-error` | error | The text is not one valid YAML document (syntax error, duplicate key, several documents, a `!!` tag); the whole structure is shown. |
 | `parse.internal-error` | error | An unexpected failure inside the parser; the whole structure is shown. |
-| `units.unknown-mode` | warning | `mode` is a string outside infer, declared, mixed; the view reads `infer`. |
+| `units.unknown-mode` | warning | `mode` is not one of infer, declared, mixed (a string outside the set, a number, a list); the view reads `infer`. |
 | `units.unknown-layout` | warning | `layout` is outside tree, nested; the view reads `nested`. |
 | `units.unknown-shape` | warning | `shape` is outside box, circle; the units are drawn as boxes. |
 | `units.invalid-focus` | warning | `around` (or `focus`) is neither `self` nor a `"[[Name]]"`. |
 | `units.around-and-focus` | warning | Both `around` and `focus` are set; `around` wins. |
-| `units.unsupported-radius` | warning | `radius` (or one of its directions) is neither a number nor `inf`, or is negative (clamped to 0). |
-| `units.invalid-unit` | warning | A `units` entry is not a mapping or has no non-blank string `name`; it is dropped. |
-| `units.invalid-anchors` | warning | A unit's `anchors` is not a mapping; it is ignored. |
-| `units.invalid-edge` | warning | A `member-of` entry is not a mapping, or its `from` or `to` is not a string; it is dropped. |
+| `units.unsupported-radius` | warning | `radius` (or one of its directions) is neither a number nor `inf` (read as 1), is negative (clamped to 0) or a fraction (floored). |
+| `units.invalid-unit` | warning | `units` is not a list (ignored), or an entry is not a mapping or has no non-blank string `name` (dropped). |
+| `units.invalid-anchors` | warning | A unit's `anchors` is not a mapping (ignored), a value in it is not a list (skipped), or a name is not a non-blank string (dropped). |
+| `units.invalid-edge` | warning | `member-of` is not a list (ignored), or an entry is not a mapping or its `from` or `to` is not a non-blank string (dropped). |
+| `units.invalid-value` | warning | A value of the wrong type or shape is ignored or read as its default: `title` not a non-blank string, `tags` or `unit-type` not a string list (a non-string or blank item dropped), `notes` not a list, a note entry not a mapping or without a non-blank `on` (dropped), a note's `text`, `resolved` or `author` of the wrong type. |
+| `units.tolerated-value` | info | A value is not the intended form but reads as meant: a key with no value (`null`, read as absent or its default), an empty list item, a single string for `tags`, whitespace around `self`, `inf`, `layout` or `shape` with whitespace or capitals. |
 | `units.unknown-delta` | warning | A unit's or an edge's `delta` is not add, change or remove; the item is kept without a delta. |
 | `units.retired-focus` | info | The fence has a top-level `focus` and no `around`. |
 | `units.unresolved-focus` | warning | With `mode: declared`, the center names no declared unit (with the organization: no unit at all, outside `mode: infer`). |

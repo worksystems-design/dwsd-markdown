@@ -8,7 +8,7 @@
     "title": {
       "type": "string",
       "pattern": "\\S",
-      "description": "The route name. Non-blank after trim; another value is ignored silently."
+      "description": "The route name. Non-blank after trim; another value is ignored, reported (`null` with an info)."
     },
     "tags": {
       "type": "array",
@@ -17,12 +17,12 @@
         "pattern": "\\S"
       },
       "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
-      "description": "Descriptive chips, document scope only (a `tags` key in a band, trigger or stage is not read). A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped silently."
+      "description": "Descriptive chips, document scope only (a `tags` key in a band, trigger or stage is not read). A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported."
     },
     "for": {
       "type": "string",
       "pattern": "\\S",
-      "description": "The primary flight-item-type: a quoted `\"[[Item Type]]\"` (a connection) or plain text (a description, never looked up). Kept verbatim after trim. An unquoted `[[Item Type]]`, which YAML reads as a nested list, is reported and dropped; another non-string or a blank is ignored silently."
+      "description": "The primary flight-item-type: a quoted `\"[[Item Type]]\"` (a connection) or plain text (a description, never looked up). Kept verbatim after trim. An unquoted `[[Item Type]]`, which YAML reads as a nested list, is reported and dropped; another non-string or a blank is ignored, reported too (`null` with an info)."
     },
     "for-domain": {
       "anyOf": [
@@ -39,7 +39,7 @@
         }
       ],
       "$comment": "A wikilink may be followed by a #locator.",
-      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, or a list item that is not a string, is reported (an unquoted `[[Name]]` names the quoting fix); `null`, blanks and `null` items are skipped silently. A string that is not a wikilink is kept and only checked against the organization."
+      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, a list item that is not a string, and a blank are reported (an unquoted `[[Name]]` names the quoting fix); `null` and `null` items are skipped with an info. A string that is not a wikilink is kept, reported, and checked against the organization."
     },
     "for_domain": {
       "anyOf": [
@@ -56,42 +56,42 @@
         }
       ],
       "$comment": "Alias of `for-domain`; `for-domain` wins when both are present.",
-      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, or a list item that is not a string, is reported (an unquoted `[[Name]]` names the quoting fix); `null`, blanks and `null` items are skipped silently. A string that is not a wikilink is kept and only checked against the organization."
+      "description": "The domain responsible for the route (a work system, role or unit): a quoted `\"[[Name]]\"` or a list of them, kept verbatim after trim. Not a string or list, a list item that is not a string, and a blank are reported (an unquoted `[[Name]]` names the quoting fix); `null` and `null` items are skipped with an info. A string that is not a wikilink is kept, reported, and checked against the organization."
     },
     "bands": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/band"
       },
-      "description": "The named bands work moves through. A non-list is ignored silently."
+      "description": "The named bands work moves through. A non-list is ignored, reported (`null` with an info)."
     },
     "triggers": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/trigger"
       },
-      "description": "External start events, outside the bands. A non-list is ignored silently."
+      "description": "External start events, outside the bands. A non-list is ignored, reported (`null` with an info)."
     },
     "path": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/edgeEntry"
       },
-      "description": "The route itself, one hop per entry: an edge line or the expanded `{ from, to, kind }` mapping, mixed freely. Stages are never declared; they are inferred from the edges and the trigger targets. A non-list is ignored silently."
+      "description": "The route itself, one hop per entry: an edge line or the expanded `{ from, to, kind }` mapping, mixed freely. Stages are never declared; they are inferred from the edges and the trigger targets. A non-list is ignored, reported (`null` with an info)."
     },
     "bound-to": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/binding"
       },
-      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored silently."
+      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored, reported (`null` with an info)."
     },
     "boundTo": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/binding"
       },
-      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored silently.",
+      "description": "The optional binding of bands to boards; an unbound route is complete. A non-list is ignored, reported (`null` with an info).",
       "$comment": "Alias of `bound-to`; `bound-to` wins when both are present."
     },
     "at-stages": {
@@ -99,14 +99,14 @@
       "items": {
         "$ref": "#/$defs/at-stage"
       },
-      "description": "The agreements and interactions the route places at its own stages. `null` counts as absent; a non-list is reported and ignored. Two entries for one stage are merged in order."
+      "description": "The agreements and interactions the route places at its own stages. `null` counts as absent (an info); a non-list is reported and ignored. Two entries for one stage are merged in order."
     },
     "notes": {
       "type": "array",
       "items": {
         "$ref": "#/$defs/note"
       },
-      "description": "Free notes pinned to a stage or the whole route. A non-list is ignored; an entry that is not a mapping is dropped silently."
+      "description": "Free notes pinned to a stage or the whole route. A non-list is ignored, an entry that is not a mapping dropped, both reported (`null` and an empty entry with an info)."
     },
     "route": {
       "not": {},
@@ -137,7 +137,7 @@
   "additionalProperties": true,
   "allOf": [
     {
-      "description": "The top-level keys are a closed set; the parser ignores any other key silently.",
+      "description": "The top-level keys are a closed set; the parser reports any other key and does not read it.",
       "propertyNames": {
         "enum": [
           "title",
@@ -185,7 +185,7 @@
               "uniqueItems": true
             }
           ],
-          "description": "The flight level that colors the band, or a span like `[2, 3]` (one color, no gradient); omit it for a custom band. The parser keeps any number or non-empty list of numbers; a level outside 1 to 3 or a fraction is the validator's warning. Another value is reported and dropped; `null` counts as absent."
+          "description": "The flight level that colors the band, or a span like `[2, 3]` (one color, no gradient); omit it for a custom band. The parser keeps any number or non-empty list of numbers; a level outside 1 to 3 or a fraction is the validator's warning; a list of one level, or one that repeats a level, is kept with an info. Another value is reported and dropped; `null` counts as absent (an info)."
         }
       },
       "required": [
@@ -216,7 +216,7 @@
               }
             }
           ],
-          "description": "One stage `itemType @ Band` or a list (fan-out). A target that is not a string or not a stage is reported and skipped; spacing around `@` is forgiven. Absent or `null`: the trigger generates nothing."
+          "description": "One stage `itemType @ Band` or a list (fan-out). A target that is not a string or not a stage is reported and skipped; other spacing around `@` is forgiven (an info). Absent: the trigger generates nothing; `null` too, with an info."
         }
       },
       "required": [
@@ -254,17 +254,17 @@
     },
     "edge": {
       "type": "object",
-      "description": "One hop. An edge line with no glyph, more than one hop, a side that is not a stage, or `()` reached without `..>` is dropped with `route.invalid-edge` (an error for the last two); so is an expanded mapping without a usable `from`, `to` or `kind`. The parser also reads `→` as `->`.",
+      "description": "One hop. An edge line with no glyph, more than one hop, a side that is not a stage, or `()` reached without `..>` is dropped with `route.invalid-edge` (an error for the last two); so is an expanded mapping without a usable `from`, `to` or `kind`. The parser also reads `→` as `->`, and other spacing around `@` and the glyph, both with the info `route.tolerated-value`.",
       "properties": {
         "from": {
           "type": "string",
           "pattern": "\\S",
-          "description": "A stage `itemType @ Band`; spacing around `@` is forgiven."
+          "description": "A stage `itemType @ Band`; other spacing around `@` is forgiven (an info)."
         },
         "to": {
           "type": "string",
           "pattern": "\\S",
-          "description": "A stage `itemType @ Band`, or `()` (the outside sink) for a delivery edge."
+          "description": "A stage `itemType @ Band` (other spacing around `@` is forgiven, an info), or `()` (the outside sink) for a delivery edge."
         },
         "kind": {
           "type": "string",
@@ -372,7 +372,7 @@
           "items": {
             "$ref": "#/$defs/boardEntry"
           },
-          "description": "The boards the band lives on. A non-list is ignored silently."
+          "description": "The boards the band lives on. A non-list is ignored, reported (`null` with an info)."
         }
       },
       "required": [
@@ -382,19 +382,19 @@
     },
     "board": {
       "type": "object",
-      "description": "A bare string is a coarse binding. A blank string, an entry that is neither a string nor a mapping, or a mapping without a usable `board` is dropped with `route.invalid-bound-to`.",
+      "description": "A bare string is a coarse binding. A blank string, an entry that is neither a string nor a mapping, or a mapping without a usable `board` is dropped with `route.invalid-bound-to`; a board that is not a quoted `\"[[Board]]\"` is kept with the same warning.",
       "properties": {
         "board": {
           "type": "string",
           "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$",
-          "description": "The board, a quoted `\"[[Board]]\"`. Any non-blank string is kept; whether it names a board is checked against the organization."
+          "description": "The board, a quoted `\"[[Board]]\"`. Any non-blank string is kept (one that is not a wikilink is reported); whether it names a board is checked against the organization."
         },
         "stages": {
           "type": "array",
           "items": {
             "$ref": "#/$defs/pinEntry"
           },
-          "description": "Stages pinned to positions on this board. A non-list is ignored silently."
+          "description": "Stages pinned to positions on this board. A non-list is ignored, reported (`null` with an info)."
         }
       },
       "required": [
@@ -435,12 +435,12 @@
     },
     "at-stage": {
       "type": "object",
-      "description": "What the route itself places at one of its stages; it applies to the stage itself (the `::in` slot). An entry that is not a mapping, or has no usable `stage`, is skipped with `route.invalid-at-stages` (a `null` entry silently); an unknown key is reported and ignored.",
+      "description": "What the route itself places at one of its stages; it applies to the stage itself (the `::in` slot). An entry that is not a mapping, or has no usable `stage`, is skipped with `route.invalid-at-stages` (a `null` entry with an info); an unknown key is reported and ignored.",
       "properties": {
         "stage": {
           "type": "string",
           "pattern": "\\S",
-          "description": "A stage a path line or a trigger produces, named as in a locator. A leading `stage:` and a `[[link]]` item type are forgiven. A stage no path line or trigger produces is a warning and stays (drawn nowhere)."
+          "description": "A stage a path line or a trigger produces, named as in a locator. A leading `stage:`, a `[[link]]` item type and other spacing around `@` are forgiven (an info). A stage no path line or trigger produces is a warning and stays (drawn nowhere)."
         },
         "agreements": {
           "anyOf": [
@@ -456,7 +456,7 @@
               }
             }
           ],
-          "description": "As on a board node: a `\"[[Agreement]]\"` or an inline rule as text, one or a list. An item that is not a string is reported and skipped (an unquoted `[[Name]]` names the quoting fix); blanks and `null` items are skipped silently."
+          "description": "As on a board node: a `\"[[Agreement]]\"` or an inline rule as text, one or a list. An item that is not a string, or is blank, is reported and skipped (an unquoted `[[Name]]` names the quoting fix); `null` and `null` items are skipped with an info."
         },
         "interactions": {
           "type": "array",
@@ -465,7 +465,7 @@
             "pattern": "\\S"
           },
           "$comment": "Reader tolerance, not part of the form: the parser also reads a single string as a one-item list.",
-          "description": "As on a board node: `\"[[Interaction]]\"` links or inline text. A single string is read as a one-item list. An item that is not a string is reported and skipped; blanks and `null` items are skipped silently."
+          "description": "As on a board node: `\"[[Interaction]]\"` links or inline text. A single string is read as a one-item list (an info). An item that is not a string, or is blank, is reported and skipped; `null` and `null` items are skipped with an info."
         }
       },
       "required": [
@@ -489,7 +489,7 @@
     },
     "note": {
       "type": "object",
-      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently.",
+      "description": "An entry that is not a mapping, or has no non-blank `on`, is dropped with `route.invalid-value`.",
       "properties": {
         "on": {
           "type": "string",
@@ -498,18 +498,18 @@
         },
         "text": {
           "type": "string",
-          "description": "Kept verbatim; a missing or non-string value becomes empty.",
+          "description": "Kept verbatim; a missing value is empty, a non-string value too, reported.",
           "default": ""
         },
         "resolved": {
           "type": "boolean",
-          "description": "Only the literal `true` counts.",
+          "description": "Only the literal `true` counts; a value that is not a boolean is read as `false`, reported.",
           "default": false
         },
         "author": {
           "type": "string",
           "pattern": "\\S",
-          "description": "Non-blank after trim; otherwise ignored."
+          "description": "Non-blank after trim; another value is ignored, reported."
         }
       },
       "required": [

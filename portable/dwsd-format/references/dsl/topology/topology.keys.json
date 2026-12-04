@@ -41,7 +41,8 @@
     "note": {
       "path": "topology › notes[]",
       "entry": "mapping",
-      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped silently."
+      "entryCode": "topology.invalid-value",
+      "note": "An entry that is not a mapping, or has no non-blank `on`, is dropped with `topology.invalid-value`."
     },
     "workSystem": {
       "path": "topology › work-systems[]",
@@ -55,16 +56,18 @@
       "rules": [
         {
           "description": "Every value is a list of non-blank names (plain text or a `[[wikilink]]`).",
-          "codes": []
+          "codes": [
+            "topology.invalid-anchors"
+          ]
         }
       ],
-      "note": "Each key is an entity type as the drawer groups it (`agreement`, `interaction`, `meeting`, `ai-agent`, `role`, `individual`, `unit`, `mandate`, …); its value a list of entity names, each plain text or a `[[wikilink]]` to the file. A value that is not a list is skipped silently, a non-string or blank name dropped; a type with no names left is dropped."
+      "note": "Each key is an entity type as the drawer groups it (`agreement`, `interaction`, `meeting`, `ai-agent`, `role`, `individual`, `unit`, `mandate`, …); its value a list of entity names, each plain text or a `[[wikilink]]` to the file. A value that is not a list is skipped, a non-string or blank name dropped, both with `topology.invalid-anchors` (`null` with an info); a type with no names left is dropped."
     },
     "edge": {
       "path": "topology › contributes-to[]",
       "entry": "mapping",
       "entryCode": "topology.invalid-edge",
-      "note": "One line from a contributor to the work system it feeds; the value chain flows upward, so a line should end on the same or a higher flight level. An entry that is not a mapping, or whose `from` or `to` is not a string, is dropped with `topology.invalid-edge`."
+      "note": "One line from a contributor to the work system it feeds; the value chain flows upward, so a line should end on the same or a higher flight level. An entry that is not a mapping, or whose `from` or `to` is not a non-blank string, is dropped with `topology.invalid-edge`."
     }
   },
   "keys": [
@@ -74,16 +77,16 @@
       "key": "around",
       "type": "center",
       "intended": "a quoted \"[[wikilink]]\", or self",
-      "constraint": "The center: a quoted `\"[[Work System]]\"` (the alias form `[[Name|Text]]` too), or `self` (the work system whose file holds the fence). Surrounding whitespace is forgiven. `null` counts as absent; any other value (a bare name, a number, YAML's nested-array reading of an unquoted `[[Name]]`) gives no center. Without a center an embedded fence centers on its containing work system, and `mode: infer` otherwise draws the whole organization.",
+      "constraint": "The center: a quoted `\"[[Work System]]\"` (the alias form `[[Name|Text]]` too), or `self` (the work system whose file holds the fence). Surrounding whitespace is forgiven (an info). `null` counts as absent (an info); any other value (a bare name, a number, YAML's nested-array reading of an unquoted `[[Name]]`) gives no center. Without a center an embedded fence centers on its containing work system, and `mode: infer` otherwise draws the whole organization.",
       "aliases": [],
       "retired": null,
       "codes": [
         "topology.invalid-focus",
-        "topology.unresolved-focus"
+        "topology.unresolved-focus",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "astField": "around"
     },
     {
@@ -93,7 +96,7 @@
       "type": "list",
       "of": "edge",
       "intended": "a list of edge entries",
-      "constraint": "The fence's own lines between work systems, from a contributor to the work system it feeds. A non-list is ignored silently.",
+      "constraint": "The fence's own lines between work systems, from a contributor to the work system it feeds. A non-list is ignored, reported (`null` with an info).",
       "aliases": [
         "contributes_to"
       ],
@@ -101,10 +104,11 @@
       "codes": [
         "topology.invalid-edge",
         "topology.duplicate-edge",
-        "topology.downward-contribution"
+        "topology.downward-contribution",
+        "topology.tolerated-value"
       ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": [],
       "astField": "contributesTo"
     },
@@ -138,16 +142,16 @@
       ],
       "intended": "one of infer, declared, mixed",
       "normalize": "none",
-      "constraint": "`infer` draws the organization's work systems from the workspace, `declared` only the fence's `work-systems` and `contributes-to`, `mixed` lays the fence's entries over the inferred topology as a diff. Exact spelling; a string outside the set is reported and read as `infer`; a non-string is read as `infer` silently.",
+      "constraint": "`infer` draws the organization's work systems from the workspace, `declared` only the fence's `work-systems` and `contributes-to`, `mixed` lays the fence's entries over the inferred topology as a diff. Exact spelling; any other value is reported and read as `infer`; `null` is read as `infer` with an info.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unknown-mode"
+        "topology.unknown-mode",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "onNonString": "ignored",
-      "nullAbsent": true,
+      "onNonString": "diagnostic",
       "default": "infer",
       "astField": "mode"
     },
@@ -158,12 +162,15 @@
       "type": "list",
       "of": "note",
       "intended": "a list of note entries",
-      "constraint": "A non-list is ignored; an entry that is not a mapping is dropped silently.",
+      "constraint": "A non-list is ignored, an entry that is not a mapping dropped, both reported (`null` and an empty entry with an info).",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "notes"
     },
     {
@@ -173,15 +180,15 @@
       "type": "radius",
       "of": "radius",
       "intended": "an integer >= 0, inf, or a mapping (radius)",
-      "constraint": "How many `contributes-to` steps the view reaches from the center: a number for every axis, `inf` (any case) for all of them, or a mapping per axis. `null` counts as absent. Absent, `mode: infer` reaches one step; a declared or mixed fence cuts nothing. A fraction is kept as it is; a negative number is clamped to 0 and an unreadable string read as 1, both reported; a list or boolean is read as 1 silently. A number above 1 also sets `lateral` above 1 (the validator info).",
+      "constraint": "How many `contributes-to` steps the view reaches from the center: a number for every axis, `inf` for all of them (also read in any case and with surrounding whitespace, an info), or a mapping per axis. `null` counts as absent (an info). Absent, `mode: infer` reaches one step; a declared or mixed fence cuts nothing. A fraction is floored, a negative number clamped to 0, and an unreadable string, a list or a boolean read as 1, all reported. A number above 1 also sets `lateral` above 1 (the validator info).",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unsupported-radius"
+        "topology.unsupported-radius",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "astField": "radius"
     },
     {
@@ -191,12 +198,15 @@
       "type": "strings",
       "form": "list",
       "intended": "a list of non-blank strings",
-      "constraint": "Document-level chips, drawn in the header. Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "constraint": "Document-level chips, drawn in the header. Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "tags"
     },
     {
@@ -205,12 +215,15 @@
       "key": "title",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "Data only (export file names), not drawn. Non-blank after trim; otherwise ignored silently.",
+      "constraint": "Data only (export file names), not drawn. Non-blank after trim; another value is ignored, reported (`null` with an info).",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "title"
     },
     {
@@ -220,16 +233,17 @@
       "type": "list",
       "of": "workSystem",
       "intended": "a list of workSystem entries",
-      "constraint": "The fence's own work systems; read in every mode (the boxes of `declared`, the overlay of `mixed`). A non-list is ignored silently.",
+      "constraint": "The fence's own work systems; read in every mode (the boxes of `declared`, the overlay of `mixed`). A non-list is ignored, reported (`null` with an info).",
       "aliases": [
         "work_systems"
       ],
       "retired": null,
       "codes": [
-        "topology.invalid-work-system"
+        "topology.invalid-work-system",
+        "topology.tolerated-value"
       ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": [],
       "astField": "workSystems"
     },
@@ -239,15 +253,15 @@
       "key": "down",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Steps toward its contributors. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "constraint": "Steps toward its contributors. A missing key is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored, a negative number clamped to 0 and anything else read as 1, all three reported.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unsupported-radius"
+        "topology.unsupported-radius",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "down"
     },
@@ -257,15 +271,15 @@
       "key": "lateral",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Steps sideways. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported. A value above 1 gives the validator info `topology.unsupported-radius`: there is no lateral step yet.",
+      "constraint": "Steps sideways. A missing key is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored, a negative number clamped to 0 and anything else read as 1, all three reported. A value above 1 gives the validator info `topology.unsupported-radius`: there is no lateral step yet.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unsupported-radius"
+        "topology.unsupported-radius",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "lateral"
     },
@@ -275,15 +289,15 @@
       "key": "up",
       "type": "radius",
       "intended": "an integer >= 0, or inf",
-      "constraint": "Steps toward the work systems the center contributes to. A missing key or `null` is 1; `inf` is read in any case and with surrounding whitespace; a fraction is kept as it is; a negative number is clamped to 0 and anything else read as 1, both reported.",
+      "constraint": "Steps toward the work systems the center contributes to. A missing key is 1, `null` too (an info); `inf` is also read in any case and with surrounding whitespace (an info); a fraction is floored, a negative number clamped to 0 and anything else read as 1, all three reported.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unsupported-radius"
+        "topology.unsupported-radius",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "default": 1,
       "astField": "up"
     },
@@ -293,12 +307,15 @@
       "key": "author",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "Non-blank after trim; otherwise ignored.",
+      "constraint": "Non-blank after trim; another value is ignored, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "author"
     },
     {
@@ -311,11 +328,12 @@
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.note-orphan"
+        "topology.note-orphan",
+        "topology.invalid-value"
       ],
       "required": true,
-      "missing": "silent",
-      "onOther": "ignored",
+      "missing": "diagnostic",
+      "onOther": "diagnostic",
       "astField": "locator"
     },
     {
@@ -324,12 +342,15 @@
       "key": "resolved",
       "type": "boolean",
       "intended": "true or false",
-      "constraint": "Only the literal `true` counts.",
+      "constraint": "Only the literal `true` counts; a value that is not a boolean is read as `false`, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": false,
       "astField": "resolved"
     },
@@ -339,12 +360,15 @@
       "key": "text",
       "type": "text",
       "intended": "a string",
-      "constraint": "Kept verbatim; a missing or non-string value becomes empty.",
+      "constraint": "Kept verbatim; a missing value is empty, a non-string value too, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "default": "",
       "astField": "text"
     },
@@ -355,15 +379,15 @@
       "type": "map",
       "of": "anchors",
       "intended": "a mapping (anchors)",
-      "constraint": "Entities shown on the box without a workspace: a mapping from an entity type to a list of names. `null` counts as absent; a list or scalar is reported and ignored.",
+      "constraint": "Entities shown on the box without a workspace: a mapping from an entity type to a list of names. `null` counts as absent (an info); a list or scalar is reported and ignored.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.invalid-anchors"
+        "topology.invalid-anchors",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
-      "nullAbsent": true,
       "astField": "anchors"
     },
     {
@@ -378,16 +402,16 @@
       ],
       "intended": "one of add, change, remove",
       "normalize": "none",
-      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta.",
+      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent (an info); any other value is reported and the item is drawn without a delta.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unknown-delta"
+        "topology.unknown-delta",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
       "onNonString": "diagnostic",
-      "nullAbsent": true,
       "astField": "delta"
     },
     {
@@ -402,18 +426,18 @@
       ],
       "intended": "one of 1, 2, 3",
       "normalize": "none",
-      "constraint": "The Flight Level band: 1 operational, 2 coordination, 3 strategy. A number, not `FL1` and not a string. `null` counts as absent; any other value is reported and omitted.",
+      "constraint": "The Flight Level band: 1 operational, 2 coordination, 3 strategy. A number, not `FL1` and not a string. `null` counts as absent (an info); any other value is reported and omitted.",
       "aliases": [],
       "retired": null,
       "codes": [
         "topology.invalid-flightlevel",
         "topology.fl-mismatch",
-        "topology.downward-contribution"
+        "topology.downward-contribution",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
       "onNonString": "diagnostic",
-      "nullAbsent": true,
       "astField": "flightlevel"
     },
     {
@@ -440,12 +464,15 @@
       "type": "strings",
       "form": "list",
       "intended": "a list of non-blank strings",
-      "constraint": "Chips of this work system (one tags marker with the count on the box). Descriptive chips. A single string is read as a one-item list; items are trimmed, non-strings and blanks dropped.",
+      "constraint": "Chips of this work system (one tags marker with the count on the box). Descriptive chips. A single string is read as a one-item list (an info); items are trimmed; a non-list, a non-string or blank item is dropped, reported.",
       "aliases": [],
       "retired": null,
-      "codes": [],
+      "codes": [
+        "topology.invalid-value",
+        "topology.tolerated-value"
+      ],
       "required": false,
-      "onOther": "ignored",
+      "onOther": "diagnostic",
       "astField": "tags"
     },
     {
@@ -460,16 +487,16 @@
       ],
       "intended": "one of add, change, remove",
       "normalize": "none",
-      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent; any other value is reported and the item is drawn without a delta.",
+      "constraint": "The diff marker of `mode: mixed`: `add` draws the draft look, `change` the changed look, `remove` strikes the item through. Exact spelling; `null` counts as absent (an info); any other value is reported and the item is drawn without a delta.",
       "aliases": [],
       "retired": null,
       "codes": [
-        "topology.unknown-delta"
+        "topology.unknown-delta",
+        "topology.tolerated-value"
       ],
       "required": false,
       "onOther": "diagnostic",
       "onNonString": "diagnostic",
-      "nullAbsent": true,
       "astField": "delta"
     },
     {
@@ -478,7 +505,7 @@
       "key": "from",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "The work system the line starts at (the contributor): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently.",
+      "constraint": "The work system the line starts at (the contributor): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string or blank value drops the entry with a diagnostic.",
       "aliases": [],
       "retired": null,
       "codes": [
@@ -497,7 +524,7 @@
       "key": "to",
       "type": "string",
       "intended": "a non-blank string",
-      "constraint": "The work system the line ends at (the work system it feeds): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string drops the entry with a diagnostic; a blank string is kept silently.",
+      "constraint": "The work system the line ends at (the work system it feeds): its name, plain or as a `\"[[wikilink]]\"` (an alias or a bracketed name reaches the same work system). A non-string or blank value drops the entry with a diagnostic.",
       "aliases": [],
       "retired": null,
       "codes": [
@@ -530,7 +557,7 @@
       "code": "topology.unknown-mode",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "`mode` is a string outside infer, declared, mixed; read as infer.",
+      "trigger": "`mode` is not one of infer, declared, mixed (a string outside the set, a number, a list); read as infer.",
       "reachable": "yes"
     },
     {
@@ -551,14 +578,14 @@
       "code": "topology.unsupported-radius",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "`radius` (or one of its axes) is negative (clamped to 0) or a string other than `inf` (read as 1). The validator gives the same code as an info for `lateral` above 1.",
+      "trigger": "`radius` (or one of its axes) is negative (clamped to 0), a fraction (floored), or a string other than `inf`, a boolean or a list (read as 1). The validator gives the same code as an info for `lateral` above 1.",
       "reachable": "yes"
     },
     {
       "code": "topology.invalid-work-system",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "A `work-systems` entry is not a mapping or has no non-blank string `name`; it is skipped.",
+      "trigger": "`work-systems` is not a list (ignored), or an entry is not a mapping or has no non-blank string `name` (skipped).",
       "reachable": "yes"
     },
     {
@@ -579,14 +606,28 @@
       "code": "topology.invalid-anchors",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "A work system's `anchors` is not a mapping; it is ignored.",
+      "trigger": "A work system's `anchors` is not a mapping (ignored), a value in it is not a list (skipped), or a name is not a non-blank string (dropped).",
       "reachable": "yes"
     },
     {
       "code": "topology.invalid-edge",
       "severity": "warning",
       "stage": "parse",
-      "trigger": "A `contributes-to` entry is not a mapping, or its `from` or `to` is not a string; it is skipped.",
+      "trigger": "`contributes-to` is not a list (ignored), or an entry is not a mapping or its `from` or `to` is not a non-blank string (skipped).",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.invalid-value",
+      "severity": "warning",
+      "stage": "parse",
+      "trigger": "A value of the wrong type or shape is ignored or read as its default: `title` not a non-blank string, `tags` not a list of non-blank strings, `notes` not a list, a note entry not a mapping or without a non-blank `on` (dropped), a note's `text`, `resolved` or `author` of the wrong type.",
+      "reachable": "yes"
+    },
+    {
+      "code": "topology.tolerated-value",
+      "severity": "info",
+      "stage": "parse",
+      "trigger": "A value is not the intended form but reads as meant: a key with no value (`null`, read as absent or its default), an empty list item, a single string for `tags`, whitespace around `self`, `inf` with whitespace or capitals.",
       "reachable": "yes"
     },
     {

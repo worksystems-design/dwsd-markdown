@@ -8,6 +8,19 @@ An entry that changes the format names the new format version on a `Format: x.y.
 
 ## 2026-12-04
 
+Format: 1.13.2
+
+- **The reference reader reports what it used to accept silently.** Topology, org chart,
+  units and flight route have no parser lags left: a wrong value now gets a warning
+  (`<kind>.invalid-value`), a forgiven spelling an info (`<kind>.tolerated-value`), an
+  unknown top-level route key the warning `route.unknown-key` and stays unread. A
+  fractional `radius` is floored with a warning in every view, as in the change trail; a
+  blank edge end is skipped like a missing one. The schemas keep their shape (descriptions
+  only); no conformance case changes. Patch: nothing that was correct becomes incorrect,
+  nothing new is allowed; the readers say more. From the DSL (304f42d18), plugin 0.30.3.
+  Host impact: `dsl/<kind>/` key lists, parser-lags and schemas for topology, org chart,
+  units, route (and change trail's lags); the generated tables on those pages.
+
 Format: 1.13.1
 
 - **A locator's `targets` apply to its bare form only.** `agreement-of`, `interaction-of`,
