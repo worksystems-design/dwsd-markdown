@@ -36,22 +36,22 @@ lists it.
 
 | Path | Form | Required | Aliases | Codes |
 |---|---|---|---|---|
-| `change-trail › around` | a quoted "[[wikilink]]", or self |  |  | `change-trail.invalid-focus`, `change-trail.unresolved-focus` |
-| `change-trail › entries[]` | a list of inline entries |  |  | `change-trail.invalid-entry`, `change-trail.entries-ignored`, `change-trail.duplicate-entry` |
-| `change-trail › mode` | one of infer, declared, mixed |  |  | `change-trail.unknown-mode` |
-| `change-trail › radius` | an integer >= 0, or inf |  |  | `change-trail.unsupported-radius` |
-| `change-trail › show` | one of all, open, recent |  |  | `change-trail.unknown-show` |
-| `change-trail › entries[] › agreement-of` | a quoted "[[wikilink]]" or a list of them |  |  | `change-trail.bare-link-unresolved` |
-| `change-trail › entries[] › created_at` | a date YYYY-MM-DD |  |  |  |
-| `change-trail › entries[] › delta` | one of add, remove |  |  | `change-trail.unknown-delta` |
-| `change-trail › entries[] › derived-from` | a non-blank string or a list of non-blank strings |  |  | `change-trail.bare-link-unresolved`, `change-trail.unresolved-derived-from` |
-| `change-trail › entries[] › for-domain` | a quoted "[[wikilink]]" or a list of them |  |  | `change-trail.bare-link-unresolved` |
+| `change-trail › around` | a quoted "[[wikilink]]", or self |  |  | `change-trail.invalid-focus`, `change-trail.unresolved-focus`, `change-trail.tolerated-value` |
+| `change-trail › entries[]` | a list of inline entries |  |  | `change-trail.invalid-entry`, `change-trail.entries-ignored`, `change-trail.duplicate-entry`, `change-trail.tolerated-value` |
+| `change-trail › mode` | one of infer, declared, mixed |  |  | `change-trail.unknown-mode`, `change-trail.tolerated-value` |
+| `change-trail › radius` | an integer >= 0, or inf |  |  | `change-trail.unsupported-radius`, `change-trail.tolerated-value` |
+| `change-trail › show` | one of all, open, recent |  |  | `change-trail.unknown-show`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › agreement-of` | a quoted "[[wikilink]]" or a list of them |  |  | `change-trail.bare-link-unresolved`, `change-trail.invalid-value`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › created_at` | a date YYYY-MM-DD |  |  | `change-trail.invalid-value`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › delta` | one of add, remove |  |  | `change-trail.unknown-delta`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › derived-from` | a non-blank string or a list of non-blank strings |  |  | `change-trail.bare-link-unresolved`, `change-trail.unresolved-derived-from`, `change-trail.invalid-value`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › for-domain` | a quoted "[[wikilink]]" or a list of them |  |  | `change-trail.bare-link-unresolved`, `change-trail.invalid-value`, `change-trail.tolerated-value` |
 | `change-trail › entries[] › name` | a non-blank string, not written as a [[wikilink]] | yes |  | `change-trail.invalid-entry`, `change-trail.duplicate-entry` |
-| `change-trail › entries[] › observes` | a non-blank string or a list of non-blank strings |  |  | `change-trail.bare-link-unresolved` |
-| `change-trail › entries[] › status` | a non-blank string |  |  |  |
-| `change-trail › entries[] › type` | one of signal, insight, driver, proposal, organizational-decision-record, agreement | yes |  | `change-trail.unknown-type` |
-| `change-trail › entries[] (reference) › delta` | one of add, remove |  |  | `change-trail.unknown-delta` |
-| `change-trail › entries[] (reference) › name` | a quoted "[[wikilink]]" | yes |  | `change-trail.duplicate-entry` |
+| `change-trail › entries[] › observes` | a non-blank string or a list of non-blank strings |  |  | `change-trail.bare-link-unresolved`, `change-trail.invalid-value`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › status` | a non-blank string |  |  | `change-trail.invalid-value`, `change-trail.tolerated-value` |
+| `change-trail › entries[] › type` | one of signal, insight, driver, proposal, organizational-decision-record, agreement | yes |  | `change-trail.unknown-type`, `change-trail.tolerated-value` |
+| `change-trail › entries[] (reference) › delta` | one of add, remove |  |  | `change-trail.unknown-delta`, `change-trail.tolerated-value` |
+| `change-trail › entries[] (reference) › name` | a quoted "[[wikilink]]" | yes |  | `change-trail.duplicate-entry`, `change-trail.invalid-entry`, `change-trail.tolerated-value` |
 
 ### Retired keys
 
@@ -72,19 +72,21 @@ The codes are part of the format; their wording is not.
 | `parse.internal-error` | error | An unexpected failure inside the parser; the whole trail is shown. |
 | `change-trail.not-a-mapping` | warning | The fence body is a scalar or a list. |
 | `change-trail.unknown-key` | warning | A top-level key other than around, focus, show, radius, mode, entries. |
-| `change-trail.invalid-focus` | warning | `around` (or `focus`) is not a usable center. |
+| `change-trail.invalid-focus` | warning | `around` (or `focus`) is not a usable center (no center), or is a bare name or a `"[[Name]]#locator"` (read as the center it names). |
 | `change-trail.around-and-focus` | warning | Both `around` and `focus` are set; `around` wins. |
 | `change-trail.unknown-show` | warning | `show` is outside all, open, recent. |
-| `change-trail.unsupported-radius` | warning | `radius` is neither a number nor `inf`, or is negative (clamped to 0). |
+| `change-trail.unsupported-radius` | warning | `radius` is neither a number nor `inf`, is negative (clamped to 0) or a fraction (floored). |
 | `change-trail.unknown-mode` | warning | `mode` is outside infer, declared, mixed. |
 | `change-trail.entries-ignored` | warning | `entries` has a valid item while the mode is infer. |
-| `change-trail.invalid-entry` | warning | `entries` is not a list, an item is neither a mapping nor a `"[[Name]]"` string, has no usable `name`, or an inline entry has an unknown key. |
+| `change-trail.invalid-entry` | warning | `entries` is not a list, an item is neither a mapping nor a `"[[Name]]"` string, has no usable `name`, or an inline entry has an unknown key; or an item or reference `name` is written `"[[Name]]#locator"` or with other text after the link (read as the link). |
 | `change-trail.reference-key` | warning | A reference carries a key other than `name` and `delta`. |
 | `change-trail.retired-stage-key` | warning | An inline entry has the retired key `stage`. |
 | `change-trail.unknown-type` | warning | An inline entry's `type` is missing, not a string or outside the set; the item is dropped. |
 | `change-trail.duplicate-entry` | warning | A name is listed a second time (inline or as a reference); the second is ignored. |
 | `change-trail.unknown-delta` | warning | `delta` is not add or remove; the item is kept without a delta. |
 | `change-trail.bare-link-unresolved` | warning | `for-domain` / `agreement-of` is written without brackets, or a bare `derived-from` / `observes` name names no inline entry of the fence. |
+| `change-trail.invalid-value` | warning | An inline entry's value of the wrong type or shape, ignored or kept as written: a `derived-from` / `observes` / `for-domain` / `agreement-of` that is blank, not a string or list, or has an item that is not a non-blank string (dropped); a `status` that is not a string (a number or boolean kept as its text) or blank; a `created_at` that is not a date `YYYY-MM-DD` (kept as written) or blank. |
+| `change-trail.tolerated-value` | info | A value is not the intended form but reads as meant: a key with no value (`null`, read as absent or its default), an empty list item, `show` / `mode` / `type` / `delta` with capitals or whitespace, `self` in capitals, `inf` with capitals or whitespace, whitespace around a link or a date, YAML's nested-list reading of an unquoted `[[Name]]`. |
 | `change-trail.retired-focus` | info | The fence has a top-level `focus` and no `around`. |
 | `change-trail.unresolved-focus` | warning | The center is not on the trail, or `around: self` sits outside an entity's own file. |
 | `change-trail.inline-file-exists` | warning | With `mode: mixed`, an inline entry has the name of a file; the file is drawn. |

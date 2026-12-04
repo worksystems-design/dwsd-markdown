@@ -8,6 +8,16 @@ An entry that changes the format names the new format version on a `Format: x.y.
 
 ## 2026-12-04
 
+Format: 1.13.3
+
+- **The change trail reader reports what it used to accept silently**, as the four views
+  in 1.13.2: no parser lags left. A wrong value gets the warning
+  `change-trail.invalid-value`, a forgiven spelling the info `change-trail.tolerated-value`;
+  `invalid-focus` and `invalid-entry` cover more cases. A coerced value keeps its reading
+  (a `created_at` that is not `YYYY-MM-DD` is kept as written), nothing is blanked. Schema
+  descriptions only, no conformance change. Patch. From the DSL (60e28bd00), plugin 0.30.5.
+  Host impact: `dsl/change-trail/` key list, parser-lags, schema; the page's tables.
+
 Format: 1.13.2
 
 - **The reference reader reports what it used to accept silently.** Topology, org chart,

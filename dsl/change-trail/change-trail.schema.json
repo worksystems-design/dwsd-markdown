@@ -18,7 +18,7 @@
           "const": "self"
         }
       ],
-      "description": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the entity whose file holds the fence). The reader also takes a bare name, `self` in any case and YAML's nested-array reading of an unquoted `[[Name]]`. `null` counts as absent; another value (blank, number, list, mapping) gives no center."
+      "description": "The center: a quoted `\"[[Name]]\"` (the alias form `[[Name|Text]]` too), or `self` (the entity whose file holds the fence). The reader also takes `self` in any case, whitespace around the value and YAML's nested-array reading of an unquoted `[[Name]]` (an info), and a bare name or a `\"[[Name]]#locator\"` as the center it names (a warning). `null` counts as absent (an info); another value (blank, number, list, mapping) gives no center."
     },
     "show": {
       "type": "string",
@@ -28,7 +28,7 @@
         "recent"
       ],
       "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
-      "description": "Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `all`.",
+      "description": "Case and surrounding whitespace are forgiven (an info). `null` counts as absent (an info); any other value keeps `all`.",
       "default": "all"
     },
     "radius": {
@@ -41,7 +41,7 @@
           "const": "inf"
         }
       ],
-      "description": "Steps from the center; meaning only with a center. A fraction is floored silently, a negative number is clamped to 0, `inf` is read in any case. `null` counts as absent; a number written as a string, a list or a mapping is ignored."
+      "description": "Steps from the center; meaning only with a center. A fraction is floored and a negative number clamped to 0, both reported; `inf` is read in any case and with whitespace (an info). `null` counts as absent (an info); a number written as a string, a boolean, a list or a mapping is reported and ignored."
     },
     "mode": {
       "type": "string",
@@ -51,7 +51,7 @@
         "mixed"
       ],
       "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
-      "description": "`infer` draws the organization's trail, `declared` only the fence's entries, `mixed` lays the entries over the organization's trail. Case and surrounding whitespace are forgiven. `null` counts as absent; any other value keeps `infer`. `infer` is left out of the AST.",
+      "description": "`infer` draws the organization's trail, `declared` only the fence's entries, `mixed` lays the entries over the organization's trail. Case and surrounding whitespace are forgiven (an info). `null` counts as absent (an info); any other value keeps `infer`. `infer` is left out of the AST.",
       "default": "infer"
     },
     "entries": {
@@ -59,7 +59,7 @@
       "items": {
         "$ref": "#/$defs/inlineEntry"
       },
-      "description": "The fence's own entries: inline entries and references to files. Read only with `mode: declared` or `mixed`. `null` counts as absent; a non-list is reported and ignored. Inline entries land in `entries`, references in `references`."
+      "description": "The fence's own entries: inline entries and references to files. Read only with `mode: declared` or `mixed`. `null` counts as absent (an info); a non-list is reported and ignored. Inline entries land in `entries`, references in `references`."
     },
     "focus": {
       "type": "string",
@@ -132,7 +132,7 @@
             "agreement"
           ],
           "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
-          "description": "The same values as a file's `type:`; the short `odr` is gone. Case and surrounding whitespace are forgiven. A missing, non-string or unknown value drops the item."
+          "description": "The same values as a file's `type:`; the short `odr` is gone. Case and surrounding whitespace are forgiven (an info). A missing, non-string or unknown value drops the item."
         },
         "derived-from": {
           "anyOf": [
@@ -148,7 +148,7 @@
               }
             }
           ],
-          "description": "One link or a list. A bare name is an inline entry of this fence (`derivedFrom`); a quoted `\"[[Name]]\"` is a file (`derivedFromFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported."
+          "description": "One link or a list. A bare name is an inline entry of this fence (`derivedFrom`); a quoted `\"[[Name]]\"` is a file (`derivedFromFiles`). A `\"[[Target]]#locator\"` is skipped silently; a non-string or blank value or item is skipped, reported (`null`, a `null` item and YAML's nested-list reading of an unquoted `[[Name]]` with an info). A bare name that names no inline entry of the fence is reported."
         },
         "observes": {
           "anyOf": [
@@ -164,7 +164,7 @@
               }
             }
           ],
-          "description": "One link or a list. A bare name is an inline entry of this fence (`observes`); a quoted `\"[[Name]]\"` is a file (`observesFiles`). A `\"[[Target]]#locator\"`, a non-string or a blank item is skipped silently. A bare name that names no inline entry of the fence is reported."
+          "description": "One link or a list. A bare name is an inline entry of this fence (`observes`); a quoted `\"[[Name]]\"` is a file (`observesFiles`). A `\"[[Target]]#locator\"` is skipped silently; a non-string or blank value or item is skipped, reported (`null`, a `null` item and YAML's nested-list reading of an unquoted `[[Name]]` with an info). A bare name that names no inline entry of the fence is reported."
         },
         "for-domain": {
           "anyOf": [
@@ -181,7 +181,7 @@
             }
           ],
           "$comment": "A wikilink may be followed by a #locator.",
-          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently."
+          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank value or item is skipped, reported (`null`, a `null` item, whitespace around a link and YAML's nested-list reading of an unquoted `[[Name]]` with an info)."
         },
         "agreement-of": {
           "anyOf": [
@@ -198,17 +198,17 @@
             }
           ],
           "$comment": "A wikilink may be followed by a #locator.",
-          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank item is skipped silently."
+          "description": "One quoted `\"[[Unit or Work System]]\"` or a list: files only. A bare name is reported and dropped; a `\"[[Board]]#locator\"` is accepted and not listed; a non-string or blank value or item is skipped, reported (`null`, a `null` item, whitespace around a link and YAML's nested-list reading of an unquoted `[[Name]]` with an info)."
         },
         "status": {
           "type": "string",
           "pattern": "\\S",
-          "description": "Any non-blank scalar; a number or boolean is read as its text, a blank or non-scalar value is ignored. Not checked against a set."
+          "description": "Any non-blank string; not checked against a set. A number or boolean is read as its text and a blank or non-scalar value is ignored, both reported (`null` with an info)."
         },
         "created_at": {
           "type": "string",
           "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
-          "description": "Underscore spelling, as in a file. The reader keeps any non-blank scalar as text and checks no format."
+          "description": "Underscore spelling, as in a file: a date `YYYY-MM-DD`. Another non-blank scalar is kept as text, reported; a blank or non-scalar value is ignored, reported (`null` and whitespace around a date with an info)."
         },
         "delta": {
           "type": "string",
@@ -217,7 +217,7 @@
             "remove"
           ],
           "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
-          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta."
+          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven (an info); `null` counts as absent (an info); any other value (also `change`) keeps the item, drawn without a delta."
         },
         "stage": {
           "not": {},
@@ -253,7 +253,7 @@
         "name": {
           "type": "string",
           "pattern": "^\\[\\[[^\\[\\]]+\\]\\]$",
-          "description": "A quoted `\"[[Name]]\"` (YAML's nested-array reading of an unquoted one is also read)."
+          "description": "A quoted `\"[[Name]]\"`. YAML's nested-array reading of an unquoted one and whitespace around it are read (an info); a `\"[[Name]]#locator\"` or other text after the link is read as the link, reported."
         },
         "delta": {
           "type": "string",
@@ -262,7 +262,7 @@
             "remove"
           ],
           "$comment": "Reader tolerance, not part of the form: the parser also forgives surrounding whitespace and letter case.",
-          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven; `null` counts as absent; any other value (also `change`) keeps the item, drawn without a delta."
+          "description": "An annotation that lives only in the fence: `add` draws the draft look, `remove` strikes the entry through. Case and surrounding whitespace are forgiven (an info); `null` counts as absent (an info); any other value (also `change`) keeps the item, drawn without a delta."
         }
       },
       "required": [
