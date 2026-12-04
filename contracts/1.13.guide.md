@@ -9,7 +9,7 @@ Markdown files.
 - **The file name is the identity** and the display label: `Jonas Keller.md` is `[[Jonas Keller]]`. Renaming a file means updating every link to it.
 - **Keys are kebab-case** (`for-domain`, `unit-type`). `<base>-type` keys (`unit-type`, `agreement-type`, `interaction-type`, `visualization-type`) hold one token or a YAML list: `unit-type: [team, work-system]`.
 - **Relations are wikilinks in frontmatter, quoted:** `for-domain: "[[Bakehouse]]"`. Alias: `[[Name|label]]`. A relation field may hold a list unless marked single. Link only to files that exist or that you create in the same step.
-- **`member-of` is structure, `contributes-to` is flow.** `member-of` says where an individual or unit sits in the formal structure; `contributes-to` says which higher work system a work system feeds. A work system often has both; a plain unit or person has only `member-of`.
+- **`member-of` is structure, `contributes-to` is flow.** `member-of`: where an individual or unit sits; `contributes-to`: which higher work system a work system feeds into. A plain unit or person has only `member-of`.
 - **Locators** (`interaction-of`, `agreement-of`, `mandate-of`, `observes`, `bound-to`) say where something hangs: a board position `"[[Board File]]/col:Column::in"` (slot `::before|in|after`; whole board `#dwsd.board::in`; several boards: `#dwsd.board:<id>/col:…`), a route stage `"[[Route File]]/stage:item @ Band::in"`, or a bare `"[[Entity]]"`.
 - **Dates** are ISO: `2026-11-10`, datetimes `2026-11-10T09:00:00`. Leave out what you do not know; most fields are optional.
 - **Work systems and meetings are not types of their own.** A work system is a `unit` with `unit-type` containing `work-system` (it then needs `flightlevel` 1, 2 or 3) and lives in `work-systems/`. A meeting is an `interaction` with `interaction-type: meeting`.
@@ -129,7 +129,7 @@ The team that bakes and dispatches.
 type: agreement
 agreement-type: work
 for-domain: "[[Bakehouse]]"
-agreement-of: "[[Bakehouse Board]]#Bakehouse/col:Review::in"
+agreement-of: "[[Bakehouse Board]]/col:Review::in"
 ---
 Nothing leaves Review without a second pair of eyes.
 ```
