@@ -75,6 +75,12 @@ if (root / "dsl").exists():
     print(r.stdout.strip())
     if r.returncode:
         problems.append("dsl pages differ from their key lists: run python contracts/build-dsl-pages.py")
+    # Exit 2: jsonschema or ruamel.yaml missing; reported, not counted as drift.
+    r = subprocess.run([sys.executable, str(root / "contracts" / "check-dsl-blocks.py")],
+                       capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode == 1:
+        problems.append("DSL blocks break their schemas: see python contracts/check-dsl-blocks.py")
 
 for p in problems:
     print(p)
