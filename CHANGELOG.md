@@ -6,7 +6,7 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
-## 2026-12-06 (draft, branch subsidiarity-radius)
+## 2026-12-06
 
 Format: 1.14.0
 
