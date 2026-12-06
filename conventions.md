@@ -461,6 +461,30 @@ actually groups by — departments, disciplines, sites — and let a work system
 `member-of` only where it really sits inside such a unit. A person can be `member-of` a
 unit and a work system at once (a list).
 
+### Agreements along `contributes-to`
+
+A work system works by its own agreements **and by those of every work system it
+contributes to**, up the `contributes-to` chain to the top (format 1.14.0). An agreement
+that a higher work system made for itself — its `for-domain` names that work system, or its
+`agreement-of` is that work system as a bare `[[entity]]` — also concerns everything that
+feeds into it.
+
+- **Only along `contributes-to`.** `member-of` passes nothing on: belonging to a unit is
+  structure, the agreements follow the flow.
+- **Two parents, both chains.** A work system that contributes to two others works by the
+  agreements of both; each agreement counts once. A cycle ends the walk.
+- **A position stays a position.** An agreement anchored to a board position or a route
+  stage up the chain binds the work done there, not every contributor.
+- **Always in addition.** Nothing lower down cancels or replaces an agreement from above; a
+  work system may agree on something stricter for itself. When two contradict each other, a
+  reader shows both, each with the work system it comes from, and does not decide between
+  them: a contradiction is something for the people involved to talk about.
+- **Agreements only.** Mandates stay with their holder; a work system's
+  `## Key Responsibilities` are not passed down.
+
+How a tool presents the agreements from above (in full, as links, marked with their origin)
+is its own business.
+
 ## Work systems are marked on `unit-type`
 
 `unit` is the base structural type. **A unit is a work system when its `unit-type`
@@ -773,6 +797,13 @@ Anchors are written once, from each entity outward; `around:` reads them back fr
 point. An org chart with `around: self` in a person's file shows that person's line; the
 change trail with `around: self` in a decision record shows where the decision came from
 and where its agreements landed. Same files, read from a different place.
+
+**Radius** is how far a view reaches around its center, counted in that view's steps:
+`0` is only the center, `inf` everything. Each view names its step — the org chart a
+reporting line, the topology a relationship hop between work systems, the units view a
+`member-of` step, the change trail a link of the ladder — and may count directions separately (`up`, `down`,
+`lateral`). A tool that shows the organization from a center uses the word the same way
+and says what its step is.
 
 ## Embedded DSL fences
 

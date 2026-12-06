@@ -6,6 +6,27 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-06 (draft, branch subsidiarity-radius)
+
+Format: 1.14.0
+
+- **Agreements pass down `contributes-to`.** A work system works by its own agreements and
+  by those every work system up its `contributes-to` chain made for itself. Two parents:
+  both chains, each agreement once; a cycle ends the walk. Position-anchored agreements
+  stay at their position; mandates stay with their holder. Always in addition: nothing
+  lower down cancels an agreement from above; contradictions are shown with their origin,
+  not resolved. Thomas, 2026-12-06 ("Die Gesamtregeln sind die des aktuellen Systems und
+  aller nach dem Contributes-to-Pfad entlanggehenden Arbeitssysteme"); edges agreed with
+  the Lib. Minor: existing agreements gain a reading.
+- **Radius, one meaning.** How far a view reaches around its center, in that view's
+  steps; `0` only the center, `inf` everything. The four inferred views already use it so;
+  a tool that shows the organization from a center uses the word the same way and names
+  its step. Thomas, 2026-12-06 ("Ja, passt so.").
+  Contract 1.14 (unchanged apart from the version), guide 1.14, plugin 0.31.0.
+  Host impact: `conventions.md` › Structure vs. flow › Agreements along `contributes-to`
+  (new), Anchors and around (Radius); `contracts/1.14.json`, `contracts/1.14.guide.md`.
+  Readers that brief a work system add the agreements from above.
+
 ## 2026-12-04
 
 Format: 1.13.3
