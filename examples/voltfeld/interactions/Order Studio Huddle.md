@@ -3,7 +3,7 @@ type: interaction
 interaction-type: routine
 for-domain: "[[Order to Delivery]]"
 interaction-of:
-  - "[[Order Studio Board]]#Order Studio::in"
+  - "[[Order Studio Board]]#dwsd.board::in"
 start: "2026-10-01T08:30:00"
 end: "2026-10-01T08:45:00"
 rrule: "RRULE:FREQ=DAILY;BYDAY=MO,TU,WE,TH,FR"

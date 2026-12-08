@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Portfolio]]"
 interaction-of:
-  - "[[Portfolio Board]]#Portfolio::in"
+  - "[[Portfolio Board]]#dwsd.board::in"
   - "[[Portfolio]]"
 start: "2026-10-06T14:00:00"
 end: "2026-10-06T15:30:00"
@@ -39,7 +39,7 @@ yield and ramp status from the [[Manufacturing Board]]; pipeline from [[Sales]].
 
 | Name                                 | Outcome                                       | Interaction of                                                   |
 |--------------------------------------|-----------------------------------------------|------------------------------------------------------------------|
-| Epic review                          | status and decisions per epic in flight       | [[Portfolio Board]]#Portfolio/col:Implementing::in               |
+| Epic review                          | status and decisions per epic in flight       | [[Portfolio Board]]/col:Implementing::in               |
 | PI results from the train            | predictability and scope changes understood   | [[Epic Route]]/stage:Feature @ Train::after                      |
-| Volume and ramp plan with the plant  | ramp dates set for the next release           | [[Manufacturing Board]]#Manufacturing/col:Ramp::in               |
-| Funnel review                        | epics into Reviewing, or dropped              | [[Portfolio Board]]#Portfolio/col:Funnel::in                     |
+| Volume and ramp plan with the plant  | ramp dates set for the next release           | [[Manufacturing Board]]/col:Ramp::in               |
+| Funnel review                        | epics into Reviewing, or dropped              | [[Portfolio Board]]/col:Funnel::in                     |

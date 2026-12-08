@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Charger ART]]"
 interaction-of:
-  - "[[Charger ART Board]]#Charger ART::in"
+  - "[[Charger ART Board]]#dwsd.board::in"
   - "[[Charger ART]]"
 start: "2026-09-23T09:00:00"
 end: "2026-09-23T16:00:00"
@@ -40,6 +40,6 @@ an item that reached outside the train.
 
 | Name                          | Outcome                                           | Interaction of                                                                           |
 |-------------------------------|---------------------------------------------------|------------------------------------------------------------------------------------------|
-| PI system demo                | the whole PI's increment shown                    | [[Charger ART Board]]#Charger ART/lane:Feature/group:Release/col:Demoed::in              |
-| Quantitative measurement      | predictability and flow metrics for the PI        | [[Charger ART Board]]#Charger ART::in                                                    |
-| Problem-solving workshop      | root causes and improvement items with owners     | [[Charger ART Board]]#Charger ART/lane:Feature/group:Preparation/col:Program Backlog::before |
+| PI system demo                | the whole PI's increment shown                    | [[Charger ART Board]]/lane:Feature/group:Release/col:Demoed::in              |
+| Quantitative measurement      | predictability and flow metrics for the PI        | [[Charger ART Board]]#dwsd.board::in                                                    |
+| Problem-solving workshop      | root causes and improvement items with owners     | [[Charger ART Board]]/lane:Feature/group:Preparation/col:Program Backlog::before |

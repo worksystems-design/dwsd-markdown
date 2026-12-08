@@ -5,7 +5,7 @@ status: active
 for-domain: "[[Order to Delivery]]"
 bound-to:
   - "[[Customer Order Route]]/stage:order @ ERP::in"
-  - "[[Order Studio Board]]#Order Studio/col:Flagged::before"
+  - "[[Order Studio Board]]/col:Flagged::before"
 description: Watches every order in the ERP, flags the ones that will not go through, prepares each case with what is missing and the options, and groups reason codes for the monthly review.
 tags: [factory-studio]
 created_at: "2026-10-11"

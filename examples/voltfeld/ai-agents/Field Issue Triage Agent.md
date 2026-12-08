@@ -4,7 +4,7 @@ platform: internal-assistant
 status: active
 for-domain: "[[Connectivity]]"
 bound-to:
-  - "[[Charger ART Board]]#Charger ART/lane:Field Issue/col:Triage::before"
+  - "[[Charger ART Board]]/lane:Field Issue/col:Triage::before"
   - "[[Field Service]]"
 description: Clusters incoming field reports and telemetry into candidate issues with a proposed severity and suspected subsystem, ahead of the weekly triage.
 created_at: "2026-10-10"

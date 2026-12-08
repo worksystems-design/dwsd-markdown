@@ -5,9 +5,9 @@ start: "2026-05-25T05:30:00"
 end: "2026-05-25T06:15:00"
 rrule: "RRULE:FREQ=DAILY"
 interaction-of:
-  - "[[Bakehouse Production Board]]#Bakehouse Production/col:Ready-for-Dispatch::in"
-  - "[[Market Street Shop Board]]#Market Street Shop/col:Incoming::in"
-  - "[[Station Road Shop Board]]#Station Road Shop/col:Incoming::in"
+  - "[[Bakehouse Production Board]]/col:Ready-for-Dispatch::in"
+  - "[[Market Street Shop Board]]/col:Incoming::in"
+  - "[[Station Road Shop Board]]/col:Incoming::in"
 created_at: "2026-05-24"
 ---
 

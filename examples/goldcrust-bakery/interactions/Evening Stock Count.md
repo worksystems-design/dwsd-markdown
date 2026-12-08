@@ -5,8 +5,8 @@ start: "2026-05-25T18:30:00"
 end: "2026-05-25T18:45:00"
 rrule: "RRULE:FREQ=DAILY"
 interaction-of:
-  - "[[Market Street Shop Board]]#Market Street Shop/col:Reorder::in"
-  - "[[Station Road Shop Board]]#Station Road Shop/col:Reorder::in"
+  - "[[Market Street Shop Board]]/col:Reorder::in"
+  - "[[Station Road Shop Board]]/col:Reorder::in"
   - "[[Daily Replenishment Flow]]/stage:order @ Shops::before"
 created_at: "2026-06-28"
 ---

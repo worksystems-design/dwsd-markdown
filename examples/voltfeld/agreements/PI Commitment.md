@@ -2,7 +2,7 @@
 type: agreement
 agreement-type: work
 for-domain: "[[Charger ART]]"
-agreement-of: "[[Charger ART Board]]#Charger ART/lane:Feature/group:In PI::in"
+agreement-of: "[[Charger ART Board]]/lane:Feature/group:In PI::in"
 version: "1.0"
 decision_date: "2026-01-12"
 review_date: "2027-01-11"

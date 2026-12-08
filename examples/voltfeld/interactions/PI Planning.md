@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Charger ART]]"
 interaction-of:
-  - "[[Charger ART Board]]#Charger ART::in"
+  - "[[Charger ART Board]]#dwsd.board::in"
   - "[[Charger ART]]"
 start: "2026-09-24T09:00:00"
 end: "2026-09-25T17:00:00"
@@ -43,9 +43,9 @@ times for long-lead parts and tooling — [[Supply Chain]] is not in the room, a
 
 | Name                                          | Outcome                                             | Interaction of                                                                              |
 |-----------------------------------------------|-----------------------------------------------------|---------------------------------------------------------------------------------------------|
-| Business context and PI vision                | shared priorities; the epics in play                | [[Portfolio Board]]#Portfolio/col:Implementing::in                                          |
-| Architecture vision and runway                | runway items the features need                      | [[Charger ART Board]]#Charger ART/lane:Feature/group:Preparation/col:Refined::in            |
-| Team breakouts: features into stories         | draft PI objectives per team                        | [[Wallbox Board]]#Wallbox/col:PI Backlog::in                                         |
-| Dependency board                              | cross-team dependencies with owners and dates       | [[Charger ART Board]]#Charger ART/lane:Feature/group:In PI/col:Implementing::before         |
-| Management review and problem solving         | scope adjusted overnight                            | [[Charger ART Board]]#Charger ART::in                                                       |
+| Business context and PI vision                | shared priorities; the epics in play                | [[Portfolio Board]]/col:Implementing::in                                          |
+| Architecture vision and runway                | runway items the features need                      | [[Charger ART Board]]/lane:Feature/group:Preparation/col:Refined::in            |
+| Team breakouts: features into stories         | draft PI objectives per team                        | [[Wallbox Board]]/col:PI Backlog::in                                         |
+| Dependency board                              | cross-team dependencies with owners and dates       | [[Charger ART Board]]/lane:Feature/group:In PI/col:Implementing::before         |
+| Management review and problem solving         | scope adjusted overnight                            | [[Charger ART Board]]#dwsd.board::in                                                       |
 | Business value and confidence vote            | committed PI objectives                             | [[Epic Route]]/stage:Epic @ Train::in                                                       |

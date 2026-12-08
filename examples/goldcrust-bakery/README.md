@@ -1,6 +1,6 @@
 ---
 type: readme
-dwsd-format: "1.6.0"
+dwsd-format: "1.10.0"
 ---
 
 # Goldcrust Bakery

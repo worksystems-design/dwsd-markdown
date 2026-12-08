@@ -3,7 +3,7 @@ type: interaction
 interaction-type: review
 for-domain: "[[HW Base]]"
 interaction-of:
-  - "[[HW Base Board]]#HW Base/group:Verification/col:DFM Check::in"
+  - "[[HW Base Board]]/group:Verification/col:DFM Check::in"
   - "[[Manufacturing]]"
 created_at: "2026-10-10"
 ---

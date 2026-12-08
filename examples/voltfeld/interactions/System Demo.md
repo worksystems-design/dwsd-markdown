@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Charger ART]]"
 interaction-of:
-  - "[[Charger ART Board]]#Charger ART/lane:Feature/group:Release/col:Demoed::in"
+  - "[[Charger ART Board]]/lane:Feature/group:Release/col:Demoed::in"
   - "[[Charger ART]]"
 start: "2026-10-08T14:00:00"
 end: "2026-10-08T15:30:00"
@@ -41,7 +41,7 @@ certification findings from [[Marek Novotny]].
 
 | Name                                      | Outcome                                                 | Interaction of                                                                        |
 |-------------------------------------------|---------------------------------------------------------|---------------------------------------------------------------------------------------|
-| Demo the integrated increment              | features shown end to end on the rig                    | [[Charger ART Board]]#Charger ART/lane:Feature/group:Release/col:Demoed::in           |
-| Business Owners accept or challenge        | accepted features move toward certification             | [[Charger ART Board]]#Charger ART/lane:Feature/group:Release/col:Demoed::after        |
-| Release outlook for the plant              | Manufacturing hears the release scope                   | [[Manufacturing Board]]#Manufacturing/col:Release Received::before                    |
+| Demo the integrated increment              | features shown end to end on the rig                    | [[Charger ART Board]]/lane:Feature/group:Release/col:Demoed::in           |
+| Business Owners accept or challenge        | accepted features move toward certification             | [[Charger ART Board]]/lane:Feature/group:Release/col:Demoed::after        |
+| Release outlook for the plant              | Manufacturing hears the release scope                   | [[Manufacturing Board]]/col:Release Received::before                    |
 | Demo results back into the feature         | feature cards current at FL2                            | [[Feature Route]]/stage:story @ Teams::after                                          |

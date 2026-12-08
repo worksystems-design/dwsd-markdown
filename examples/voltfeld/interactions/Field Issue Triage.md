@@ -3,7 +3,7 @@ type: interaction
 interaction-type: review
 for-domain: "[[Charger ART]]"
 interaction-of:
-  - "[[Charger ART Board]]#Charger ART/lane:Field Issue/col:Triage::in"
+  - "[[Charger ART Board]]/lane:Field Issue/col:Triage::in"
   - "[[Field Issue Route]]/stage:issue @ Train::in"
   - "[[Field Service]]"
 start: "2026-09-29T09:00:00"

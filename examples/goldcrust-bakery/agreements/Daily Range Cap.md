@@ -2,7 +2,7 @@
 type: agreement
 agreement-type: work
 for-domain: "[[Bakery Strategy]]"
-agreement-of: "[[Bakery Strategy Board]]#Bakery Strategy/col:Decided::before"
+agreement-of: "[[Bakery Strategy Board]]/col:Decided::before"
 version: "1.0"
 decision_date: "2026-07-19"
 review_date: "2027-01-19"

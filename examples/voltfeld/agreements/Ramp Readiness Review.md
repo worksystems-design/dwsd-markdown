@@ -6,8 +6,8 @@ for-domain:
   - "[[Manufacturing Lead]]"
   - "[[Charger ART]]"
 agreement-of:
-  - "[[Manufacturing Board]]#Manufacturing/col:Fixtures and Instructions::in"
-  - "[[Charger ART Board]]#Charger ART/lane:Feature/group:Release/col:Certified::in"
+  - "[[Manufacturing Board]]/col:Fixtures and Instructions::in"
+  - "[[Charger ART Board]]/lane:Feature/group:Release/col:Certified::in"
   - "[[Feature Route]]/stage:release @ Plant::before"
 derived-from: "[[Production Joins the Train's Planning]]"
 version: "1.0"

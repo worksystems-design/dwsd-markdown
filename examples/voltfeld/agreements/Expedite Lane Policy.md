@@ -3,7 +3,7 @@ type: agreement
 agreement-type: work
 for-domain: "[[Charger ART]]"
 agreement-of:
-  - "[[Charger ART Board]]#Charger ART/lane:Field Issue::in"
+  - "[[Charger ART Board]]/lane:Field Issue::in"
   - "[[Field Issue Route]]/stage:hotfix @ Train::before"
 derived-from: "[[Known Failure Patterns Skip the Weekly Triage]]"
 version: "2.0"

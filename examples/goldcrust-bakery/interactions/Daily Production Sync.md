@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Bakery Operations]]"
 interaction-of:
-  - "[[Bakery Operations Coordination Board]]#Bakery Operations Coordination::in"
+  - "[[Bakery Operations Coordination Board]]#dwsd.board::in"
   - "[[Bakery Operations]]"
 start: "2026-05-25T13:30:00"
 end: "2026-05-25T13:45:00"
@@ -38,9 +38,9 @@ so far from both shops, and any known events for tomorrow.
 
 | Name                               | Outcome                              | Interaction of                                                                  |
 |------------------------------------|--------------------------------------|---------------------------------------------------------------------------------|
-| Pull together the shops' demand    | one shared demand picture            | [[Bakery Operations Coordination Board]]#Bakery Operations Coordination/lane:Daily Replenishment Order/col:Demand-In::in |
-| Frame tomorrow's bake plan         | agreed priorities and capacity       | [[Bakery Operations Coordination Board]]#Bakery Operations Coordination/lane:Daily Replenishment Order/col:Planned::in   |
-| Hand the plan to the Bakehouse     | next-day plan in production          | [[Bakehouse Production Board]]#Bakehouse Production/col:Backlog::in              |
-| Check the morning dispatch cleared | dispatch status confirmed                | [[Bakehouse Production Board]]#Bakehouse Production/col:Ready-for-Dispatch::in   |
+| Pull together the shops' demand    | one shared demand picture            | [[Bakery Operations Coordination Board]]/lane:Daily Replenishment Order/col:Demand-In::in |
+| Frame tomorrow's bake plan         | agreed priorities and capacity       | [[Bakery Operations Coordination Board]]/lane:Daily Replenishment Order/col:Planned::in   |
+| Hand the plan to the Bakehouse     | next-day plan in production          | [[Bakehouse Production Board]]/col:Backlog::in              |
+| Check the morning dispatch cleared | dispatch status confirmed                | [[Bakehouse Production Board]]/col:Ready-for-Dispatch::in   |
 | Lift dispatch status into the order world | FL2 order cards current         | [[Daily Replenishment Flow]]/stage:dispatch @ Bakehouse::after                   |
-| Flag capacity or supply risks      | risks with owners                    | [[Bakehouse Production Board]]#Bakehouse Production/col:Mixing-Proofing::in      |
+| Flag capacity or supply risks      | risks with owners                    | [[Bakehouse Production Board]]/col:Mixing-Proofing::in      |

@@ -3,7 +3,7 @@ type: agreement
 agreement-type: work
 for-domain: "[[Bakehouse]]"
 agreement-of:
-  - "[[Bakehouse Production Board]]#Bakehouse Production/col:Ready-for-Dispatch::in"
+  - "[[Bakehouse Production Board]]/col:Ready-for-Dispatch::in"
   - "[[Daily Replenishment Flow]]/stage:dispatch @ Bakehouse::after"
 version: "1.0"
 decision_date: "2026-05-26"

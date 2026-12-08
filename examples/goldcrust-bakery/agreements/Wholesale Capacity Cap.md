@@ -3,7 +3,7 @@ type: agreement
 agreement-type: work
 for-domain: "[[Bakery Operations]]"
 agreement-of:
-  - "[[Bakery Operations Coordination Board]]#Bakery Operations Coordination/lane:Wholesale Contract::in"
+  - "[[Bakery Operations Coordination Board]]/lane:Wholesale Contract::in"
   - "[[Wholesale]]"
   - "[[Wholesale Contract Route]]/stage:standing-order @ Coordination::before"
 version: "1.0"

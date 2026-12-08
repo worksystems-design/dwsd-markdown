@@ -4,7 +4,7 @@ platform: cad-assistant
 status: active
 for-domain: "[[HW Base]]"
 bound-to:
-  - "[[HW Base Board]]#HW Base/group:Verification::in"
+  - "[[HW Base Board]]/group:Verification::in"
   - "[[Bastian Lorenz]]"
 description: Runs design-for-manufacturing rules on every drawing entering Verification and drafts the findings list for the DFM Review.
 created_at: "2026-10-10"

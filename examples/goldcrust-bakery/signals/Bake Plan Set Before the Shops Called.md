@@ -2,7 +2,7 @@
 type: signal
 observes:
   - "[[Bakehouse]]"
-  - "[[Bakehouse Production Board]]#Bakehouse Production/col:Mise-en-Place::before"
+  - "[[Bakehouse Production Board]]/col:Mise-en-Place::before"
 created_at: "2026-05-11"
 ---
 

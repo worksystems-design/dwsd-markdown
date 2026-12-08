@@ -4,7 +4,7 @@ for-domain:
   - "[[Market Street Shop Manager]]"
   - "[[Station Road Shop Manager]]"
 delegator: "[[Mara Holt]]"
-mandate-of: "[[Bakery Operations Coordination Board]]#Bakery Operations Coordination::in"
+mandate-of: "[[Bakery Operations Coordination Board]]#dwsd.board::in"
 version: "1.0"
 decision_date: "2026-05-20"
 review_date: "2026-10-20"

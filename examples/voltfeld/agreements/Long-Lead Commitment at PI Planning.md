@@ -6,8 +6,8 @@ for-domain:
   - "[[HW Base]]"
   - "[[Production Liaison]]"
 agreement-of:
-  - "[[Charger ART Board]]#Charger ART/lane:Feature/group:Preparation::in"
-  - "[[HW Base Board]]#HW Base/group:Release/col:Tooling Released::before"
+  - "[[Charger ART Board]]/lane:Feature/group:Preparation::in"
+  - "[[HW Base Board]]/group:Release/col:Tooling Released::before"
   - "[[Supply Chain]]"
 derived-from: "[[Production Joins the Train's Planning]]"
 version: "1.0"

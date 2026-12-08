@@ -3,7 +3,7 @@ type: interaction
 interaction-type: meeting
 for-domain: "[[Charger ART]]"
 interaction-of:
-  - "[[Charger ART Board]]#Charger ART/lane:Feature/group:In PI::in"
+  - "[[Charger ART Board]]/lane:Feature/group:In PI::in"
   - "[[Charger ART]]"
 start: "2026-09-30T10:00:00"
 end: "2026-09-30T10:45:00"
@@ -40,8 +40,8 @@ PI planning, and the rig schedule from [[System Integration]].
 
 | Name                                   | Outcome                                                   | Interaction of                                                                           |
 |----------------------------------------|-----------------------------------------------------------|------------------------------------------------------------------------------------------|
-| Where is each feature                  | current picture per team                                  | [[Charger ART Board]]#Charger ART/lane:Feature/group:In PI/col:Implementing::in          |
-| Dependencies and integration dates     | slipped dates raised with owners                          | [[Charger ART Board]]#Charger ART/lane:Feature/group:In PI/col:Integrating::before       |
-| Platform pull conflicts                | sequence agreed between the platforms and product lines   | [[HW Base Board]]#HW Base/group:Design/col:Detailed Design::in                           |
+| Where is each feature                  | current picture per team                                  | [[Charger ART Board]]/lane:Feature/group:In PI/col:Implementing::in          |
+| Dependencies and integration dates     | slipped dates raised with owners                          | [[Charger ART Board]]/lane:Feature/group:In PI/col:Integrating::before       |
+| Platform pull conflicts                | sequence agreed between the platforms and product lines   | [[HW Base Board]]/group:Design/col:Detailed Design::in                           |
 | Lift story status into the feature     | FL2 feature cards current                                 | [[Feature Route]]/stage:story @ Teams::after                                             |
-| Risks to the PI objectives             | risks owned, accepted or escalated                        | [[Charger ART Board]]#Charger ART::in                                                    |
+| Risks to the PI objectives             | risks owned, accepted or escalated                        | [[Charger ART Board]]#dwsd.board::in                                                    |

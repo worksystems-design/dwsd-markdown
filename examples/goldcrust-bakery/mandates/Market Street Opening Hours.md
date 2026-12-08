@@ -2,7 +2,7 @@
 type: mandate
 for-domain: "[[Market Street Site Lead]]"
 delegator: "[[Market Street Shop Manager]]"
-mandate-of: "[[Market Street Shop Board]]#Market Street Shop::in"
+mandate-of: "[[Market Street Shop Board]]#dwsd.board::in"
 version: "1.0"
 decision_date: "2026-10-22"
 review_date: "2027-04-22"

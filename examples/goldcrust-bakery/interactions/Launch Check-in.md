@@ -6,8 +6,8 @@ start: "2026-07-23T14:00:00"
 end: "2026-07-23T14:30:00"
 rrule: "RRULE:FREQ=WEEKLY;BYDAY=TH"
 interaction-of:
-  - "[[Bakery Operations Coordination Board]]#Bakery Operations Coordination/lane:New Shop Launch/col:In-Prep::in"
-  - "[[Bakery Strategy Board]]#Bakery Strategy/col:In-Flight::in"
+  - "[[Bakery Operations Coordination Board]]/lane:New Shop Launch/col:In-Prep::in"
+  - "[[Bakery Strategy Board]]/col:In-Flight::in"
   - "[[New Shop Launch Route]]/stage:shop-launch @ Coordination::in"
 created_at: "2026-07-19"
 ---

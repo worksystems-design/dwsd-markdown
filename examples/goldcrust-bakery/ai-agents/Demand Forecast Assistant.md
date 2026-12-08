@@ -4,7 +4,7 @@ platform: internal-assistant
 status: active
 for-domain: "[[Bakehouse]]"
 bound-to:
-  - "[[Bakehouse Production Board]]#Bakehouse Production/col:Backlog::in"
+  - "[[Bakehouse Production Board]]/col:Backlog::in"
   - "[[Mara Holt]]"
   - "[[Bakehouse]]"
 description: Suggests next-day quantities from recent sell-through and weather.

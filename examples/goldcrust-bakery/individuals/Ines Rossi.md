@@ -14,7 +14,7 @@ that feeds the next-day [[Daily Replenishment Order]]. She also holds the
 
 | Name                                                       | Mandate of                                                          |
 |------------------------------------------------------------|---------------------------------------------------------------------|
-| Count the evening stock every day and pass it to the reorder | [[Market Street Shop Board]]#Market Street Shop/col:Reorder::before |
+| Count the evening stock every day and pass it to the reorder | [[Market Street Shop Board]]/col:Reorder::before |
 
 ## In context
 

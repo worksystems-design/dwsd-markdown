@@ -4,7 +4,7 @@ platform: internal-assistant
 status: active
 for-domain: "[[System Integration]]"
 bound-to:
-  - "[[Charger ART Board]]#Charger ART/lane:Feature/group:Release::in"
+  - "[[Charger ART Board]]/lane:Feature/group:Release::in"
   - "[[Marek Novotny]]"
 description: Compiles release notes, the certification evidence index and the production hand-over package from the PI's released features.
 created_at: "2026-10-10"

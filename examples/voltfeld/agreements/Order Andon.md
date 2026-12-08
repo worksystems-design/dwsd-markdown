@@ -3,7 +3,7 @@ type: agreement
 agreement-type: work
 for-domain: "[[Order to Delivery]]"
 agreement-of:
-  - "[[Order Studio Board]]#Order Studio/col:Flagged::in"
+  - "[[Order Studio Board]]/col:Flagged::in"
   - "[[Customer Order Route]]/stage:case @ Studio::before"
 tags: [factory-studio]
 version: "1.0"
