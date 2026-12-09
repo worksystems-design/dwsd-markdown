@@ -54,8 +54,8 @@ one anchor):
 
 | Name         | Outcome             | Interaction of                                |
 |--------------|---------------------|-----------------------------------------------|
-| What's done? | Items moved to Done | [[Sprint Board]]#Sprint Board/col:Done::in    |
-| Where stuck? | Blockers visible    | [[Sprint Board]]#Sprint Board/col:Blocked::in |
+| What's done? | Items moved to Done | [[Sprint Board]]/col:Done::in    |
+| Where stuck? | Blockers visible    | [[Sprint Board]]/col:Blocked::in |
 ```
 
 Each row's locator may be **relative** (`#col:Done::in` or `col:Done::in`, no `[[file]]`) —
@@ -120,14 +120,14 @@ A meeting that anchors its interactions to board positions uses the **table form
 type: interaction
 interaction-type: meeting
 for-domain: "[[Standard Production]]"
-interaction-of: "[[Sprint Board]]#Sprint Board::in"
+interaction-of: "[[Sprint Board]]#dwsd.board::in"
 ---
 ## Interactions
 
 | Name         | Outcome             | Interaction of                                |
 |--------------|---------------------|-----------------------------------------------|
-| What's done? | Items moved to Done | [[Sprint Board]]#Sprint Board/col:Done::in    |
-| Where stuck? | Blockers visible    | [[Sprint Board]]#Sprint Board/col:Blocked::in |
+| What's done? | Items moved to Done | [[Sprint Board]]/col:Done::in    |
+| Where stuck? | Blockers visible    | [[Sprint Board]]/col:Blocked::in |
 ```
 
 `interactions/3P Coordination.mw`:

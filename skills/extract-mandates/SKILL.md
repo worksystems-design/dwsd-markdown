@@ -31,7 +31,7 @@ in Claude Code) is the **holder**: every mandate you find in it is the holder's 
    vague sentence into a rule; quote it as vague.
 3. **Find where each one hangs**, only when the files say so: a board column, a route
    stage, a meeting, a work system. Write it as an absolute locator
-   (`[[Board]]#Board Name/col:Column::in`); take column and lane names from the board's
+   (`[[Board]]/col:Column::in`); take column and lane names from the board's
    fence, not from memory. Unsure → leave `Mandate of` empty. A row without a locator is
    still a mandate; it just shows no chip.
 4. **Mandates that already have a file** (a `type: mandate` the prose links): one row with

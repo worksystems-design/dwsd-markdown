@@ -711,7 +711,7 @@ drawn.
 |----------------------------------------------------|-----------------------------------------|
 | Decide who else holds a key                        |                                         |
 | Set the back-door delivery slot with [[Deliveries]] |                                        |
-| Pull the next batch when the shelf runs low        | [[Shop Board]]#Shop/col:Reorder::before |
+| Pull the next batch when the shelf runs low        | [[Shop Board]]/col:Reorder::before |
 | [[Market Street Opening Hours]]                    |                                         |
 ```
 

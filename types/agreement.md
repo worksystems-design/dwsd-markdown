@@ -12,7 +12,7 @@
 | `type` | yes | `agreement` | Entity type |
 | `agreement-type` | yes | `organizational` \| `work` | What it governs — see *Kinds* below |
 | `for-domain` / `for_domain` | no | wikilink or list | The **domain** — a work system, a role or a unit — it is scoped to — points *up*. Naming a role lands the agreement on every keeper of that role |
-| `agreement-of` | no | board locator or list (or a bare `[[entity]]` — a work system, a unit or a person) | The **board (position)** it is of — points *into the detail*, e.g. `[[Sprint Board]]#Sprint Board/col:Doing::in`. Coexists with `for-domain` |
+| `agreement-of` | no | board locator or list (or a bare `[[entity]]` — a work system, a unit or a person) | The **board (position)** it is of — points *into the detail*, e.g. `[[Sprint Board]]/col:Doing::in`. Coexists with `for-domain` |
 | `derived-from` | no | wikilink | What it emerged from — the [ODR](organizational-decision-record.md) it operationalizes, or the [`proposal`](proposal.md) it was consented from. The [shared emergence key](../conventions.md#derived-from--the-shared-emergence-key) (metadata) |
 | `version` | no | string | Version of the agreement, e.g. `1.2` |
 | `decision_date` | no | date | When this version was decided |
@@ -42,7 +42,7 @@ Both kinds share the body structure below.
   Points *up*. A role as domain puts the agreement on every keeper of that role (one
   mandate, two location roles → both shop managers).
 - **`agreement-of`** — the **board (position)** the agreement is of: a board **locator**
-  `[[Board]]#BoardName/col:Column::in` (or `[[Board]]#BoardName::in` for the whole board).
+  `[[Board]]/col:Column::in` (or `[[Board]]#dwsd.board::in` for the whole board).
   Points *into the detail*. Value-polymorphic: a bare `[[entity]]` — a work system, a unit
   or a person (a personal working agreement) — anchors to that entity instead, wherever it
   is drawn. It may also name a **route stage**
@@ -88,7 +88,7 @@ The **Appendix** groups three subsections:
 type: agreement
 agreement-type: work
 for-domain: "[[Strategic Direction]]"   # the work system (up)
-agreement-of: "[[Strategy Board]]#Strategy Board/col:Doing::in"   # the board position it's of
+agreement-of: "[[Strategy Board]]/col:Doing::in"   # the board position it's of
 version: "1.2"
 decision_date: "2026-05-11"
 review_date: "2026-08-11"

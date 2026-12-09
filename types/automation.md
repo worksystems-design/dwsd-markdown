@@ -36,7 +36,7 @@ platform: issue tracker
 description: Moves an order to Ready when stock is confirmed
 status: active
 for-domain: "[[Customer Support]]"
-bound-to: "[[Support Board]]#Support Board/col:Ready::before"
+bound-to: "[[Support Board]]/col:Ready::before"
 ---
 ```
 

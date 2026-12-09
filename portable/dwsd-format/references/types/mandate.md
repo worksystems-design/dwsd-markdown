@@ -49,7 +49,7 @@ Free Markdown beyond that. The body structure is a recommendation.
 type: mandate
 for-domain: "[[Market Street Site Lead]]"
 delegator: "[[Market Street Shop Manager]]"
-mandate-of: "[[Market Street Shop Board]]#Market Street Shop::in"
+mandate-of: "[[Market Street Shop Board]]#dwsd.board::in"
 created_at: "2026-10-22"
 ---
 

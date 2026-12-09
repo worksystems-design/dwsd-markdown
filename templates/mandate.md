@@ -2,7 +2,7 @@
 type: mandate
 for-domain: "[[]]"       # the holder, when a role, unit or work system (up)
 delegator: "[[]]"        # who handed it over and can change it alone
-mandate-of: "[[Board]]#Board Name/col:Column::in" # where it hangs (the chip; optional)
+mandate-of: "[[Board]]/col:Column::in" # where it hangs (the chip; optional)
 version: "1.0"
 decision_date: "2026-01-01"
 review_date: "2026-04-01"

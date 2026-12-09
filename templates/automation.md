@@ -4,7 +4,7 @@ platform: ""             # what it runs on
 description: ""
 status: active           # active | deactivated | …
 for-domain: "[[]]"       # the work system, role or unit it belongs to
-bound-to: "[[]]"         # where it acts: [[Board]]#BoardName/col:Column::in, or a bare [[entity]]
+bound-to: "[[]]"         # where it acts: [[Board]]/col:Column::in, or a bare [[entity]]
 ---
 # <Automation name>
 

@@ -2,7 +2,7 @@
 type: interaction
 interaction-type: bilateral       # meeting | conversation | bilateral | …
 for-domain: "[[]]"                # the work system it is scoped to (up)
-interaction-of: "[[Board]]#Board Name/col:Column::in"   # board position (detail) — or [[Board]]#Board Name::in for the whole board
+interaction-of: "[[Board]]/col:Column::in"   # board position (detail) — or [[Board]]#dwsd.board::in for the whole board
 # trigger: "what sets it off"     # optional — an event-driven interaction without start / rrule
 ---
 ## Purpose

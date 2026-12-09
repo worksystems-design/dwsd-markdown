@@ -19,7 +19,7 @@
 | `description` | no | string | What the agent is / does |
 | `status` | no | `active` \| `deactivated` \| … | Lifecycle (e.g. `deactivated` when switched off) |
 | `for-domain` / `for_domain` | no | wikilink or list | The domain — a work system, a role or a unit — the agent belongs to (as for a role). Naming a role lands the agent on every keeper of that role |
-| `bound-to` | no | board locator or list (or a bare `[[entity]]` — a work system, a unit or a person) | Where the agent's surface appears — a board-position anchor, the same locator as `interaction-of` / `agreement-of` (e.g. `[[Board]]#BoardName/col:Column::in`), or the entity whose box carries the agent. Preliminary convention, to be revisited. |
+| `bound-to` | no | board locator or list (or a bare `[[entity]]` — a work system, a unit or a person) | Where the agent's surface appears — a board-position anchor, the same locator as `interaction-of` / `agreement-of` (e.g. `[[Board]]/col:Column::in`), or the entity whose box carries the agent. Preliminary convention, to be revisited. |
 
 Plus the shared optionals from [conventions](../conventions.md).
 
@@ -40,7 +40,7 @@ description: Rovo agent surfacing on a board column
 status: active
 for-domain: "[[Customer Support]]"
 bound-to:
-  - "[[Support Board]]#Support Board/col:Triage::in"
+  - "[[Support Board]]/col:Triage::in"
 ---
 ```
 
@@ -59,7 +59,7 @@ bound-to:
 - An ai-agent is really a **surface**: use `bound-to` when it appears at a specific point
   in the workflow (a board column), and/or `for-domain` for the work system it belongs to.
 - `bound-to` is a **board-position anchor** and uses the same board **locator** as
-  `interaction-of` / `agreement-of` (`[[Board]]#BoardName/col:Column::in`), so it resolves and
+  `interaction-of` / `agreement-of` (`[[Board]]/col:Column::in`), so it resolves and
   renders as a link. Value-polymorphic like them: a bare `[[entity]]` — a work system, a unit
   or a person — puts the agent on that entity's box wherever it is drawn. This preliminary
   convention is still being settled.
