@@ -81,6 +81,29 @@ The **Appendix** groups three subsections:
 - `### Previous Versions` — version history
 - `### References` — links to related entities (`[[…]]`) and external documents
 
+### Steps — when the agreement is a fixed procedure
+
+A `work` agreement that people follow the same way each time (a standard, an SOP) may
+carry its steps in an optional `### Steps` under `## Description`: a numbered list, one
+step per line, with a short *why* where one is known. A Mermaid `flowchart` may stand next
+to it to show the same steps; **the list is the source**, the picture only shows it. An
+[`automation`](automation.md) carries its fixed steps the same way. Which one holds a
+procedure depends on who carries it out: people → this agreement; a system by fixed rules
+→ an automation; work across several work systems → a [`flight-route`](flight-route.md).
+
+````markdown
+### Steps
+
+1. Weigh the dough — the recipe is tuned to grams, not volume.
+2. Proof for 45 min at 26 °C.
+3. Second pair of eyes before the oven — catches a missed proof.
+
+```mermaid
+flowchart LR
+  A[Weigh] --> B[Proof 45 min] --> C[Check] --> D[Bake]
+```
+````
+
 ## Example
 
 ```markdown

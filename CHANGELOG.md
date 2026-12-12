@@ -6,6 +6,19 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-12
+
+- **A fixed procedure has a place for its steps.** A `work` agreement (people follow it)
+  and an automation (a system runs it) may carry an optional `### Steps`: a numbered list
+  with a short *why* where known, and a Mermaid `flowchart` next to it; the list is the
+  source, the picture shows it. Who carries out the procedure decides where it goes
+  (people → agreement, a system → automation, several work systems → flight route). No
+  new container and no format change: an optional body section, the picture already
+  allowed. Thomas, 2026-12-12 (for Frankly's scribe mode: "anschickt, einen Ablaufplan mit
+  Mermaid zu zeichnen"); agreed with Plays. Plugin 0.31.3.
+  Host impact: `types/agreement.md` › Body (Steps), `types/automation.md` › Body;
+  templates. Nothing to re-read in tools.
+
 ## 2026-12-06
 
 Format: 1.14.0

@@ -20,6 +20,10 @@ review_date: "2026-04-01"
 
 <What the agreement actually says — rules, flow, SLAs.>
 
+### Steps
+
+1. <Step> — <why, where known. Optional: only for a fixed procedure people follow; delete otherwise. A Mermaid flowchart may follow the list.>
+
 ## Evaluation Criteria
 
 - <How we know it is working.>

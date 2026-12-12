@@ -25,7 +25,11 @@ the rule, workflow or system it is over there.
 
 The body is free text: what starts it (a `## Trigger` section, as on an
 [`interaction`](interaction.md), where it needs more than a sentence), what it does, what it
-leaves to people.
+leaves to people. Its fixed steps may go in an optional `### Steps`: a numbered list with a
+short *why* where one is known, and a Mermaid `flowchart` next to it if a picture helps;
+**the list is the source**, the picture only shows it. Same convention as on a `work`
+[`agreement`](agreement.md#steps--when-the-agreement-is-a-fixed-procedure), which holds the
+procedures people follow.
 
 ## Example
 

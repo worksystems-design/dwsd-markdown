@@ -9,3 +9,8 @@ bound-to: "[[]]"         # where it acts: [[Board]]/col:Column::in, or a bare [[
 # <Automation name>
 
 <What starts it, what it does, what it leaves to people.>
+
+### Steps
+
+1. <Step> — <why, where known. Optional section; a Mermaid flowchart may follow the list.>
+
