@@ -6,6 +6,22 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-13
+
+- **A team, a work system, and the two links between units, said once.** A team is first a
+  social group; whether it runs a work system of its own is a separate matter
+  (`[team, work-system]` or a plain `team`). `contributes-to` is the flow link: a unit's
+  work feeds a work system and it sends delegates into that work system's meetings, in
+  front of its board; a plain team may carry it too (the contract always allowed that).
+  `member-of` is a strong hint at the line organization: governance, reporting, budget.
+  Where a work system is also a department, a team may carry both links to it. The text
+  had said a unit that takes part in flow is a work system, and the guide that a plain
+  unit has only `member-of`; both are corrected. No format change. Thomas, 2026-12-13
+  ("ein Team ist erstmal eigentlich nur eine soziale Gruppe …"), via the App.
+  Guide 1.14 regenerated (8179 B), plugin 0.31.4.
+  Host impact: `conventions.md` › Structure vs. flow, Reserved and descriptive `unit-type`
+  values › team; `types/unit.md` › `contributes-to`; `contracts/1.14.guide.md`.
+
 ## 2026-12-12
 
 - **A fixed procedure has a place for its steps.** A `work` agreement (people follow it)

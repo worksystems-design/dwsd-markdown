@@ -30,7 +30,7 @@ carry more than one value. On top of the bare unit:
 | `unit-type` | no | token **or** list — `team` \| `ART` \| `[team, work-system]` \| … | Kind(s) of unit (open vocabulary). Include `work-system` to mark it a **work system** |
 | `flightlevel` | no | `1` \| `2` \| `3` | Required **when `unit-type` includes `work-system`**; the work system's flight level |
 | `member-of` | no | wikilink | The parent unit / work system this one belongs to in the formal structure (*Aufbauorganisation*) → **structure** |
-| `contributes-to` | no | wikilink | The higher work system this unit feeds |
+| `contributes-to` | no | wikilink | The work system this unit contributes to — its work feeds it, it sends delegates into its meetings (also for a team without a work system of its own) → **flow** |
 
 Plus the shared optionals from [conventions](../conventions.md). A unit that *is* a work
 system also carries the work-system frontmatter (`delegator`, `version`,

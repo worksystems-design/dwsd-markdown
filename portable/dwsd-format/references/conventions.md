@@ -443,23 +443,29 @@ them apart — an entity can sit very differently in each.
 - **`member-of` → structure** (the formal structure of the organization — the
   *Aufbauorganisation*: who or what belongs to which unit). `member-of` expresses
   *membership* in a unit or work system; an **individual or a unit** can be a member. It is
-  not a flow edge.
+  not a flow edge. A unit's `member-of` is a strong hint at a relation in the line
+  organization: governance, reporting, budget.
 
-- **`contributes-to` → flow** (the *Ablauforganisation*: how work flows). A work system's
-  output feeds a higher-level work system.
+- **`contributes-to` → flow** (the *Ablauforganisation*: how work flows). A unit — a work
+  system, or a team that runs none of its own — contributes to a work system: its work
+  feeds it, and it sends delegates into that work system's meetings, in front of its
+  board.
 
 A **`unit`** is the structural grouping: a named grouping that one or more people, teams, or
 other units belong to. It need not be a team — it can be an R&D department, a SAFe ART, or
-any other named unit, and units can nest. A unit that also participates in flow is a work
-system (its `unit-type` includes `work-system`, and it carries a `flightlevel`). See
+any other named unit, and units can nest. A unit that runs its own work system is one (its
+`unit-type` includes `work-system`, and it carries a `flightlevel`); a unit that only
+contributes to another's work system is not. See
 [`types/unit.md`](types/unit.md) and [`types/work-system.md`](types/work-system.md).
 
 The unit tree **need not mirror the topology.** `contributes-to` already says how work
 systems feed each other; `member-of` between work systems that only repeats it adds a
 second copy of the same picture. Cut the units by whatever dimension the organization
-actually groups by — departments, disciplines, sites — and let a work system carry
-`member-of` only where it really sits inside such a unit. A person can be `member-of` a
-unit and a work system at once (a list).
+actually groups by — departments, disciplines, sites — and let a unit carry `member-of`
+only where it really sits inside such a unit. Where a work system is at the same time a
+department — process and line organization in one — a team may carry both links to it:
+`contributes-to` for the work it feeds, `member-of` for where it belongs in the line. A
+person can be `member-of` a unit and a work system at once (a list).
 
 ### Agreements along `contributes-to`
 
@@ -518,9 +524,10 @@ teams, or a team can have none — was considered and dropped for simplicity.
   - **`team`** marks a stable group of people who work together. Its **members** are the
     individuals whose `member-of` names it, and a view may show the team's size as their
     number — the members the org folder models, which can be fewer than the real
-    headcount. Units that are `member-of` a team are not counted. `team` and
-    `work-system` combine freely: `[team, work-system]` is a team that is also a work
-    system; a plain `team` is not.
+    headcount. Units that are `member-of` a team are not counted. A team is first a social
+    group; whether it runs a work system of its own is a separate matter. If it does, it
+    is `[team, work-system]`; if not, a plain `team`, which may still `contributes-to` the
+    work system it sends delegates to.
 - **Descriptive** — every other value: `site`, `department`, `company`, `ART`, `Werk`, …
   An open vocabulary in the author's words and language. No tool derives anything from
   it. Views show it **exactly as written** — no capitalization, no label lookup — so an
