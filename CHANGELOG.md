@@ -10,12 +10,13 @@ An entry that changes the format names the new format version on a `Format: x.y.
 
 Format: 1.15.0
 
-- **A helping team works by the agreements of the work system it helps.** A `team` that
+- **A team without a work system of its own works by the agreements of the one it
+  contributes to.** A `team` that
   runs no work system of its own and `contributes-to` one has no governance of its own; the
   agreements of that work system and of everything above it apply to it, its own come in
   addition. The 1.14 rule had named work systems only. Minor: a plain team with
   `contributes-to` gains a reading. Thomas, 2026-12-13 ("Kein eigenes Arbeitssystem heißt
-  keine eigene Governance für das Team. Man kann es auch Helping Team nennen. Also ja, die
+  keine eigene Governance für das Team. … Also ja, die
   Agreements des entspr. Arbeitssystems gelten"). Contract 1.15 (version only), guide 1.15
   (8179 B), plugin 0.32.0.
   Host impact: `conventions.md` › Agreements along `contributes-to`, Reserved and

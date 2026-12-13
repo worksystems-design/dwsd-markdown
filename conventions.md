@@ -475,8 +475,8 @@ that a higher work system made for itself — its `for-domain` names that work s
 `agreement-of` is that work system as a bare `[[entity]]` — also concerns everything that
 feeds into it.
 
-The same holds for a **helping team**: a `team` that runs no work system of its own and
-`contributes-to` one (format 1.15.0). Without a work system it has no governance of its own;
+The same holds for a `team` that runs no work system of its own and `contributes-to` one
+(format 1.15.0). Without a work system it has no governance of its own;
 the agreements of the work system it helps with, and of everything above that, are the
 ones it works by. Its own agreements, if it has any, come in addition.
 
@@ -532,8 +532,8 @@ teams, or a team can have none — was considered and dropped for simplicity.
     headcount. Units that are `member-of` a team are not counted. A team is first a social
     group; whether it runs a work system of its own is a separate matter. If it does, it
     is `[team, work-system]`; if not, a plain `team`, which may still `contributes-to` the
-    work system it sends delegates to — a **helping team**, with no governance of its own
-    (see [Agreements along `contributes-to`](#agreements-along-contributes-to)).
+    work system it sends delegates to; it then has no governance of its own (see
+    [Agreements along `contributes-to`](#agreements-along-contributes-to)).
 - **Descriptive** — every other value: `site`, `department`, `company`, `ART`, `Werk`, …
   An open vocabulary in the author's words and language. No tool derives anything from
   it. Views show it **exactly as written** — no capitalization, no label lookup — so an
