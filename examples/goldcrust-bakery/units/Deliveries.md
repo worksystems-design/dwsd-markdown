@@ -2,6 +2,7 @@
 type: unit
 unit-type: team
 member-of: "[[Mill Lane]]"
+contributes-to: "[[Bakery Operations]]"
 created_at: "2026-05-29"
 ---
 
