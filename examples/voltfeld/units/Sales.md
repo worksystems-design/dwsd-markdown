@@ -2,6 +2,7 @@
 type: unit
 unit-type: team
 member-of: "[[Commercial]]"
+contributes-to: "[[Order to Delivery]]"
 created_at: "2026-10-10"
 ---
 

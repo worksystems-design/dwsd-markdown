@@ -2,6 +2,7 @@
 type: unit
 unit-type: team
 member-of: "[[Commercial]]"
+contributes-to: "[[Charger ART]]"
 created_at: "2026-10-10"
 ---
 
