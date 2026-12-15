@@ -80,8 +80,9 @@ at each scope: at **board level** it bands board columns; at **lane level** it i
 the lane's children; inside a **group** it holds sub-groups.
 
 **Locators into a group.** A group that only bands columns is flattened: its columns
-become board columns that remember their group, so `col:Name` reaches them directly. A
-group that hosts lanes is a real container and appears in the path, e.g.
+become board columns that remember their group, so `col:Name` reaches them directly
+(`group:X/col:Name` works too). When two flattened groups hold a column of the same name,
+a bare `col:Name` is ambiguous: name the group. A group that hosts lanes is a real container and appears in the path, e.g.
 `group:Delivery/lane:Bob/col:Review`. Inside a lane the same holds:
 `lane:Feature/group:Preparation/col:Program Backlog`. A `lane:L/col:C` path that meets a
 board-wide column resolves to that lane × column cell — write the path, the cell is what
