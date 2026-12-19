@@ -6,7 +6,7 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
-## 2026-12-19 (draft, branch host-fences)
+## 2026-12-19
 
 Format: 1.16.0
 
