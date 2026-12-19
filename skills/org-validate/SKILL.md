@@ -142,6 +142,11 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
      board exists but has no unit at that path); a `stage:` segment names an `itemType @ Band` pair — the token, or a linked stage's
      target without brackets, matched exactly — the route's
      `path:` (or a trigger's `generates:`) actually places in that band.
+   - **Host fences** (format 1.16.0; `<spec-root>/conventions.md` › Host fences) — a fence
+     tag of the form `<prefix>.<name>` outside `dwsd.*` belongs to a tool. Never flag the
+     fence, its keys, or the path kinds of a locator into it; check only that the file
+     resolves (and the fence segment, as for any fence). **Warn** on a tag that starts with
+     `dwsd.` but is none of the six (a typo or a host using the format's prefix).
    - **Fence and heading segments** (format 1.10.0; `<spec-root>/conventions.md` ›
      Relationship fields › Which fence, which heading) — after the file, `#<tag>:<id-or-title>`
      names a fence (split at the first colon; the `id` wins; **warn**

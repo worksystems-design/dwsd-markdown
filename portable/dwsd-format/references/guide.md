@@ -1,4 +1,4 @@
-# DWSD format 1.15 — guide for agents
+# DWSD format 1.16 — guide for agents
 
 A DWSD organization is a folder of
 Markdown files.
@@ -16,7 +16,7 @@ Markdown files.
 - **Body:** write in the organization's language (read existing files first), as prose; roles, agreements, mandates and decision records use `##` sections. The README of an org carries `dwsd-format: "<version>"`.
 - **`same-as`** lists the same thing in other systems: `- system: <word>` (one object, one word) plus `id` (stable id) or `url` (browser address); optional `instance`, `label`, `part` (`/lane:X`, `#a-heading`). Not a relation. Identify by `system` + `id`. Write `same-as`, not `sources`.
 - **Live Link** (body): `[text](https://… 'system:key')` points to an object in another system; the url identifies it.
-- **Embedded fences** are plain YAML: `dwsd.board` `dwsd.flightroute`, `dwsd.topology`, `dwsd.orgchart`, `dwsd.units`, `dwsd.change-trail`; structure in `dsl/<kind>.md`.
+- **Embedded fences** are plain YAML: `dwsd.board` `dwsd.flightroute`, `dwsd.topology`, `dwsd.orgchart`, `dwsd.units`, `dwsd.change-trail`; structure in `dsl/<kind>.md`. Other `prefix.name` fences belong to the tool that defines them.
 
 Any entity may also carry: `derived-from`, `tags`, `created_at`, `updated_at`, `created_by`, `same-as`.
 

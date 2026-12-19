@@ -386,6 +386,13 @@ Both hyphen and underscore spellings are accepted (`reports-to` = `reports_to`).
 >   it as an anchor. Only headings are addressable, not paragraphs or list items. A heading
 >   anchor never contains a dot or a colon, so it cannot be mistaken for a fence segment.
 >
+> **Into a host fence (format 1.16.0).** A fence whose tag is a `<prefix>.<name>` outside
+> `dwsd.*` ([Host fences](#host-fences)) is named the same way: `[[File]]#<tag>:<id-or-title>`,
+> short form included. What follows it — its path kinds — is defined by the host that owns
+> the tag; the trailing `::before` · `::in` · `::after` stays as everywhere. The format
+> checks only that the file resolves; a reader that does not know the tag links to the file
+> (and to the fence, where it finds it by id or title) and reports nothing.
+>
 > **Earlier form.** Up to 1.9 a fence was named by its title alone, `#BoardName` (and
 > `#Route Name` for routes). It is still read: a `#Name` that is no heading anchor and
 > matches the title of a fence in the file names that fence. New files write the short
@@ -823,6 +830,18 @@ and says what its step is.
 The **structure** of each fence — keys, forms, retired keys, diagnostic codes — is defined in
 [`dsl/`](dsl/README.md), one page per DSL with a JSON Schema and conformance examples (since
 1.13.0). This section says what each view shows; where the two differ, `dsl/` wins.
+
+### Host fences
+
+The tags that start with `dwsd.` belong to the format; no host defines a `dwsd.` tag of its
+own. Any other tag of the form `<prefix>.<name>` is a **host fence** (format 1.16.0): a
+tool may define one for its own purposes, under a prefix of its own, and describe its keys
+and its locator path kinds itself. Tags without a dot (`mermaid`, `python`, …) are ordinary
+code blocks, as before. A host fence is plain YAML like the others. A reader that
+does not know the tag leaves the fence as it is: no finding, no rendering beyond a code
+block, and locators into it resolve as far as the file and the fence
+([Which fence, which heading](#relationship-fields)). The format makes no promise about a
+host fence beyond that.
 
 Six fence tags are parsed and rendered by the app. All six DSLs are **plain YAML**,
 and all fence tags use the dot form. The first two are tied to a type and are **authored**;

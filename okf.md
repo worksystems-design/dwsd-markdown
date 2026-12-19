@@ -107,6 +107,7 @@ implies the OKF version below. A major step that breaks compatibility says so he
 | `1.13.0` | 0.2 |
 | `1.14.0` | 0.2 |
 | `1.15.0` | 0.2 |
+| `1.16.0` | 0.2 |
 
 ## Why it matters
 

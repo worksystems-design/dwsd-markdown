@@ -6,6 +6,22 @@ commit onward**. The current model is described by the reference itself — `REA
 An entry that changes the format names the new format version on a `Format: x.y.z` line
 (`conventions.md` › Format versions).
 
+## 2026-12-19 (draft, branch host-fences)
+
+Format: 1.16.0
+
+- **Host fences.** A fence tag of the form `<prefix>.<name>` outside `dwsd.*` belongs to the
+  tool that defines it, under a prefix of its own; the tool describes its keys and the path
+  kinds a locator may use after `#<tag>:<id-or-title>`. The format checks only that the
+  file (and the fence) resolves; a reader that does not know the tag reports nothing. Tags
+  without a dot stay ordinary code blocks; `dwsd.` is reserved for the format. Minor:
+  locators into such fences become valid. Lets a tool's own block be addressed (an
+  activity in a flow, for example) without the open format naming it. Agreed with the DSL;
+  Thomas: <pending>.
+  Contract 1.16 (version only), guide 1.16, org-validate, plugin 0.33.0.
+  Host impact: `conventions.md` › Relationship fields › Into a host fence, Embedded DSL
+  fences › Host fences; `contracts/1.16.json`, `contracts/1.16.guide.md`.
+
 ## 2026-12-13
 
 Format: 1.15.0
