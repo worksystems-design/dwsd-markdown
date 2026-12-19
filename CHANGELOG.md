@@ -16,8 +16,10 @@ Format: 1.16.0
   file (and the fence) resolves; a reader that does not know the tag reports nothing. Tags
   without a dot stay ordinary code blocks; `dwsd.` is reserved for the format. Minor:
   locators into such fences become valid. Lets a tool's own block be addressed (an
-  activity in a flow, for example) without the open format naming it. Agreed with the DSL;
-  Thomas: <pending>.
+  activity in a flow, for example) without the open format naming it. A locator whose
+  fence is not in the file gets the info `locator.host-fence-not-found`. A host fence that
+  later becomes part of the format keeps its old tag as an alias for good, so locators
+  never move. Thomas, 2026-12-19 ("Ja"); agreed with the DSL.
   Contract 1.16 (version only), guide 1.16, org-validate, plugin 0.33.0.
   Host impact: `conventions.md` › Relationship fields › Into a host fence, Embedded DSL
   fences › Host fences; `contracts/1.16.json`, `contracts/1.16.guide.md`.

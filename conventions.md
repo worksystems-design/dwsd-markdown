@@ -390,8 +390,10 @@ Both hyphen and underscore spellings are accepted (`reports-to` = `reports_to`).
 > `dwsd.*` ([Host fences](#host-fences)) is named the same way: `[[File]]#<tag>:<id-or-title>`,
 > short form included. What follows it — its path kinds — is defined by the host that owns
 > the tag; the trailing `::before` · `::in` · `::after` stays as everywhere. The format
-> checks only that the file resolves; a reader that does not know the tag links to the file
-> (and to the fence, where it finds it by id or title) and reports nothing.
+> checks only the file and the fence: a reader links to the file and to the fence it finds
+> by tag and id or title. When the file holds no fence of that tag with that id or title,
+> it reports the info `locator.host-fence-not-found` (likely a typo). The path after the
+> fence is not checked.
 >
 > **Earlier form.** Up to 1.9 a fence was named by its title alone, `#BoardName` (and
 > `#Route Name` for routes). It is still read: a `#Name` that is no heading anchor and
@@ -842,6 +844,10 @@ does not know the tag leaves the fence as it is: no finding, no rendering beyond
 block, and locators into it resolve as far as the file and the fence
 ([Which fence, which heading](#relationship-fields)). The format makes no promise about a
 host fence beyond that.
+
+A tag is the fence's name and does not change when the tool or its terms change. If a host
+fence becomes part of the format, its old tag stays readable as an alias **for good**: it
+never retires, so no locator into it ever has to move.
 
 Six fence tags are parsed and rendered by the app. All six DSLs are **plain YAML**,
 and all fence tags use the dot form. The first two are tied to a type and are **authored**;

@@ -145,7 +145,8 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
    - **Host fences** (format 1.16.0; `<spec-root>/conventions.md` › Host fences) — a fence
      tag of the form `<prefix>.<name>` outside `dwsd.*` belongs to a tool. Never flag the
      fence, its keys, or the path kinds of a locator into it; check only that the file
-     resolves (and the fence segment, as for any fence). **Warn** on a tag that starts with
+     resolves, and **note** `locator.host-fence-not-found` when the file holds no fence of
+     that tag with that id or title. **Warn** on a tag that starts with
      `dwsd.` but is none of the six (a typo or a host using the format's prefix).
    - **Fence and heading segments** (format 1.10.0; `<spec-root>/conventions.md` ›
      Relationship fields › Which fence, which heading) — after the file, `#<tag>:<id-or-title>`
