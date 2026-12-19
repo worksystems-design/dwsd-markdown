@@ -18,6 +18,14 @@ and read the files; no parser needed. The authoritative type list and contracts 
 spec (`<spec-root>/conventions.md`, `<spec-root>/types/`). This is
 **read-only** — do not modify files; offer fixes only after reporting.
 
+**Check the whole org, not a sample.** For each rule, search all files for its key or
+pattern at once — every `type: interaction`, then which of those lack `interaction-type`;
+every `[[…]]` target, compared against the set of file labels — and open a file only where a
+hit needs a closer look. Locators are the exception: a column, lane or stage exists only
+if the board or route fence declares it, so read every board and route fence once and check
+each locator against what it declares. If you could not check a rule everywhere, say which
+rule and where.
+
 Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** summary:
 
 1. **Frontmatter sanity** — every `.md` entity has a valid `type:` and any required
@@ -45,6 +53,9 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
      `[[Route]]/stage:…`) points into a board or route file and is checked under
      **Locator**, never against `targets`. A key the contract does not list is the
      author's own — say nothing.
+   - **Keys on the right type:** `reports-to` is a reporting line between individuals only
+     (`conventions.md` › Relationships) — flag it on any other type, e.g. on a role, where
+     the keeper is named by `role-keeper`.
    - **Team integrity:** a unit whose `unit-type` includes `team` should have at least one
      individual with `member-of` naming it — **note** a team without members (its size
      would read as zero).
