@@ -79,7 +79,7 @@ columns). Groups nest at most **three** deep. The word `groups:` means something
 at each scope: at **board level** it bands board columns; at **lane level** it is part of
 the lane's children; inside a **group** it holds sub-groups.
 
-**Locators into a group.** A group that only bands columns is flattened: its columns
+**Locators into a group.** (All board path patterns: [`dsl/board.md`](../dsl/board.md) › Locator paths.) A group that only bands columns is flattened: its columns
 become board columns that remember their group, so `col:Name` reaches them directly
 (`group:X/col:Name` works too). When two flattened groups hold a column of the same name,
 a bare `col:Name` is ambiguous: name the group. A group that hosts lanes is a real container and appears in the path, e.g.

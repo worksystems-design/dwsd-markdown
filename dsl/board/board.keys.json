@@ -11,6 +11,125 @@
     "tagMatch": "case-insensitive",
     "fileExtension": ".dwsd-board"
   },
+  "locatorPaths": [
+    {
+      "path": "col:<column>",
+      "segments": [
+        "col"
+      ],
+      "addresses": "A column of the board."
+    },
+    {
+      "path": "col:<column>/split:<section>",
+      "segments": [
+        "col",
+        "split"
+      ],
+      "addresses": "A split section of a column."
+    },
+    {
+      "path": "group:<group>/col:<column>",
+      "segments": [
+        "group+",
+        "col"
+      ],
+      "addresses": "A column through its group path (one or more nested groups, outer to inner)."
+    },
+    {
+      "path": "group:<group>",
+      "segments": [
+        "group"
+      ],
+      "addresses": "A group band of the board."
+    },
+    {
+      "path": "lane:<lane>",
+      "segments": [
+        "lane"
+      ],
+      "addresses": "A lane of the board."
+    },
+    {
+      "path": "lane:<lane>/col:<column>",
+      "segments": [
+        "lane",
+        "col"
+      ],
+      "addresses": "The cell where a lane and a column cross."
+    },
+    {
+      "path": "lane:<lane>/col:<column>/split:<section>",
+      "segments": [
+        "lane",
+        "col",
+        "split"
+      ],
+      "addresses": "A split section of a lane-local column."
+    },
+    {
+      "path": "lane:<lane>/group:<group>",
+      "segments": [
+        "lane",
+        "group"
+      ],
+      "addresses": "A group band inside a lane."
+    },
+    {
+      "path": "lane:<lane>/group:<group>/col:<column>",
+      "segments": [
+        "lane",
+        "group+",
+        "col"
+      ],
+      "addresses": "A lane cell through its group path inside the lane."
+    },
+    {
+      "path": "group:<group>/lane:<lane>",
+      "segments": [
+        "group",
+        "lane"
+      ],
+      "addresses": "A lane that sits inside a group."
+    },
+    {
+      "path": "group:<group>/lane:<lane>/col:<column>",
+      "segments": [
+        "group",
+        "lane",
+        "col"
+      ],
+      "addresses": "A cell of a lane that sits inside a group."
+    },
+    {
+      "path": "group:<group>/lane:<lane>/col:<column>/split:<section>",
+      "segments": [
+        "group",
+        "lane",
+        "col",
+        "split"
+      ],
+      "addresses": "A split section of a lane-local column of a lane inside a group."
+    },
+    {
+      "path": "group:<group>/lane:<lane>/group:<group>",
+      "segments": [
+        "group",
+        "lane",
+        "group"
+      ],
+      "addresses": "A group band inside a lane that sits inside a group."
+    },
+    {
+      "path": "group:<group>/lane:<lane>/group:<group>/col:<column>",
+      "segments": [
+        "group",
+        "lane",
+        "group+",
+        "col"
+      ],
+      "addresses": "A cell of a lane inside a group, through the lane-local group path."
+    }
+  ],
   "unknownKeys": "ignored",
   "maxGroupDepth": 3,
   "scopes": {

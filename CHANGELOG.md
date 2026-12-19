@@ -20,6 +20,16 @@ Format: 1.16.0
   fence is not in the file gets the info `locator.host-fence-not-found`. A host fence that
   later becomes part of the format keeps its old tag as an alias for good, so locators
   never move. Thomas, 2026-12-19 ("Ja"); agreed with the DSL.
+- **The path belongs to the block it points into.** The locator grammar in conventions keeps
+  the file, the fence segment, the path and the slot; which path kinds a fence has is listed
+  per kind in `dsl/<kind>.md` › Locator paths (board: 14 patterns of `col` · `lane` · `group`
+  · `split`; route: `stage`; the four inferred views: none), from the `locatorPaths` field of
+  the key lists. A reader resolves through the kinds it knows and stops at the fence
+  otherwise. No file changes meaning; only where the kinds are written down moves. One edge:
+  a selector of the form `#word.word:…` now reads as a host fence, so an earlier-form
+  `#Title` whose title has that shape no longer reaches its board (write the fence id).
+  Thomas, 2026-12-19 ("Ja, gerne. Regression (evals, test etc.) mitdenken."); the key lists
+  from the DSL (ba25d9c1d).
   Contract 1.16 (version only), guide 1.16, org-validate, plugin 0.33.0.
   Host impact: `conventions.md` › Relationship fields › Into a host fence, Embedded DSL
   fences › Host fences; `contracts/1.16.json`, `contracts/1.16.guide.md`.

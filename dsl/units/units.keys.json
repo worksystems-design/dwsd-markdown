@@ -11,6 +11,7 @@
     "tagMatch": "case-insensitive",
     "fileExtension": ".dwsd-units"
   },
+  "locatorPaths": [],
   "unknownKeys": "ignored",
   "emptyDocument": "valid",
   "scopes": {

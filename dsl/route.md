@@ -68,6 +68,14 @@ Still recognized so that older files keep their meaning; write the replacement.
 | `route › flow` | before format 1.0.0 | bound-to | error |
 | `route › route` | before format 1.0.0 | title | error |
 
+### Locator paths
+
+What a locator may name after `#<tag>:<id-or-title>` in this fence ([conventions](../conventions.md#relationship-fields) › Which fence, which heading); a trailing `::before` · `::in` · `::after` may follow (bare = `::in`). `group+` stands for one or more nested groups, outer to inner.
+
+| Path | Segments | Addresses |
+|---|---|---|
+| `stage:<item type> @ <band>` | `stage` | A stage of the route: an item type in a band, spelled as the path writes it. |
+
 ### Diagnostic codes
 
 The codes are part of the format; their wording is not.

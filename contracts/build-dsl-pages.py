@@ -44,6 +44,18 @@ def block(k, name):
                 if (t.get("since") or "") < "2026-10-25" else "never in a released format"
             out.append(f"| `{cell(r['path'])}` | {since} | {cell(t.get('replacedBy'))} "
                        f"| {cell(t.get('effect'))} |")
+    if "locatorPaths" in k:
+        out += ["", "### Locator paths", ""]
+        if k["locatorPaths"]:
+            out += ["What a locator may name after `#<tag>:<id-or-title>` in this fence "
+                    "([conventions](../conventions.md#relationship-fields) › Which fence, which "
+                    "heading); a trailing `::before` · `::in` · `::after` may follow (bare = `::in`). "
+                    "`group+` stands for one or more nested groups, outer to inner.", "",
+                    "| Path | Segments | Addresses |", "|---|---|---|"]
+            for p in k["locatorPaths"]:
+                out.append(f"| `{cell(p['path'])}` | {cell(p.get('segments'))} | {cell(p.get('addresses'))} |")
+        else:
+            out += ["None: a locator names the fence as a whole."]
     out += ["", "### Diagnostic codes", "",
             "The codes are part of the format; their wording is not.", "",
             "| Code | Severity | When |", "|---|---|---|"]

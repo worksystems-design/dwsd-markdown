@@ -11,6 +11,7 @@
     "tagMatch": "case-insensitive",
     "fileExtension": ".dwsd-orgchart"
   },
+  "locatorPaths": [],
   "unknownKeys": "ignored",
   "emptyDocument": "valid",
   "scopes": {

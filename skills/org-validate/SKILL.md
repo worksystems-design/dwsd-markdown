@@ -142,6 +142,10 @@ Report findings as `file:line — issue`, grouped, with a final **PASS / FAIL** 
      board exists but has no unit at that path); a `stage:` segment names an `itemType @ Band` pair — the token, or a linked stage's
      target without brackets, matched exactly — the route's
      `path:` (or a trigger's `generates:`) actually places in that band.
+   - **Path kinds belong to the block** (format 1.16.0) — which path a locator may carry
+     after the fence is listed per kind in `<spec-root>/dsl/<kind>.md` › Locator paths (board:
+     `col`/`lane`/`group`/`split`; route: `stage`; the inferred views: none). Check a path
+     against that list; for a kind you do not know, stop at the fence.
    - **Host fences** (format 1.16.0; `<spec-root>/conventions.md` › Host fences) — a fence
      tag of the form `<prefix>.<name>` outside `dwsd.*` belongs to a tool. Never flag the
      fence, its keys, or the path kinds of a locator into it; check only that the file

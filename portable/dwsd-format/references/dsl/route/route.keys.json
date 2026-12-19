@@ -11,6 +11,15 @@
     "tagMatch": "case-insensitive",
     "fileExtension": ".dwsd-flightroute"
   },
+  "locatorPaths": [
+    {
+      "path": "stage:<item type> @ <band>",
+      "segments": [
+        "stage"
+      ],
+      "addresses": "A stage of the route: an item type in a band, spelled as the path writes it."
+    }
+  ],
   "unknownKeys": "ignored",
   "scopes": {
     "root": {

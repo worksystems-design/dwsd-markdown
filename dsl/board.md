@@ -121,6 +121,27 @@ Still recognized so that older files keep their meaning; write the replacement.
 | `board › groups[] › policy` | before format 1.0.0 | agreements | ignored |
 | `board › groups[] › refs` | before format 1.0.0 | agreements | ignored |
 
+### Locator paths
+
+What a locator may name after `#<tag>:<id-or-title>` in this fence ([conventions](../conventions.md#relationship-fields) › Which fence, which heading); a trailing `::before` · `::in` · `::after` may follow (bare = `::in`). `group+` stands for one or more nested groups, outer to inner.
+
+| Path | Segments | Addresses |
+|---|---|---|
+| `col:<column>` | `col` | A column of the board. |
+| `col:<column>/split:<section>` | `col`, `split` | A split section of a column. |
+| `group:<group>/col:<column>` | `group+`, `col` | A column through its group path (one or more nested groups, outer to inner). |
+| `group:<group>` | `group` | A group band of the board. |
+| `lane:<lane>` | `lane` | A lane of the board. |
+| `lane:<lane>/col:<column>` | `lane`, `col` | The cell where a lane and a column cross. |
+| `lane:<lane>/col:<column>/split:<section>` | `lane`, `col`, `split` | A split section of a lane-local column. |
+| `lane:<lane>/group:<group>` | `lane`, `group` | A group band inside a lane. |
+| `lane:<lane>/group:<group>/col:<column>` | `lane`, `group+`, `col` | A lane cell through its group path inside the lane. |
+| `group:<group>/lane:<lane>` | `group`, `lane` | A lane that sits inside a group. |
+| `group:<group>/lane:<lane>/col:<column>` | `group`, `lane`, `col` | A cell of a lane that sits inside a group. |
+| `group:<group>/lane:<lane>/col:<column>/split:<section>` | `group`, `lane`, `col`, `split` | A split section of a lane-local column of a lane inside a group. |
+| `group:<group>/lane:<lane>/group:<group>` | `group`, `lane`, `group` | A group band inside a lane that sits inside a group. |
+| `group:<group>/lane:<lane>/group:<group>/col:<column>` | `group`, `lane`, `group+`, `col` | A cell of a lane inside a group, through the lane-local group path. |
+
 ### Diagnostic codes
 
 The codes are part of the format; their wording is not.

@@ -350,19 +350,17 @@ Both hyphen and underscore spellings are accepted (`reports-to` = `reports_to`).
 > pictures. A person and a unit never share a name — labels are unique in an organization
 > (see above); a path form such as `[[units/Name]]`, still found in older files, resolves
 > by its last segment. A value carrying a fence segment and/or a `/kind:Name` path is a
-> **board-position** locator. The path drills in with
-> `/`-chained `col:` · `lane:` · `group:` · `split:` · `stage:` segments and an optional
-> trailing `::before` · `::in` · `::after` (bare = `::in`), e.g.
-> `[[Sprint Board]]/col:Build/split:QA::before`. This is the **outside-in**
-> direction; the board may also declare relationships **inside-out** with inline `agreements:` /
-> `interactions:` keys on a column/lane/group (see [Embedded DSL fences](#embedded-dsl-fences)).
->
-> **`stage:` anchors into a route, not a board.** The same locator can point at a **route
-> stage**: `[[Route]]/stage:<itemType> @ <Band>::before|in|after`, where the name after
-> `stage:` is the full `itemType @ Band` pair (single space each side of `@`), e.g.
-> `[[Daily Replenishment Flow]]/stage:order @ Shops::before`. A stage whose item type is a
-> wikilink is named by its link target, without brackets: `[[Feature Route]]/stage:Feature @ Train::in`
-> for the stage `[[Feature]] @ Train`.
+> **position** locator: `[[File]]`, then optionally `#<tag>:<id-or-title>` for the fence
+> (below), then a `/`-chained **path**, then an optional trailing `::before` · `::in` ·
+> `::after` (bare = `::in`). **The path belongs to the block it points into** (format
+> 1.16.0): each fence kind says which path kinds it has, in
+> [`dsl/<kind>.md`](dsl/README.md) › Locator paths — a board `col:` · `lane:` · `group:` ·
+> `split:` (`[[Sprint Board]]/col:Build/split:QA::before`), a flight route `stage:`
+> (`[[Daily Replenishment Flow]]/stage:order @ Shops::before`), the inferred views none. A
+> reader resolves the path through the kind it knows; for a kind it does not know it stops
+> at the fence. This is the **outside-in** direction; the board may also declare
+> relationships **inside-out** with inline `agreements:` / `interactions:` keys on a
+> column/lane/group (see [Embedded DSL fences](#embedded-dsl-fences)).
 >
 > **Which fence, which heading (format 1.10.0).** After the file, a `#` names a place in it:
 >

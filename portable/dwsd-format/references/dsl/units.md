@@ -61,6 +61,10 @@ Still recognized so that older files keep their meaning; write the replacement.
 |---|---|---|---|
 | `units › focus` | before format 1.0.0 | around | read |
 
+### Locator paths
+
+None: a locator names the fence as a whole.
+
 ### Diagnostic codes
 
 The codes are part of the format; their wording is not.

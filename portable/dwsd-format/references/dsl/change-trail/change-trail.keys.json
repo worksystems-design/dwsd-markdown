@@ -11,6 +11,7 @@
     "tagMatch": "case-insensitive",
     "fileExtension": ".dwsd-change-trail"
   },
+  "locatorPaths": [],
   "unknownKeys": "diagnostic",
   "emptyDocument": "valid",
   "scopes": {
